@@ -40,8 +40,8 @@
   "0xecace7b63b2e044dd339e7512cf4360713a8e156": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-27T15:17:40.985916+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-28T17:07:15.452619+00:00"
   },
   "0xbb2666746de61bb1b119398f4db48a53d64e20cd": {
    "submitted": [
@@ -70,14 +70,14 @@
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-11-27T15:17:40.985916+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-28T17:07:15.452619+00:00"
   },
   "0xda5d046f5bac4bbfa5abe32bc52787725548d4ee": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-27T15:17:40.985916+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-28T17:07:15.452619+00:00"
   },
   "0x42fdc3fb099766fd01289f215cd399146e1f224e": {
    "submitted": [
@@ -269,8 +269,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-11-27T13:38:16.838097+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-28T17:07:15.452619+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
