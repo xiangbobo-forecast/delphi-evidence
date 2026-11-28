@@ -281,20 +281,26 @@
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-11-27T17:25:14.212090+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-28T19:15:17.339682+00:00"
   },
   "0xc7f86bbf5c3e046906ee01778e3f2a2330cf3d77": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T17:25:14.212090+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-28T19:15:17.339682+00:00"
   },
   "0x04442be66b75030e192651cafc4aaf7426182164": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T17:25:14.212090+00:00"
+   "submitted": [
+    {
+     "url": "https://www.philstar.com/business/2026/11/28/2573263/bsp-sees-november-inflation-reaching-72-82",
+     "summary": "On November 27, 2026, the Bangko Sentral ng Pilipinas (BSP) released its month-ahead inflation forecast for November 2026, projecting the headline inflation rate to settle within the 7.2% to 8.2% rang",
+     "id": "0b0a3bb3-4c96-4cd2-a6db-da86189be859"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-11-28T19:15:17.339682+00:00"
   },
   "0x1d93301a27f43e038363fba7b37cf24ba026450a": {
    "submitted": [],
