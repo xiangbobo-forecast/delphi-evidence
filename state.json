@@ -332,17 +332,28 @@
      "url": "https://www.gpblog.com/en/news/qatar-gp-upgrades-confirmed-as-only-one-team-deliver-changes",
      "summary": "According to GPblog reporting on November 27, 2026, heading into the Qatar Grand Prix: \"Currently, Red Bull's Max Verstappen sits P2 on 304 points, 37 points ahead of Lewis Hamilton, while George Russ",
      "id": "5a1c01ac-f9c3-4989-97dc-430beb5590ad"
+    },
+    {
+     "url": "https://f1i.com/news/579148-norris-shocked-by-mercedes-pace-sets-2027-benchmark-for-mclaren.html",
+     "summary": "In a report published on November 28, 2026, Lando Norris commented on the performance gap between McLaren and Mercedes at the Qatar Grand Prix, stating: 'I am, yeah, surprised by the gap... but it's a",
+     "id": "d826c84b-083b-4532-8114-7fff90d4fa11"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-11-27T19:18:53.238670+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-28T22:59:54.983284+00:00"
   },
   "0xc99496a87eaaf0c38b9788be1336a5ab0f04a04b": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T19:18:53.238670+00:00"
+   "submitted": [
+    {
+     "url": "https://haberkibris.com/kisi-bir-yil-icinde-yolsuzlukla-mucadele-otoritesi-kuracagiz-1538-2026-11-27.html",
+     "summary": "On November 27, 2026, Mehmet Kale Kişi, the General Secretary and parliamentary candidate for the Republican Turkish Party (CTP), announced the party's platform regarding the establishment of an indep",
+     "id": "3327ce23-da6a-47d4-857c-d112ef0f1d3a"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-11-28T22:59:54.983284+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
    "submitted": [],
