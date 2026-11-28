@@ -305,20 +305,26 @@
   "0x1d93301a27f43e038363fba7b37cf24ba026450a": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T17:25:14.212090+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-28T21:05:29.965882+00:00"
   },
   "0xcea6f296b003584a7ad1ebf2dc09c3df8c83521a": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T19:18:53.238670+00:00"
+   "submitted": [
+    {
+     "url": "https://www.salon24.pl/u/zbigniewkuzmiuk/1536909,w-nastepnym-tygodniu-ii-czytanie-i-ostateczne-glosowanie-na-budzetem-na-2027-r",
+     "summary": "On November 26, 2026, Zbigniew Kuźmiuk, a member of the opposition, stated that the ruling coalition intends to hold the second reading of the 2027 budget bill next week, followed by an additional Sej",
+     "id": "5ec8e550-8784-4278-9dd9-f15441e126f3"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-11-28T21:05:29.965882+00:00"
   },
   "0x722af8d348a7b3c287f7378c811b0f373c2a5f22": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T19:18:53.238670+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-28T21:05:29.965882+00:00"
   },
   "0xf4a6ea6e9a424efaaaf97fa7d8cd332ae7306994": {
    "submitted": [
