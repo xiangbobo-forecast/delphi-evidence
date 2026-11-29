@@ -438,16 +438,28 @@
    "last_checked": "2026-11-29T05:23:40.762442+00:00"
   },
   "0xaaceb07371e4038fc4f081bc9fb14b43a017fe05": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T01:38:32.988520+00:00"
+   "submitted": [
+    {
+     "url": "https://www.vavel.com/br/futebol-internacional/2026/11/26/1280812-liverpool-vence-brugge-com-assistencia-de-alisson.html",
+     "summary": "Following their 1-0 victory against Feyenoord on Matchday 5, FC Porto currently holds a position that keeps them in contention for the top 24 of the 2026/27 UEFA Champions League league-phase table. T",
+     "id": "dfde1086-9cf0-49f2-a4ec-98ac6e30e176"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-11-29T07:37:04.159375+00:00"
   },
   "0x516fe83b5bc73293937c4a1d2bbc777cfdec40f3": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T01:38:32.988520+00:00"
+   "submitted": [
+    {
+     "url": "https://www.theargus.co.uk/news/26770937.bus-strikes-set-go-ahead-across-sussex-pay-talks-fail/",
+     "summary": "On November 27, 2026, The Argus reported that Go-Ahead bus drivers, represented by Unite, are scheduled to strike on December 1, 10, and 19, following the failure of pay negotiations. A company spokes",
+     "id": "1ee540e1-ee25-49b7-9ac9-23952799b72e"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-11-29T07:37:04.159375+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [],
