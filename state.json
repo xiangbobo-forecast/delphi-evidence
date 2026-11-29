@@ -380,16 +380,28 @@
    "last_checked": "2026-11-29T01:35:43.360475+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T21:13:49.446055+00:00"
+   "submitted": [
+    {
+     "url": "https://www.thestar.com/politics/federal/carney-s-liberals-are-well-positioned-heading-into-byelections-polls-suggest/article_3780a85b-ffdf-4b8c-b952-4feec7d88ce2.html",
+     "summary": "On November 27, 2026, The Star reported on polling projections from 'The Signal' regarding the upcoming December 7 by-elections. Regarding the Rosemont–La Petite-Patrie riding, Clifton van der Linden,",
+     "id": "efd149b5-9acf-40af-be23-9ef93745706f"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-11-29T03:08:58.784631+00:00"
   },
   "0xda797f5fc37731b07b798635d33018e495968ce1": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T23:13:17.220355+00:00"
+   "submitted": [
+    {
+     "url": "https://bayobserver.ca/byelection-in-brant-could-spell-trouble-for-pierre-poilievres-leadership/",
+     "summary": "On November 28, 2026, the Bay Observer published details regarding candidate dynamics in the upcoming December 7 Brantford–Brant South federal by-election. According to the report, Conservative Leader",
+     "id": "c1edecd1-3bcc-4d37-a022-f82e47077dc7"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-11-29T03:08:58.784631+00:00"
   },
   "0xdd37d817d1c69aaeca3c4cee5e894943f567d604": {
    "submitted": [
