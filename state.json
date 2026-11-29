@@ -409,11 +409,16 @@
      "url": "https://www.noovo.info/nouvelles/politique/article/elections-partielles-federales-debut-du-vote-par-anticipation-dans-trois-circonscriptions-au-quebec/",
      "summary": "On November 27, 2026, Noovo Info reported that advance voting officially opened on Friday, November 27, 2026, across all six federal by-election ridings scheduled for December 7, 2026 (\"Le vote par an",
      "id": "acc9e9b0-4854-4951-b472-59dfdf0898a5"
+    },
+    {
+     "url": "https://www.cbc.ca/news/politics/brantford-byelection-dave-carrol-independent-conservative-9.7438039",
+     "summary": "On November 27, 2026, CBC News reported that Independent candidate Dave Carrol is challenging official Conservative candidate Kevin Davis in Brantford-Brant South, one of the six federal by-elections ",
+     "id": "8245395e-8f49-4fc4-b507-cd907a693301"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-11-27T23:13:17.220355+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T05:23:40.762442+00:00"
   },
   "0xee8036ac40090b83b329b8753eb3e55d603f6b45": {
    "submitted": [
@@ -421,11 +426,16 @@
      "url": "https://sports.yahoo.com/soccer/articles/where-rbl-currently-stand-race-131400865.html",
      "summary": "Following their 3-1 victory over RC Lens on Matchday 5, RB Leipzig currently sits in 23rd place in the UEFA Champions League league-phase table, placing them within the play-off qualification zone (po",
      "id": "f1dabf11-335c-4fc2-a040-493538e3b2de"
+    },
+    {
+     "url": "https://www.nbcsports.com/soccer/news/uefa-champions-league-2026-27-league-phase-schedule-scores-how-to-watch-live",
+     "summary": "The official schedule for the 2026-27 UEFA Champions League confirms that RB Leipzig will face Manchester United away on Matchday 6 (December 9, 2026) and RB Leipzig vs Shakhtar Donetsk on Matchday 7 ",
+     "id": "9162422d-f7de-4502-9078-969eacd5d69b"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-11-27T23:13:17.220355+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T05:23:40.762442+00:00"
   },
   "0xaaceb07371e4038fc4f081bc9fb14b43a017fe05": {
    "submitted": [],
