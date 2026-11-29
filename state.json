@@ -505,20 +505,20 @@
   "0x1506b63964c03013bb2de1564fa790945193779d": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T03:12:21.392244+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T11:08:21.351751+00:00"
   },
   "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T03:12:21.392244+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T11:08:21.351751+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T05:20:07.163306+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T11:08:21.351751+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
@@ -526,11 +526,16 @@
      "url": "https://www.latintimes.com/eisenkot-golan-coalition-deal-majority-hurdle-601915",
      "summary": "On November 27, 2026, Gadi Eisenkot's Yashar party and Yair Golan's Democrats party formally signed a coalition agreement, granting the Democrats four cabinet portfolios, including the National Securi",
      "id": "4118b348-ff21-4705-b64b-21146319239c"
+    },
+    {
+     "url": "https://www.newsweek.com/what-trump-has-said-about-gadi-eisenkot-as-netanyahu-faces-losing-power-12776478",
+     "summary": "On Saturday, November 28, 2026, Israeli caretaker Prime Minister Benjamin Netanyahu offered to share power with opposition leader Gadi Eisenkot in a rotating leadership agreement under which Eisenkot ",
+     "id": "f623a7f7-8d6b-41d0-8556-283bc2567079"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-11-28T05:20:07.163306+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T11:08:21.351751+00:00"
   },
   "0x99b2f78a85247799ce862d80ea32c5eca0868ab3": {
    "submitted": [
