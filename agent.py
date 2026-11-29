@@ -33,6 +33,11 @@ API = "https://delphi.fyi/v1"
 MARKETS_URL = "https://competition.delphi.fyi/markets.json"
 KEY = os.environ.get("DELPHI_API_ACCESS_KEY", "")
 GEMINI = os.environ.get("GEMINI_API_KEY", "")
+GROQ = os.environ.get("GROQ_API_KEY", "")
+GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+GROQ_MAX_CHARS = 18000  # free tier: 8K tokens/min per model
+LAST_MODEL = {"name": ""}
+GEMINI_DEAD: set = set()  # models that returned 429 this run (daily quota) -> skip
 AGENT_ID = "xiangbobo-evidence"
 HARNESS = "custom-python"
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gemini-3.5-flash")
@@ -79,7 +84,7 @@ def dget(path: str, **params):
 
 def submit(market: str, note: str, url: str):
     idem = hashlib.sha256(f"{market}|{url}".encode()).hexdigest()[:64]
-    h = dheaders() | {"Idempotency-Key": idem}
+    h = dheaders(LAST_MODEL["name"] or JUDGE_MODEL) | {"Idempotency-Key": idem}
     data = {"marketAddress": market, "note": note, "links[]": url}
     r = httpx.post(API + "/submissions", headers=h, data=data, timeout=60)
     try:
@@ -179,11 +184,17 @@ def gemini(prompt: str, model: str, json_out: bool = True) -> str:
             "generationConfig": {"temperature": 0.2}}
     if json_out and not model.startswith("gemma"):
         body["generationConfig"]["responseMimeType"] = "application/json"
-    tries = 2 if model.startswith("gemma") else 3
+    if model in GEMINI_DEAD or not GEMINI:
+        return ""
+    tries = 2
     for attempt in range(tries):
         try:
             r = httpx.post(url, params={"key": GEMINI}, json=body, timeout=75)
-            if r.status_code == 429 or r.status_code >= 500:
+            if r.status_code == 429:
+                log(f"{model} 429 (quota/rate limit), switching model")
+                GEMINI_DEAD.add(model)
+                return ""
+            if r.status_code >= 500:
                 log(f"{model} {r.status_code}, retry")
                 time.sleep(15 * (attempt + 1))
                 continue
@@ -195,10 +206,40 @@ def gemini(prompt: str, model: str, json_out: bool = True) -> str:
     return ""
 
 
+def groq(prompt: str, model: str) -> str:
+    """Groq free tier (OpenAI-compatible). Used when Gemini is rate-limited or down."""
+    if not GROQ:
+        return ""
+    if len(prompt) > GROQ_MAX_CHARS:
+        prompt = prompt[:GROQ_MAX_CHARS - 2000] + "\n...[trimmed]...\n" + prompt[-2000:]
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2, "max_completion_tokens": 1500}
+    for attempt in range(2):
+        try:
+            r = httpx.post("https://api.groq.com/openai/v1/chat/completions",
+                           headers={"Authorization": f"Bearer {GROQ}"}, json=body, timeout=60)
+            if r.status_code == 429:
+                wait = min(float(r.headers.get("retry-after", "10") or 10), 30)
+                log(f"groq {model} 429, wait {wait:.0f}s")
+                time.sleep(wait)
+                continue
+            if r.status_code >= 400:
+                log(f"groq {model} {r.status_code} {r.text[:150]}")
+                return ""
+            return r.json()["choices"][0]["message"]["content"] or ""
+        except Exception as e:
+            log(f"groq {model} error {str(e)[:150]}")
+            time.sleep(5)
+    return ""
+
+
 def ask_json(prompt: str, model: str) -> dict:
     other = "gemini-3.5-flash" if model.startswith("gemma") else FALLBACK_MODEL
-    for m in (model, other, "gemini-3.1-flash-lite"):
-        txt = gemini(prompt, m)
+    chain = [("gemini", m) for m in (model, other, "gemini-3.1-flash-lite")] + [("groq", m) for m in GROQ_MODELS]
+    for kind, m in chain:
+        txt = gemini(prompt, m) if kind == "gemini" else groq(prompt, m)
+        if txt:
+            LAST_MODEL["name"] = m
         mt = re.search(r"\{.*\}", txt or "", re.S)
         if mt:
             try:
