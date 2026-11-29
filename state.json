@@ -67,17 +67,22 @@
      "url": "https://www.samsunhaber.com/memur-ve-emeklinin-ocak-zammi-yeniden-hesaplandi-uc-senaryo-one-cikti",
      "summary": "According to an AA Finance survey of 20 economists published on November 26, 2026, the average expectation for Turkey's consumer inflation in November is 1.13%. The article states: 'Beklenti gerçekleş",
      "id": "c7d2848f-122d-4eee-bfc9-06715b2cde91"
+    },
+    {
+     "url": "https://aposto.com/s/haftalik-takvim-enflasyon-ve-gsyh-haftasi",
+     "summary": "According to an AA Finance survey of 20 economists published on November 29, 2026, the expectation for Turkey's annual CPI inflation in November 2026 is 30.10% ('yıllık enflasyonun ise %30,10'a yüksel",
+     "id": "22c88ae1-e679-4767-a63e-b645b7c6c7e8"
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-11-28T17:07:15.452619+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-29T23:04:07.637206+00:00"
   },
   "0xda5d046f5bac4bbfa5abe32bc52787725548d4ee": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-11-28T17:07:15.452619+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-29T23:04:07.637206+00:00"
   },
   "0x42fdc3fb099766fd01289f215cd399146e1f224e": {
    "submitted": [
@@ -280,8 +285,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T17:07:15.452619+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T23:04:07.637206+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -292,8 +297,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-28T19:15:17.339682+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-29T23:04:07.637206+00:00"
   },
   "0xc7f86bbf5c3e046906ee01778e3f2a2330cf3d77": {
    "submitted": [],
