@@ -356,22 +356,28 @@
    "last_checked": "2026-11-28T22:59:54.983284+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T21:13:49.446055+00:00"
+   "submitted": [
+    {
+     "url": "https://www.zurnal24.si/slovenija/to-ni-vec-razprava-o-zakonu-to-je-politicni-marketing-468803",
+     "summary": "An article published on November 27, 2026, in Zurnal24 confirms that the legislative referendum on the 'Zakon o interventnih ukrepih za razvoj Slovenije' (ZIURS) is scheduled to take place on December",
+     "id": "18984c01-1165-4565-9af6-386e2ff2dfb7"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-11-29T01:35:43.360475+00:00"
   },
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T21:13:49.446055+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T01:35:43.360475+00:00"
   },
   "0xb1469a81604d3ba252d641f30559745e021426df": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-27T21:13:49.446055+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T01:35:43.360475+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
    "submitted": [],
