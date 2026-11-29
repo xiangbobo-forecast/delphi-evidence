@@ -543,11 +543,16 @@
      "url": "https://www.mindlenews.com/news/articleView.html?idxno=23378",
      "summary": "According to a Gallup Korea poll conducted from November 24 to 26, 2026, and published on November 27, 35% of respondents support the impeachment of Chief Justice Cho Hee-dae, while 42% oppose it, and",
      "id": "8e36aee7-1355-4f96-9fe7-8e8316e31a04"
+    },
+    {
+     "url": "https://news.tf.co.kr/read/ptoday/2394613.htm",
+     "summary": "On November 29, 2026, the Democratic Party's floor leadership announced that the National Assembly will not hold a plenary session on December 1, 2026, and will instead focus on the budget on December",
+     "id": "d2be05c4-e00c-47aa-9bd6-19b27fb3395c"
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-11-28T05:20:07.163306+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T13:24:18.194201+00:00"
   },
   "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69": {
    "submitted": [
@@ -555,11 +560,16 @@
      "url": "https://english.dainikjagranmpcg.com/sports/-gukesh-vs-sindarov-game-3-draw-world-championship-score/article-46887",
      "summary": "As of November 27, 2026, the FIDE World Chess Championship match between D. Gukesh and Javokhir Sindarov is tied at 1.5-1.5 after three games. The third game concluded in a draw after 60 moves. The ma",
      "id": "d2d0a54d-6d2b-42fc-9ca1-259b4664f790"
+    },
+    {
+     "url": "https://www.thehansindia.com/sports/world-chess-championship-gukesh-springs-a-surprise-on-sindarov-in-drawn-fourth-game-1146806",
+     "summary": "As of the conclusion of the fourth game of the 2026 FIDE World Chess Championship, the match score is tied at 2-2. The report states: 'The match is currently tied 2-2 with 10 more games to go.' This c",
+     "id": "253e9766-3719-4a10-9b8f-22f1989d8207"
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-11-28T07:36:40.146782+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T13:24:18.194201+00:00"
   },
   "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9": {
    "submitted": [],
