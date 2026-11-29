@@ -184,11 +184,16 @@
      "url": "https://es.finance.yahoo.com/noticias/banxico-eleva-pron%C3%B3stico-pib-2026-221209943.html",
      "summary": "On November 26, 2026, Banco de México (Banxico) published its Q3 2026 Quarterly Report (Informe Trimestral julio-septiembre 2026), raising its headline inflation forecast for the fourth quarter of 202",
      "id": "ef1e9ad6-ad69-422d-b33a-56680deccd79"
+    },
+    {
+     "url": "https://es-us.noticias.yahoo.com/claves-econ%C3%B3micas-semana-23-27-031447779.html",
+     "summary": "On November 27, 2026, Yahoo Noticias reported that Mexico's general inflation accelerated during the first half of November 2026, approaching the 4% annual level due to significant price increases in ",
+     "id": "c387567f-22bd-4515-b35e-57e087406c37"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-11-28T11:06:59.110252+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T19:16:07.992371+00:00"
   },
   "0x61be752b093bb2ac3b7019360543fa97056eb2b6": {
    "submitted": [
@@ -228,20 +233,20 @@
   "0x94a46dbc0e0a16e7177b792062b3786d94983179": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T13:23:28.337357+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T19:16:07.992371+00:00"
   },
   "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T13:23:28.337357+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T19:16:07.992371+00:00"
   },
   "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T15:04:12.179018+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T19:16:07.992371+00:00"
   },
   "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326": {
    "submitted": [],
