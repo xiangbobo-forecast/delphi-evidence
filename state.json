@@ -104,14 +104,20 @@
   "0xa96dc716066329d666f3c50e6d8f71c701347296": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T09:10:10.901447+00:00"
+   "checks": 4,
+   "last_checked": "2026-11-29T15:02:46.288356+00:00"
   },
   "0x96fd040517bbf73b2980e700e9a164d6efe672ec": {
-   "submitted": [],
-   "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-28T09:10:10.901447+00:00"
+   "submitted": [
+    {
+     "url": "https://note.com/sekai_no_asa/n/n40cec0365aa5?hl=en",
+     "summary": "On November 27, 2026 the World Morning digest reported: \"Canada: Northern highway designated as a project of national importance; AI computing fund expanded\" (World Morning, 27 Nov 2026). The announce",
+     "id": "fdf33746-e8e3-4d5b-9aaa-4010748d4111"
+    }
+   ],
+   "direction": "no",
+   "checks": 4,
+   "last_checked": "2026-11-29T15:02:46.288356+00:00"
   },
   "0x6d14f2291c886a3469e988a7f80d307802a40c0a": {
    "submitted": [
@@ -572,16 +578,22 @@
    "last_checked": "2026-11-29T13:24:18.194201+00:00"
   },
   "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T07:36:40.146782+00:00"
+   "submitted": [
+    {
+     "url": "https://note.com/fast_laelia2536/n/n5d374a35ce14?hl=en",
+     "summary": "On November 28, 2026, it was reported that deliberations on the Worker Burden Reduction Support Grants bill are scheduled to resume on December 2, 2026, following the rejection of a censure motion aga",
+     "id": "2e52200a-224a-4751-8d22-e6cd86a07475"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-11-29T15:02:46.288356+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-11-28T07:36:40.146782+00:00"
+   "checks": 2,
+   "last_checked": "2026-11-29T15:02:46.288356+00:00"
   }
  }
 }
