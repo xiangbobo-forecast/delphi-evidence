@@ -161,16 +161,22 @@
    "last_checked": "2026-11-30T17:23:23.357858+00:00"
   },
   "0x71917b135a4702a3ae7276acbb2c42509e72ea8c": {
-   "submitted": [],
-   "direction": null,
-   "checks": 4,
-   "last_checked": "2026-11-29T17:07:20.859541+00:00"
+   "submitted": [
+    {
+     "url": "https://stock.stockstar.com/JC2026113000018657.shtml",
+     "summary": "According to the National Bureau of Statistics of China, the November 2026 producer price index (PPI) for industrial products was 49.4%, a decrease of 0.1 percentage points from the previous month. Th",
+     "id": "5bf313e8-5908-40a7-99ae-a4896f92dddd"
+    }
+   ],
+   "direction": "no",
+   "checks": 5,
+   "last_checked": "2026-11-30T19:27:23.121879+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-11-29T17:07:20.859541+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-30T19:27:23.121879+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -205,11 +211,16 @@
      "url": "https://es-us.noticias.yahoo.com/claves-econ%C3%B3micas-semana-23-27-031447779.html",
      "summary": "On November 27, 2026, Yahoo Noticias reported that Mexico's general inflation accelerated during the first half of November 2026, approaching the 4% annual level due to significant price increases in ",
      "id": "c387567f-22bd-4515-b35e-57e087406c37"
+    },
+    {
+     "url": "https://tribunadelabahia.com.mx/jitomate-y-electricidad-no-son-el-problema-el-dolar-si-podria-serlo/",
+     "summary": "On November 30, 2026, Tribuna de la Bahía reported that Mexico's annual inflation for the first half of November 2026 reached 3.96%, noting that the core inflation (inflación subyacente) was 3.68%. Th",
+     "id": "98c0c087-8853-45f3-922a-6c4b20e919e9"
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-11-29T19:16:07.992371+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-30T19:27:23.121879+00:00"
   },
   "0x61be752b093bb2ac3b7019360543fa97056eb2b6": {
    "submitted": [
