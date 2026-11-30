@@ -339,8 +339,8 @@
   "0x722af8d348a7b3c287f7378c811b0f373c2a5f22": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-11-28T21:05:29.965882+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T03:24:00.035209+00:00"
   },
   "0xf4a6ea6e9a424efaaaf97fa7d8cd332ae7306994": {
    "submitted": [
@@ -353,11 +353,16 @@
      "url": "https://f1i.com/news/579148-norris-shocked-by-mercedes-pace-sets-2027-benchmark-for-mclaren.html",
      "summary": "In a report published on November 28, 2026, Lando Norris commented on the performance gap between McLaren and Mercedes at the Qatar Grand Prix, stating: 'I am, yeah, surprised by the gap... but it's a",
      "id": "d826c84b-083b-4532-8114-7fff90d4fa11"
+    },
+    {
+     "url": "https://www.gpblog.com/en/news/f1-standings-ferrari-and-verstappen-seal-p2-in-championships-at-qatar-gp",
+     "summary": "Following the 2026 Qatar Grand Prix, the official F1 Drivers' Championship standings published by GPblog on November 29, 2026, list George Russell in 3rd position with 282 points and Lando Norris in 5",
+     "id": "9b70eb5f-a847-4580-a232-deeca94e6334"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-28T22:59:54.983284+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T03:24:00.035209+00:00"
   },
   "0xc99496a87eaaf0c38b9788be1336a5ab0f04a04b": {
    "submitted": [
@@ -365,11 +370,16 @@
      "url": "https://haberkibris.com/kisi-bir-yil-icinde-yolsuzlukla-mucadele-otoritesi-kuracagiz-1538-2026-11-27.html",
      "summary": "On November 27, 2026, Mehmet Kale Kişi, the General Secretary and parliamentary candidate for the Republican Turkish Party (CTP), announced the party's platform regarding the establishment of an indep",
      "id": "3327ce23-da6a-47d4-857c-d112ef0f1d3a"
+    },
+    {
+     "url": "https://en.politis.com.cy/in-depth/cyprus-issue/1076404/new-voting-rules-as-turkish-cypriots-prepare-for-6-december-elections",
+     "summary": "On November 29, 2026, Politis reported that 400 candidates from eight parties and seven independents are competing for the 50 seats in the Northern Cyprus Assembly election scheduled for December 6, 2",
+     "id": "360a6eb7-9bd4-4bee-a410-4396180e3284"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-28T22:59:54.983284+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T03:24:00.035209+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
    "submitted": [
