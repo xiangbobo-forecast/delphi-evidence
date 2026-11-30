@@ -428,11 +428,16 @@
      "url": "https://bayobserver.ca/byelection-in-brant-could-spell-trouble-for-pierre-poilievres-leadership/",
      "summary": "On November 28, 2026, the Bay Observer published details regarding candidate dynamics in the upcoming December 7 Brantford–Brant South federal by-election. According to the report, Conservative Leader",
      "id": "c1edecd1-3bcc-4d37-a022-f82e47077dc7"
+    },
+    {
+     "url": "https://www.theglobeandmail.com/politics/article-brantford-brant-south-by-election-centre-canadas-political-universe/",
+     "summary": "On November 28, 2026, The Globe and Mail reported on caucus frustration within the Conservative Party of Canada ahead of the December 7 federal by-election in Brantford–Brant South. Four Conservative ",
+     "id": "0c3d234e-435e-466d-95b7-10b2a238ed0c"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-11-29T03:08:58.784631+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T07:58:27.301202+00:00"
   },
   "0xdd37d817d1c69aaeca3c4cee5e894943f567d604": {
    "submitted": [
@@ -445,11 +450,16 @@
      "url": "https://www.cbc.ca/news/politics/brantford-byelection-dave-carrol-independent-conservative-9.7438039",
      "summary": "On November 27, 2026, CBC News reported that Independent candidate Dave Carrol is challenging official Conservative candidate Kevin Davis in Brantford-Brant South, one of the six federal by-elections ",
      "id": "8245395e-8f49-4fc4-b507-cd907a693301"
+    },
+    {
+     "url": "https://www.lapresse.ca/actualites/politique/2026-11-28/election-partielle-dans-rosemont-la-petite-patrie/le-npd-espere-defendre-son-seul-chateau-fort-au-quebec.php",
+     "summary": "On November 28, 2026, La Presse reported on the upcoming December 7 federal by-election in Rosemont–La Petite-Patrie, noting that Liberal Prime Minister Mark Carney holds a 61% approval rating in Queb",
+     "id": "2c54312c-8bda-415d-aab5-093d3e82ecb0"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-29T05:23:40.762442+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T07:58:27.301202+00:00"
   },
   "0xee8036ac40090b83b329b8753eb3e55d603f6b45": {
    "submitted": [
