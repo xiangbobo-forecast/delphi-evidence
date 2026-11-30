@@ -522,14 +522,20 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-11-29T09:09:45.478617+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T11:27:31.192738+00:00"
   },
   "0x87ae0bb3a3545c5aa2a149c8b63fc82b50d84b6a": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-11-29T09:09:45.478617+00:00"
+   "submitted": [
+    {
+     "url": "https://millingmea.com/south-africas-wheat-harvest-forecast-lowers-to-1-73m-tonnes-amid-yield-challenges/",
+     "summary": "On November 30, 2026, the South African Crop Estimates Committee released its fourth estimate for the 2026/27 winter wheat harvest, reducing the production forecast by 3% from October to 1.73 million ",
+     "id": "51a9fa92-4130-41eb-97ab-72fcc790ca4e"
+    }
+   ],
+   "direction": "no",
+   "checks": 3,
+   "last_checked": "2026-11-30T11:27:31.192738+00:00"
   },
   "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12": {
    "submitted": [
@@ -545,14 +551,14 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-29T09:09:45.478617+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T11:27:31.192738+00:00"
   },
   "0x1506b63964c03013bb2de1564fa790945193779d": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-11-29T11:08:21.351751+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T11:27:31.192738+00:00"
   },
   "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8": {
    "submitted": [],
