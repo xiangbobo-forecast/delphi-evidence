@@ -475,8 +475,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-29T05:23:40.762442+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T09:45:39.479280+00:00"
   },
   "0xaaceb07371e4038fc4f081bc9fb14b43a017fe05": {
    "submitted": [
@@ -484,11 +484,16 @@
      "url": "https://www.vavel.com/br/futebol-internacional/2026/11/26/1280812-liverpool-vence-brugge-com-assistencia-de-alisson.html",
      "summary": "Following their 1-0 victory against Feyenoord on Matchday 5, FC Porto currently holds a position that keeps them in contention for the top 24 of the 2026/27 UEFA Champions League league-phase table. T",
      "id": "dfde1086-9cf0-49f2-a4ec-98ac6e30e176"
+    },
+    {
+     "url": "https://diadejogo.pt/noticias/fc-porto-sporting-os-onzes-provaveis-2026-11-29",
+     "summary": "As of November 29, 2026, FC Porto has secured a 1-0 victory against Feyenoord in their fifth UEFA Champions League match, a result that the source notes 're-ignited the accounts for qualification to t",
+     "id": "2032a649-26ef-4d99-a1c5-34bacccc5cdf"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-29T07:37:04.159375+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T09:45:39.479280+00:00"
   },
   "0x516fe83b5bc73293937c4a1d2bbc777cfdec40f3": {
    "submitted": [
@@ -499,14 +504,14 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-11-29T07:37:04.159375+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T09:45:39.479280+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-11-29T09:09:45.478617+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T09:45:39.479280+00:00"
   },
   "0x1340f8f42377054932a7f9ffd5d1d590a5992567": {
    "submitted": [
