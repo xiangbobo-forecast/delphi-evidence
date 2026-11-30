@@ -109,8 +109,8 @@
   "0xa96dc716066329d666f3c50e6d8f71c701347296": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-11-29T15:02:46.288356+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-30T15:27:21.598216+00:00"
   },
   "0x96fd040517bbf73b2980e700e9a164d6efe672ec": {
    "submitted": [
@@ -118,11 +118,16 @@
      "url": "https://note.com/sekai_no_asa/n/n40cec0365aa5?hl=en",
      "summary": "On November 27, 2026 the World Morning digest reported: \"Canada: Northern highway designated as a project of national importance; AI computing fund expanded\" (World Morning, 27 Nov 2026). The announce",
      "id": "fdf33746-e8e3-4d5b-9aaa-4010748d4111"
+    },
+    {
+     "url": "https://www.poundsterlinglive.com/cad/23963-pound-to-canadian-dollar-week-ahead-forecast-loonie-upper-hand",
+     "summary": "On November 30, 2026, Pound Sterling Live reported that the Canadian unemployment rate for November is 'expected to hold at or just below October's 6.7%'. This expectation of a rate at or below 6.7% p",
+     "id": "f4a7dfb7-2268-4c4b-af42-a554c7bd7542"
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-11-29T15:02:46.288356+00:00"
+   "checks": 5,
+   "last_checked": "2026-11-30T15:27:21.598216+00:00"
   },
   "0x6d14f2291c886a3469e988a7f80d307802a40c0a": {
    "submitted": [
@@ -622,11 +627,16 @@
      "url": "https://www.thehansindia.com/sports/world-chess-championship-gukesh-springs-a-surprise-on-sindarov-in-drawn-fourth-game-1146806",
      "summary": "As of the conclusion of the fourth game of the 2026 FIDE World Chess Championship, the match score is tied at 2-2. The report states: 'The match is currently tied 2-2 with 10 more games to go.' This c",
      "id": "253e9766-3719-4a10-9b8f-22f1989d8207"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/sports/chess/gukesh-vs-sindarov-world-chess-championship-2026-live-updates-d-gukesh-javokhir-sindarov-game-6-live-score-geneva-switzerland/liveblog/136294976.cms",
+     "summary": "As of November 30, 2026, the FIDE World Chess Championship match score is 3-2 in favor of Javokhir Sindarov following his victory in Game 5. The Times of India reports: 'With the match score reading 3",
+     "id": "dd89acfb-739e-432c-a3bd-6e20b4aa75bd"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-11-29T13:24:18.194201+00:00"
+   "checks": 3,
+   "last_checked": "2026-11-30T15:27:21.598216+00:00"
   },
   "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9": {
    "submitted": [
