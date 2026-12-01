@@ -509,11 +509,16 @@
      "url": "https://www.nbcsports.com/soccer/news/uefa-champions-league-2026-27-league-phase-schedule-scores-how-to-watch-live",
      "summary": "The official schedule for the 2026-27 UEFA Champions League confirms that RB Leipzig will face Manchester United away on Matchday 6 (December 9, 2026) and RB Leipzig vs Shakhtar Donetsk on Matchday 7 ",
      "id": "9162422d-f7de-4502-9078-969eacd5d69b"
+    },
+    {
+     "url": "https://www.mdr.de/sport/fussball_1bl/fussball-bundesliga-sc-freiburg-rb-leipzig,spielbericht-scf-rbl-100.html",
+     "summary": "In the Bundesliga match on November 29, 2026, RB Leipzig drew 2-2 against SC Freiburg. RB Leipzig's goals were scored by Christopher Nkunku (53rd minute, penalty) and Christoph Baumgartner (90+3 minut",
+     "id": "9fa9d85a-baab-4ab2-a646-2caecc13af45"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-11-30T09:45:39.479280+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T16:22:18.187331+00:00"
   },
   "0xaaceb07371e4038fc4f081bc9fb14b43a017fe05": {
    "submitted": [
@@ -529,8 +534,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-11-30T09:45:39.479280+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T16:22:18.187331+00:00"
   },
   "0x516fe83b5bc73293937c4a1d2bbc777cfdec40f3": {
    "submitted": [
@@ -538,11 +543,16 @@
      "url": "https://www.theargus.co.uk/news/26770937.bus-strikes-set-go-ahead-across-sussex-pay-talks-fail/",
      "summary": "On November 27, 2026, The Argus reported that Go-Ahead bus drivers, represented by Unite, are scheduled to strike on December 1, 10, and 19, following the failure of pay negotiations. A company spokes",
      "id": "1ee540e1-ee25-49b7-9ac9-23952799b72e"
+    },
+    {
+     "url": "https://uk.news.yahoo.com/bus-company-committed-settling-pay-144921086.html",
+     "summary": "On December 1, 2026, Yahoo News UK reported that Unite union members at Brighton & Hove Buses, Metrobus, and Spirit of Sussex carried out a strike that caused 'significant disruption' to services. The",
+     "id": "3397046f-0a98-4129-a42e-707c2056c1ae"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-11-30T09:45:39.479280+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T16:22:18.187331+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [],
