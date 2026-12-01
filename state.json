@@ -417,20 +417,20 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-11-30T05:35:48.747272+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T08:50:09.523560+00:00"
   },
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-30T05:35:48.747272+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T08:50:09.523560+00:00"
   },
   "0xb1469a81604d3ba252d641f30559745e021426df": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-30T05:35:48.747272+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T08:50:09.523560+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
    "submitted": [
