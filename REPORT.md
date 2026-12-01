@@ -1,12 +1,14 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-01 16:39 UTC
+更新时间：2026-12-01 18:32 UTC
 
-- 已提交：68 条；已评判：67 条，覆盖 33 个市场（门槛：10 条、3 个市场）
+- 已提交：70 条；已评判：69 条，覆盖 34 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-01T18:28 | 0x1340f8f4 | accepted | 0.00 | This information was reviewed against the market question. |
+| 2026-12-01T18:23 | 0x9a6645fb | duplicate | 0.00 | We already have this information. |
 | 2026-12-01T16:36 | 0x516fe83b | duplicate | 0.00 | We already have this information. |
 | 2026-12-01T16:27 | 0xee8036ac | irrelevant | 0.00 | The submission reports on RB Leipzig's Bundesliga match against SC Freiburg on N |
 | 2026-12-01T12:45 | 0xda797f5f | duplicate | 0.00 | We already have this information. |
