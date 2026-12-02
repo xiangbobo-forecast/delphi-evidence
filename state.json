@@ -793,6 +793,42 @@
    "direction": null,
    "checks": 1,
    "last_checked": "2026-12-02T18:11:07.793670+00:00"
+  },
+  "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+  },
+  "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98": {
+   "submitted": [
+    {
+     "url": "https://www.nzz.ch/schweiz/bundesratswahl-2026",
+     "summary": "On December 1, 2026, the Neue Zürcher Zeitung reported that the Swiss People's Party (SVP) is experiencing internal division regarding its official ticket for the Federal Council election to replace G",
+     "id": "5174b88a-856c-4916-baf9-7b13555837bd"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+  },
+  "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+  },
+  "0x64f61950532853d162d36b640098eaabaf750497": {
+   "submitted": [
+    {
+     "url": "https://tvn24.pl/tvnmeteo/prognoza/prognoza-dlugoterminowa-na-grudzien-2026-rosyjski-model-widzi-na-mala-epoke-lodowcowa-pogoda-na-swieta-st9366020",
+     "summary": "A long-term weather forecast published by TVN Meteo on December 2, 2026, reports that Poland has entered a 'thermal winter' with average daily temperatures falling below 0 degrees Celsius. The article",
+     "id": "f721b525-ed92-474a-a8cf-7efe22d5f8bc"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-02T20:20:38.347643+00:00"
   }
  }
 }
