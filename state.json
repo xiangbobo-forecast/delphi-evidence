@@ -829,6 +829,30 @@
    "direction": "no",
    "checks": 1,
    "last_checked": "2026-12-02T20:20:38.347643+00:00"
+  },
+  "0x736881742146118313d7280fda6e396ec9a8fd92": {
+   "submitted": [
+    {
+     "url": "https://www.bigislandvideonews.com/2026/11/30/kilauea-volcano-update-for-monday-november-30/",
+     "summary": "A Big Island Video News report from November 30, 2026, citing the USGS Hawaiian Volcano Observatory, states that 'forecast models indicate the next episode, 58, is likely to occur sometime between Fri",
+     "id": "7b6580f5-259a-4de7-819f-4086a2014800"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-02T22:14:08.645631+00:00"
+  },
+  "0xff127729d373c7c5b1b5b401a8fde2326d6d5817": {
+   "submitted": [
+    {
+     "url": "https://www.cleanenergywire.org/factsheets/qa-germany-nears-agreement-renewables-support-mechanism-reforms",
+     "summary": "A Clean Energy Wire report published on December 2, 2026, details that negotiations regarding the Renewable Energy Act (EEG) reform are ongoing and expected to last until mid-December. The article not",
+     "id": "445f39c8-051f-47fe-8701-537e7c16153e"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-02T22:14:08.645631+00:00"
   }
  }
 }
