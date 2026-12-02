@@ -109,8 +109,8 @@
   "0xa96dc716066329d666f3c50e6d8f71c701347296": {
    "submitted": [],
    "direction": null,
-   "checks": 5,
-   "last_checked": "2026-11-30T15:27:21.598216+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T02:37:46.042463+00:00"
   },
   "0x96fd040517bbf73b2980e700e9a164d6efe672ec": {
    "submitted": [
@@ -123,11 +123,16 @@
      "url": "https://www.poundsterlinglive.com/cad/23963-pound-to-canadian-dollar-week-ahead-forecast-loonie-upper-hand",
      "summary": "On November 30, 2026, Pound Sterling Live reported that the Canadian unemployment rate for November is 'expected to hold at or just below October's 6.7%'. This expectation of a rate at or below 6.7% p",
      "id": "f4a7dfb7-2268-4c4b-af42-a554c7bd7542"
+    },
+    {
+     "url": "https://beinsure.com/news/canadas-economic-growth-beating-forecasts/",
+     "summary": "On November 30, 2026, Beinsure reported that Statistics Canada data showed Canadian real GDP expanded at an annualized rate of 2.2% in Q3 2026, noting that 'Inflation and unemployment complicate Canad",
+     "id": "5784fc59-e063-44f5-afdc-58e330553241"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-11-30T15:27:21.598216+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T02:37:46.042463+00:00"
   },
   "0x6d14f2291c886a3469e988a7f80d307802a40c0a": {
    "submitted": [
@@ -145,8 +150,8 @@
   "0x20dee82eb91956386496658e86ce5696edd09b25": {
    "submitted": [],
    "direction": null,
-   "checks": 5,
-   "last_checked": "2026-11-30T17:23:23.357858+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T02:37:46.042463+00:00"
   },
   "0x55224cfb33522244ac64f969e5a38a5d4413fc23": {
    "submitted": [
@@ -154,11 +159,16 @@
      "url": "https://www.nikkei.com/article/DGXZQOMG303YD0Q6A131C2000000/",
      "summary": "According to a report by the Nikkei, the Japan Center for Economic Research's 'NEEDS' forecast, which incorporates the Cabinet Office's preliminary GDP data released on November 16, estimates that Jap",
      "id": "c2d99f84-c6e6-445d-8c7b-f74dec84bb41"
+    },
+    {
+     "url": "https://www.nikkei.com/article/DGXZQOUA015I30R01C26A2000000/",
+     "summary": "According to a report by the Nikkei published on December 1, 2026, a survey of 10 private-sector economists regarding the upcoming second preliminary estimate for Japan's July-September 2026 GDP shows",
+     "id": "a0940407-03da-4261-a997-f6c8c08958e8"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-11-30T17:23:23.357858+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T02:37:46.042463+00:00"
   },
   "0x71917b135a4702a3ae7276acbb2c42509e72ea8c": {
    "submitted": [

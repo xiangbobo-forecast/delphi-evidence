@@ -1,13 +1,15 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-02 00:13 UTC
+更新时间：2026-12-02 02:56 UTC
 
-- 已提交：74 条；已评判：72 条，覆盖 36 个市场（门槛：10 条、3 个市场）
+- 已提交：76 条；已评判：75 条，覆盖 36 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
-| 2026-12-02T00:08 | 0x99b2f78a | None | 0.00 | None |
+| 2026-12-02T02:54 | 0x55224cfb | duplicate | 0.00 | We already have this information. |
+| 2026-12-02T02:44 | 0x96fd0405 | duplicate | 0.00 | We already have this information. |
+| 2026-12-02T00:08 | 0x99b2f78a | duplicate | 0.00 | We already have this information. |
 | 2026-12-02T00:01 | 0x829818f0 | irrelevant | 0.00 | The submission reports that Brazil's electricity tariff flag for December 2026 i |
 | 2026-12-01T20:47 | 0xa0dc997a | duplicate | 0.00 | We already have this information. |
 | 2026-12-01T20:37 | 0x141c1def | irrelevant | 0.00 | This information does not bear on the market question. |
