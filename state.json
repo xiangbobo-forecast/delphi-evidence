@@ -745,6 +745,30 @@
    "direction": null,
    "checks": 4,
    "last_checked": "2026-12-02T06:27:31.257770+00:00"
+  },
+  "0x554c5eaddb48582854d76a6fda7da4901eb4c507": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-02T14:36:20.808532+00:00"
+  },
+  "0xf765c6f9db1e55dc3f3833783384e314c0a1ff90": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-02T14:36:20.808532+00:00"
+  },
+  "0x0f5cc46a1388ebee90fad0108e85ae40f23fd4de": {
+   "submitted": [
+    {
+     "url": "https://www.racefans.net/2026/12/02/red-bull-vs-mclaren-haas-vs-audi-and-more-talking-points-for-the-2026-abu-dhabi-grand-prix/",
+     "summary": "RaceFans article dated 2 December 2026 reports that “Red Bull and McLaren head into the final round tied on points, with the former ahead on count‑back of results.” The article also adds that a slip f",
+     "id": "d3c4e0db-7e51-47e7-bdba-525bd7a4f7e6"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-02T14:36:20.808532+00:00"
   }
  }
 }
