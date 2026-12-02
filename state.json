@@ -636,10 +636,16 @@
    "last_checked": "2026-12-01T20:27:36.275997+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
-   "submitted": [],
-   "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-30T13:44:15.096584+00:00"
+   "submitted": [
+    {
+     "url": "https://gazetamercantil.com/bandeira-tarifaria-dezembro-2026",
+     "summary": "On December 1, 2026, Gazeta Mercantil reported that the electricity tariff flag for December 2026 is green, meaning there will be no additional charges on consumer bills for the third consecutive mont",
+     "id": "9dd80519-0b2e-4a2d-938b-d642e8638906"
+    }
+   ],
+   "direction": "no",
+   "checks": 4,
+   "last_checked": "2026-12-01T23:57:47.656588+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
@@ -674,11 +680,16 @@
      "url": "https://news.tf.co.kr/read/ptoday/2394613.htm",
      "summary": "On November 29, 2026, the Democratic Party's floor leadership announced that the National Assembly will not hold a plenary session on December 1, 2026, and will instead focus on the budget on December",
      "id": "d2be05c4-e00c-47aa-9bd6-19b27fb3395c"
+    },
+    {
+     "url": "https://www.kmib.co.kr/en/article/20261201501957",
+     "summary": "On December 1, 2026, the Democratic Party, Rebuilding Korea Party, and Progressive Party lawmakers on the National Assembly's Legislation and Judiciary Committee indicated they are considering delayin",
+     "id": "a5391573-51b2-4b8e-a724-a767237e65fb"
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-11-30T13:44:15.096584+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-01T23:57:47.656588+00:00"
   },
   "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69": {
    "submitted": [
