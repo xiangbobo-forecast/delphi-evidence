@@ -179,14 +179,14 @@
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-11-30T19:27:23.121879+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T06:27:31.257770+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 5,
-   "last_checked": "2026-11-30T19:27:23.121879+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-02T06:27:31.257770+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -729,17 +729,22 @@
      "url": "https://note.com/fast_laelia2536/n/n5d374a35ce14?hl=en",
      "summary": "On November 28, 2026, it was reported that deliberations on the Worker Burden Reduction Support Grants bill are scheduled to resume on December 2, 2026, following the rejection of a censure motion aga",
      "id": "2e52200a-224a-4751-8d22-e6cd86a07475"
+    },
+    {
+     "url": "https://note.com/cap_marunouchi/n/nc3462eec600f?hl=en",
+     "summary": "On December 2, 2026, it was reported that while the bill to reduce 31 proportional representation seats in the House of Representatives passed the Lower House on December 1, its enactment within the c",
+     "id": "74a7e2e6-1923-456b-80e0-335739f05add"
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-11-30T17:23:23.357858+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-02T06:27:31.257770+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-11-30T17:23:23.357858+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-02T06:27:31.257770+00:00"
   }
  }
 }
