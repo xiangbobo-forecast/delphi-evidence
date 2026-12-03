@@ -370,14 +370,14 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T04:24:08.878623+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T06:44:03.745663+00:00"
   },
   "0x722af8d348a7b3c287f7378c811b0f373c2a5f22": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-01T04:24:08.878623+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T06:44:03.745663+00:00"
   },
   "0xf4a6ea6e9a424efaaaf97fa7d8cd332ae7306994": {
    "submitted": [
@@ -415,8 +415,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-12-01T04:24:08.878623+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T06:44:03.745663+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
    "submitted": [
@@ -424,11 +424,16 @@
      "url": "https://www.zurnal24.si/slovenija/to-ni-vec-razprava-o-zakonu-to-je-politicni-marketing-468803",
      "summary": "An article published on November 27, 2026, in Zurnal24 confirms that the legislative referendum on the 'Zakon o interventnih ukrepih za razvoj Slovenije' (ZIURS) is scheduled to take place on December",
      "id": "18984c01-1165-4565-9af6-386e2ff2dfb7"
+    },
+    {
+     "url": "https://www.domovina.je/sindikati-in-nevladniki-pred-referendumom-stopnjujejo-mobilizacijo",
+     "summary": "On December 2, 2026, the Slovenian news outlet Domovina reported that trade union centers and the '8th of March' Institute, led by Nika Kovač, have intensified their mobilization efforts against the '",
+     "id": "b61223eb-8d83-40b3-b496-e1fa692be735"
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T08:50:09.523560+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T06:44:03.745663+00:00"
   },
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
