@@ -148,10 +148,16 @@
    "done": "cap_reached"
   },
   "0x20dee82eb91956386496658e86ce5696edd09b25": {
-   "submitted": [],
-   "direction": null,
-   "checks": 6,
-   "last_checked": "2026-12-02T02:37:46.042463+00:00"
+   "submitted": [
+    {
+     "url": "https://valencianews.es/tendencias/tiempo-comunitat-valenciana-puente-diciembre-2026/",
+     "summary": "The article states that the Spanish meteorological agency AEMET forecasts rain on Sunday 6 December 2026, the day of the Valencia Marathon, with precipitation likely in the southern part of the provin",
+     "id": "61e8fb3a-9e61-475f-876d-ba9f5708bb80"
+    }
+   ],
+   "direction": "no",
+   "checks": 7,
+   "last_checked": "2026-12-03T18:17:04.873683+00:00"
   },
   "0x55224cfb33522244ac64f969e5a38a5d4413fc23": {
    "submitted": [
@@ -164,11 +170,16 @@
      "url": "https://www.nikkei.com/article/DGXZQOUA015I30R01C26A2000000/",
      "summary": "According to a report by the Nikkei published on December 1, 2026, a survey of 10 private-sector economists regarding the upcoming second preliminary estimate for Japan's July-September 2026 GDP shows",
      "id": "a0940407-03da-4261-a997-f6c8c08958e8"
+    },
+    {
+     "url": "https://www.ainvest.com/news/japan-gdp-print-noise-refinancing-bill-won-2612/",
+     "summary": "The AInvest article dated 2026‑12‑03 reports that “Preliminary Cabinet Office data, released in mid‑November, showed output falling 0.1% at an annualized rate — 0.02% on the quarter” (Japan’s Q3 2026 ",
+     "id": "fab55a38-06ad-44e6-92e6-6b9067358274"
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-02T02:37:46.042463+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-03T18:17:04.873683+00:00"
   },
   "0x71917b135a4702a3ae7276acbb2c42509e72ea8c": {
    "submitted": [
@@ -658,8 +669,8 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T20:27:36.275997+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T18:17:04.873683+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
    "submitted": [
@@ -670,8 +681,8 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T23:57:47.656588+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T18:17:04.873683+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
