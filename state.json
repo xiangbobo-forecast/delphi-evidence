@@ -853,6 +853,36 @@
    "direction": "no",
    "checks": 1,
    "last_checked": "2026-12-02T22:14:08.645631+00:00"
+  },
+  "0xf04e9d35f967b78ba571683b042816c22fa1092c": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-03T00:14:42.206583+00:00"
+  },
+  "0x9b1f375767e95d217e86f187fd8ab429120ed251": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-03T00:14:42.206583+00:00"
+  },
+  "0x58bda109e93d175fb31a70af639fce2336e58503": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-03T00:14:42.206583+00:00"
+  },
+  "0x753cfef1272067f5acf9c49945e01f8a6a9a3dcf": {
+   "submitted": [
+    {
+     "url": "https://starlust.org/aurora-forecast-northern-lights-could-be-visible-from-michigan-maine-other-u-s-states-on-dec-3/",
+     "summary": "According to a NOAA SWPC space weather forecast reported by Starlust on December 2, 2026, the planetary K-index is predicted to reach a value of 5.00 during the late hours of December 3, 2026. The rep",
+     "id": "3693e6bf-efd2-4853-9e98-5e7fabed9ce1"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-03T00:14:42.206583+00:00"
   }
  }
 }
