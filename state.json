@@ -438,14 +438,20 @@
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-01T08:50:09.523560+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T10:57:05.019855+00:00"
   },
   "0xb1469a81604d3ba252d641f30559745e021426df": {
-   "submitted": [],
-   "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-01T08:50:09.523560+00:00"
+   "submitted": [
+    {
+     "url": "https://editorial.rottentomatoes.com/article/rotten-tomatoes-predicts-the-2027-golden-globes-nominations/",
+     "summary": "In an article published on December 2, 2026, Rotten Tomatoes released its predictions for the 84th Annual Golden Globes nominations. In the category of 'Best Motion Picture – Drama,' the site lists th",
+     "id": "6917d95c-c769-45c5-8ce7-764c86f7d209"
+    }
+   ],
+   "direction": "no",
+   "checks": 5,
+   "last_checked": "2026-12-03T10:57:05.019855+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
    "submitted": [
@@ -549,8 +555,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-12-01T16:22:18.187331+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T10:57:05.019855+00:00"
   },
   "0x516fe83b5bc73293937c4a1d2bbc777cfdec40f3": {
    "submitted": [
@@ -566,8 +572,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-12-01T16:22:18.187331+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T10:57:05.019855+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [
