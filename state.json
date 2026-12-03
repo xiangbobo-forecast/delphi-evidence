@@ -190,14 +190,14 @@
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-02T06:27:31.257770+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-03T20:19:28.772315+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 6,
-   "last_checked": "2026-12-02T06:27:31.257770+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-03T20:19:28.772315+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -764,14 +764,20 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-02T06:27:31.257770+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T20:19:28.772315+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
-   "submitted": [],
-   "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-02T06:27:31.257770+00:00"
+   "submitted": [
+    {
+     "url": "https://www.cnbctv18.com/india/environment/delhis-cleanest-november-in-11-years-what-helped-improve-air-quality-20047485.htm",
+     "summary": "A report published by CNBC TV18 on December 3, 2026, states that Delhi recorded its cleanest November in 11 years, with a monthly average Air Quality Index (AQI) of 299. The report notes that Delhi di",
+     "id": "c136f371-de78-4212-a0d6-b4fb1b563808"
+    }
+   ],
+   "direction": "no",
+   "checks": 5,
+   "last_checked": "2026-12-03T20:19:28.772315+00:00"
   },
   "0x554c5eaddb48582854d76a6fda7da4901eb4c507": {
    "submitted": [],
