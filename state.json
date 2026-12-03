@@ -581,11 +581,16 @@
      "url": "https://www.ecoticias.com/en/noaa-december-2026-outlook-very-strong-el-nino-warm-northern-us/54772/",
      "summary": "On November 30, 2026, the NOAA Climate Prediction Center issued its monthly temperature outlook for December 2026, which states that 'above-normal temperatures are favored across the northern tier of ",
      "id": "58e7fdcd-07fa-4c5b-8d15-dccac0e4ebde"
+    },
+    {
+     "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/new-york-city-ny-10007",
+     "summary": "WeatherBug’s 10‑day forecast for New York City, posted on 3 December 2026, lists the low temperature for Thursday 10 December 2026 as 38 °F (“Night 38 °F … Low temperature around 38 °F”). This is a co",
+     "id": "f1b82c4d-4e71-462f-8404-ec8f75c34aeb"
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-12-01T18:19:41.407314+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T14:42:04.949199+00:00"
   },
   "0x1340f8f42377054932a7f9ffd5d1d590a5992567": {
    "submitted": [
@@ -601,8 +606,8 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T18:19:41.407314+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T14:42:04.949199+00:00"
   },
   "0x87ae0bb3a3545c5aa2a149c8b63fc82b50d84b6a": {
    "submitted": [
@@ -613,8 +618,8 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-01T20:27:36.275997+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T14:42:04.949199+00:00"
   },
   "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12": {
    "submitted": [
@@ -641,8 +646,8 @@
   "0x1506b63964c03013bb2de1564fa790945193779d": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-01T20:27:36.275997+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-03T14:42:04.949199+00:00"
   },
   "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8": {
    "submitted": [
