@@ -943,6 +943,36 @@
    "direction": "yes",
    "checks": 2,
    "last_checked": "2026-12-04T09:34:05.830636+00:00"
+  },
+  "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8": {
+   "submitted": [
+    {
+     "url": "https://vm.ru/news/1379093-meteorolog-shuvalov-ottepel-v-moskve-ozhidaetsya-posle-vyhodnyh",
+     "summary": "On December 4, 2026, Alexander Shuvalov, head of the Meteo weather forecasting center, stated in an interview with RT (reported by Vechernyaya Moskva) that a thaw is expected in Moscow following the D",
+     "id": "bae0bc90-14da-4e99-8b52-52f6cdcba0bb"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-04T13:42:10.863661+00:00"
+  },
+  "0x62139d409223b58e6e4cc2db9520df041f7d756c": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-04T13:42:10.863661+00:00"
+  },
+  "0x9dd64e4fa433ebff46cf9632917d8ed285b390bc": {
+   "submitted": [
+    {
+     "url": "https://uk.news.yahoo.com/south-east-london-could-face-160000060.html",
+     "summary": "The UK Met Office long-range forecast published on December 3, 2026, indicates that temperatures across southern England are expected to be 'nearer normal' between Monday, December 7 and Wednesday, De",
+     "id": "1d4d7153-eebc-43d3-ae72-a11a5a147e5b"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-04T13:42:10.863661+00:00"
   }
  }
 }
