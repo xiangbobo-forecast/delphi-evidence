@@ -786,10 +786,16 @@
    "last_checked": "2026-12-03T22:08:04.500907+00:00"
   },
   "0xf765c6f9db1e55dc3f3833783384e314c0a1ff90": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T14:36:20.808532+00:00"
+   "submitted": [
+    {
+     "url": "https://www.cope.es/emisoras/comunidad-valenciana/valencia-provincia/valencia/noticias/maraton-valencia-mira-cielo-amenaza-lluvia-domingo-ilusion-batir-record-mundo-20261203_3487954.html",
+     "summary": "In an interview published on December 3, 2026, by COPE Valencia, the director of the Valencia Marathon, Paco Borao, stated that organizers are targeting a world record in the women's category: \"Tenemo",
+     "id": "3ace33f9-9721-4f9e-a604-f67ab3db38f3"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-12-04T00:02:33.787848+00:00"
   },
   "0x0f5cc46a1388ebee90fad0108e85ae40f23fd4de": {
    "submitted": [
@@ -797,11 +803,16 @@
      "url": "https://www.racefans.net/2026/12/02/red-bull-vs-mclaren-haas-vs-audi-and-more-talking-points-for-the-2026-abu-dhabi-grand-prix/",
      "summary": "RaceFans article dated 2 December 2026 reports that “Red Bull and McLaren head into the final round tied on points, with the former ahead on count‑back of results.” The article also adds that a slip f",
      "id": "d3c4e0db-7e51-47e7-bdba-525bd7a4f7e6"
+    },
+    {
+     "url": "https://worldinsport.com/abu-dhabi-grand-prix-2026-preview/",
+     "summary": "The World in Sport article published on December 3, 2026, confirms that heading into the final Abu Dhabi Grand Prix weekend, 'Red Bull and McLaren are locked in a battle for third place in the Constru",
+     "id": "25cfef4c-76d6-4016-9254-52f87491b7e4"
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-02T14:36:20.808532+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T00:02:33.787848+00:00"
   },
   "0xf7a00109e33ade19b48217c3a8803df4bc070299": {
    "submitted": [],
