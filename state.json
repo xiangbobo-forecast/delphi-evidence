@@ -333,8 +333,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 6,
-   "last_checked": "2026-12-03T02:50:45.047686+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-04T11:18:51.995057+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -387,8 +387,8 @@
   "0x722af8d348a7b3c287f7378c811b0f373c2a5f22": {
    "submitted": [],
    "direction": null,
-   "checks": 5,
-   "last_checked": "2026-12-03T06:44:03.745663+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-04T11:18:51.995057+00:00"
   },
   "0xf4a6ea6e9a424efaaaf97fa7d8cd332ae7306994": {
    "submitted": [
@@ -426,8 +426,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 5,
-   "last_checked": "2026-12-03T06:44:03.745663+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-04T11:18:51.995057+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
    "submitted": [
@@ -440,11 +440,16 @@
      "url": "https://www.domovina.je/sindikati-in-nevladniki-pred-referendumom-stopnjujejo-mobilizacijo",
      "summary": "On December 2, 2026, the Slovenian news outlet Domovina reported that trade union centers and the '8th of March' Institute, led by Nika Kovač, have intensified their mobilization efforts against the '",
      "id": "b61223eb-8d83-40b3-b496-e1fa692be735"
+    },
+    {
+     "url": "https://www.delo.si/novice/slovenija/izteka-se-kampanja-pred-nedeljskim-referendumom",
+     "summary": "On December 4, 2026, Slovenian news outlet Delo reported that 45,145 voters, or 2.66% of all eligible voters, cast their ballots during the first two days of early voting for the upcoming December 6 r",
+     "id": "e81a2794-84c7-40cb-99a5-b3461a0fadc7"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-12-03T06:44:03.745663+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-04T11:18:51.995057+00:00"
   },
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
