@@ -997,6 +997,36 @@
    "direction": null,
    "checks": 1,
    "last_checked": "2026-12-04T15:27:04.946043+00:00"
+  },
+  "0x0320fd1f4949fe136bc7258e865784b0f1a3bf09": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-04T17:22:34.534422+00:00"
+  },
+  "0x6c588a25adc15fce65fd285c4d3842da68525842": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-04T17:22:34.534422+00:00"
+  },
+  "0xe5127be6d9168bb0227fd39431182bf56c1c2a14": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-04T17:22:34.534422+00:00"
+  },
+  "0xe438f9d45b47f15bfabc3c845208312d4d1f3c8b": {
+   "submitted": [
+    {
+     "url": "https://www.seacoastecho.com/news/low-pressure-wave-train-to-bring-more-rain-next-week/article_e292ab4f-8e86-48f7-ba1d-7807ac2138b2.html",
+     "summary": "A report from the Seacoast Echo on December 4, 2026, states that a 'wave in a train of low pressure waves is forecast to move into the southern Great Plains on Sunday (Dec. 6) and another on Wednesday",
+     "id": "d02cb53a-cbd7-42c4-aca3-e9b94930db8e"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-04T17:22:34.534422+00:00"
   }
  }
 }
