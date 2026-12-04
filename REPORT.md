@@ -1,12 +1,14 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-04 21:31 UTC
+更新时间：2026-12-04 23:34 UTC
 
-- 已提交：100 条；已评判：98 条，覆盖 52 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：99 条，覆盖 51 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-04T23:30 | 0x1340f8f4 | duplicate | 0.00 | We already have this information. |
+| 2026-12-04T23:17 | 0xaaceb073 | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T21:29 | 0xb1469a81 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-04T21:14 | 0x30e56b06 | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T19:39 | 0xa9f80556 | accepted | 0.00 | This information was reviewed against the market question. |
@@ -59,6 +61,7 @@
 | 2026-11-29T23:09 | 0x48c2f4d7 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-11-29T19:20 | 0xb50e8126 | duplicate | 0.00 | We already have this information. |
 | 2026-11-29T15:21 | 0x96fd0405 | irrelevant | 0.00 | This information does not bear on the market question. |
+| 2026-11-29T15:06 | 0xfee878bd | duplicate | 0.00 | We already have this information. |
 | 2026-11-29T13:37 | 0x36f7937d | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-11-29T13:30 | 0x99b2f78a | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-11-29T11:22 | 0xfcea3adc | duplicate | 0.00 | We already have this information. |
@@ -103,5 +106,3 @@
 | 2026-11-26T05:45 | 0xbb266674 | irrelevant | 0.00 | The submission concerns the Asan City Council (a local government body), which i |
 | 2026-11-26T03:43 | 0x0d79f61a | duplicate | 0.00 | We already have this information. |
 | 2026-11-26T02:20 | 0x0d79f61a | accepted | 0.00 | This information was reviewed against the market question. |
-| 2026-11-26T01:57 | 0x191257a0 | duplicate | 0.00 | We already have this information. |
-| 2026-11-25T23:47 | 0x55b0fabf | duplicate | 0.00 | We already have this information. |
