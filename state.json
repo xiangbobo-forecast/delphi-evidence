@@ -454,8 +454,8 @@
   "0xd1bb54c4db20d24d2d1583b5c4841daf5c00e784": {
    "submitted": [],
    "direction": null,
-   "checks": 5,
-   "last_checked": "2026-12-03T10:57:05.019855+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-04T21:09:53.742655+00:00"
   },
   "0xb1469a81604d3ba252d641f30559745e021426df": {
    "submitted": [
@@ -463,11 +463,16 @@
      "url": "https://editorial.rottentomatoes.com/article/rotten-tomatoes-predicts-the-2027-golden-globes-nominations/",
      "summary": "In an article published on December 2, 2026, Rotten Tomatoes released its predictions for the 84th Annual Golden Globes nominations. In the category of 'Best Motion Picture – Drama,' the site lists th",
      "id": "6917d95c-c769-45c5-8ce7-764c86f7d209"
+    },
+    {
+     "url": "https://awardswatch.com/2027-golden-globe-nomination-predictions-motion-picture/",
+     "summary": "In an article published on December 4, 2026, Awards Watch released its final nomination predictions for the 84th Golden Globe Awards. In the category of 'Best Motion Picture (Drama)', the publication ",
+     "id": "d430707c-1feb-403c-b3c2-d648fae721f0"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-12-03T10:57:05.019855+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-04T21:09:53.742655+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
    "submitted": [
@@ -1057,6 +1062,24 @@
    "direction": null,
    "checks": 1,
    "last_checked": "2026-12-04T19:28:43.963995+00:00"
+  },
+  "0x30e56b064ccaf3447d626366d9e8c37153d9ae50": {
+   "submitted": [
+    {
+     "url": "https://www.theargus.co.uk/news/26785423.withdean-swimming-pool-costs-soar-9-million/",
+     "summary": "A report for the Brighton and Hove City Council Cabinet meeting scheduled for December 10, 2026, states that the Withdean swimming pool project is 'no longer financially viable' due to costs rising fr",
+     "id": "0aa2c292-8fd6-4bb2-a102-36d95aeeb499"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-04T21:09:53.742655+00:00"
+  },
+  "0xe8683d5cbcc13a77cc3d18bbf1981f5698993f49": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-04T21:09:53.742655+00:00"
   }
  }
 }
