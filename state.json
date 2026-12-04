@@ -817,26 +817,32 @@
   "0xf7a00109e33ade19b48217c3a8803df4bc070299": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T18:11:07.793670+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T02:41:56.180519+00:00"
   },
   "0x9d69a2ee5eb93880ec8b096aacb9c80de53bcbd4": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T18:11:07.793670+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T02:41:56.180519+00:00"
   },
   "0x2d8f6b706892df09a222379bc8b7ba84cbd7d152": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T18:11:07.793670+00:00"
+   "submitted": [
+    {
+     "url": "https://www.nomadlawyer.org/colorado-world-cup-skiing-10th-mountain-division-camp-hale-guide-2026-2027",
+     "summary": "According to a guide published on December 3, 2026, regarding the 2026-27 ski season, the Beaver Creek men's alpine World Cup races are scheduled to take place from December 3 to December 6, 2026. The",
+     "id": "853e8988-0a67-4e9a-82d8-d9f40b43e7ea"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-12-04T02:41:56.180519+00:00"
   },
   "0xf00de802c030fdf469483b5ace3ecc553ae4b0dd": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T18:11:07.793670+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T02:41:56.180519+00:00"
   },
   "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
    "submitted": [],

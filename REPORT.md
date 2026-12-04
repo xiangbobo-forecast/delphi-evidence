@@ -1,12 +1,13 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-04 00:16 UTC
+更新时间：2026-12-04 02:57 UTC
 
-- 已提交：91 条；已评判：90 条，覆盖 46 个市场（门槛：10 条、3 个市场）
+- 已提交：92 条；已评判：91 条，覆盖 47 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-04T02:51 | 0x2d8f6b70 | no_information | 0.00 | The submission confirms that the Beaver Creek men's alpine World Cup races are s |
 | 2026-12-04T00:13 | 0x0f5cc46a | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T00:06 | 0xf765c6f9 | duplicate | 0.00 | We already have this information. |
 | 2026-12-03T20:38 | 0x2a157ad1 | accepted | 0.00 | This information was reviewed against the market question. |
