@@ -847,8 +847,8 @@
   "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T05:30:15.459527+00:00"
   },
   "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98": {
    "submitted": [
@@ -856,17 +856,22 @@
      "url": "https://www.nzz.ch/schweiz/bundesratswahl-2026",
      "summary": "On December 1, 2026, the Neue Zürcher Zeitung reported that the Swiss People's Party (SVP) is experiencing internal division regarding its official ticket for the Federal Council election to replace G",
      "id": "5174b88a-856c-4916-baf9-7b13555837bd"
+    },
+    {
+     "url": "https://www.20min.ch/story/bundesratswahl-anti-selenskij-russen-feiern-svp-aeschi-als-super-bundesrat-103672472",
+     "summary": "On December 3, 2026, 20 Minuten reported that left-wing parties (SP, Greens, and GLP) are considering supporting a 'wild' candidate such as Pierre Alain Schnegg for the Federal Council seat, provided ",
+     "id": "460a8802-df64-4274-a681-a5af551912da"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T05:30:15.459527+00:00"
   },
   "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T05:30:15.459527+00:00"
   },
   "0x64f61950532853d162d36b640098eaabaf750497": {
    "submitted": [
@@ -877,8 +882,8 @@
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-02T20:20:38.347643+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-04T05:30:15.459527+00:00"
   },
   "0x736881742146118313d7280fda6e396ec9a8fd92": {
    "submitted": [
