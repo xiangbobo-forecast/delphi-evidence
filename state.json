@@ -1098,14 +1098,14 @@
   "0x0ba8151e9fb470e69edd742753481e04e75fea78": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-04T19:28:43.963995+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T23:01:34.807572+00:00"
   },
   "0x1c2edbe360c3ff90bd68f35db4f887f724502175": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-04T19:28:43.963995+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T23:01:34.807572+00:00"
   },
   "0xa9f80556df616e5cb71552cf2d8aa66cbd855dc0": {
    "submitted": [
@@ -1113,17 +1113,22 @@
      "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-49-3-ordonnances-loi-speciale-quelle-serait-loption-preferable-pour-sebastien-lecornu",
      "summary": "In an interview published on December 2, 2026, Prime Minister Sébastien Lecornu stated that while he prefers a classic vote by both chambers for the 2027 budget, the presidential campaign makes this p",
      "id": "8bff3d23-0ab7-44db-8d4f-a2450a2dd45c"
+    },
+    {
+     "url": "https://www.infosimmo.com/maprimerenov-suspension-aides-renovation-2027/",
+     "summary": "On December 4, 2026, Minister of Public Accounts David Amiel stated on Franceinfo that a prolonged budgetary impasse regarding the 2027 finance bill could lead to the suspension of various state commi",
+     "id": "bc8f4b04-95a6-48fd-84f4-ea28db528844"
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-04T19:28:43.963995+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T23:01:34.807572+00:00"
   },
   "0x8db3c8a4e6096293da1257eafdf868ea2b8cfe3f": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-04T19:28:43.963995+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T23:01:34.807572+00:00"
   },
   "0x30e56b064ccaf3447d626366d9e8c37153d9ae50": {
    "submitted": [
