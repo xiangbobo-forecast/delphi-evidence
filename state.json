@@ -846,20 +846,20 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-04T00:02:33.787848+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T07:37:31.108599+00:00"
   },
   "0xf7a00109e33ade19b48217c3a8803df4bc070299": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-04T02:41:56.180519+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T07:37:31.108599+00:00"
   },
   "0x9d69a2ee5eb93880ec8b096aacb9c80de53bcbd4": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-04T02:41:56.180519+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T07:37:31.108599+00:00"
   },
   "0x2d8f6b706892df09a222379bc8b7ba84cbd7d152": {
    "submitted": [
@@ -867,11 +867,16 @@
      "url": "https://www.nomadlawyer.org/colorado-world-cup-skiing-10th-mountain-division-camp-hale-guide-2026-2027",
      "summary": "According to a guide published on December 3, 2026, regarding the 2026-27 ski season, the Beaver Creek men's alpine World Cup races are scheduled to take place from December 3 to December 6, 2026. The",
      "id": "853e8988-0a67-4e9a-82d8-d9f40b43e7ea"
+    },
+    {
+     "url": "https://www.repubblica.it/en/sport/skiing/2026/12/04/news/franzoni_fourth_in_downhill_at_beaver_creek_odermatt_dominates_scare_for_sarrazin_and_eichberger-425773393/",
+     "summary": "A report published on December 4, 2026, by la Repubblica notes that Lucas Pinheiro Braathen currently leads the overall World Cup standings with 300 points, having 'dominating three of the four techni",
+     "id": "423b1c48-66d9-42eb-81dd-ca6b263a6a27"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-04T02:41:56.180519+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T07:37:31.108599+00:00"
   },
   "0xf00de802c030fdf469483b5ace3ecc553ae4b0dd": {
    "submitted": [],
