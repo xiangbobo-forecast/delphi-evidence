@@ -1,12 +1,14 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-04 23:34 UTC
+更新时间：2026-12-05 02:10 UTC
 
-- 已提交：100 条；已评判：99 条，覆盖 51 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：99 条，覆盖 50 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-05T02:05 | 0xa0dc997a | no_information | 0.00 | This information adds nothing new for the market question. |
+| 2026-12-05T01:57 | 0x20dee82e | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T23:30 | 0x1340f8f4 | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T23:17 | 0xaaceb073 | duplicate | 0.00 | We already have this information. |
 | 2026-12-04T21:29 | 0xb1469a81 | accepted | 0.00 | This information was reviewed against the market question. |
@@ -104,5 +106,3 @@
 | 2026-11-26T08:05 | 0x6d14f229 | unverifiable | 0.00 | The submission cites a specific Yahoo Finance article from November 25, 2026, wi |
 | 2026-11-26T07:52 | 0x42fdc3fb | duplicate | 0.00 | We already have this information. |
 | 2026-11-26T05:45 | 0xbb266674 | irrelevant | 0.00 | The submission concerns the Asan City Council (a local government body), which i |
-| 2026-11-26T03:43 | 0x0d79f61a | duplicate | 0.00 | We already have this information. |
-| 2026-11-26T02:20 | 0x0d79f61a | accepted | 0.00 | This information was reviewed against the market question. |
