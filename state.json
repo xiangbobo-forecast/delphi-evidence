@@ -302,16 +302,22 @@
    "last_checked": "2026-12-05T05:22:44.599646+00:00"
   },
   "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326": {
-   "submitted": [],
-   "direction": null,
-   "checks": 7,
-   "last_checked": "2026-12-04T09:34:05.830636+00:00"
+   "submitted": [
+    {
+     "url": "https://www.buerger-geld.org/news/pflege/pflegegrad-hoeherstufen-vor-der-pflegereform-fuer-die-alten-punktgrenzen-zaehlt-der-antragseingang-bis-31-dezember/",
+     "summary": "An article published on December 5, 2026, on buerger-geld.org regarding the Pflegeneuordnungsgesetz (PNOG, BT-Drs. 21/8869) explicitly states: 'Verabschiedet ist die Reform allerdings noch nicht' (The",
+     "id": "74f07584-7086-4a05-a1a8-67c54d39a49a"
+    }
+   ],
+   "direction": "no",
+   "checks": 8,
+   "last_checked": "2026-12-05T15:00:56.489464+00:00"
   },
   "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1": {
    "submitted": [],
    "direction": null,
-   "checks": 7,
-   "last_checked": "2026-12-04T09:34:05.830636+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-05T15:00:56.489464+00:00"
   },
   "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94": {
    "submitted": [
@@ -428,11 +434,16 @@
      "url": "https://en.politis.com.cy/in-depth/cyprus-issue/1076404/new-voting-rules-as-turkish-cypriots-prepare-for-6-december-elections",
      "summary": "On November 29, 2026, Politis reported that 400 candidates from eight parties and seven independents are competing for the 50 seats in the Northern Cyprus Assembly election scheduled for December 6, 2",
      "id": "360a6eb7-9bd4-4bee-a410-4396180e3284"
+    },
+    {
+     "url": "https://serbestiyet.com/gunun-yazilari/kktcde-kritik-secim-degisim-mi-istikrar-mi-255008/",
+     "summary": "On December 5, 2026, the Turkish-language news outlet Serbestiyet published an article detailing the political context of the upcoming December 6, 2026, Northern Cyprus Assembly election. The report h",
+     "id": "0e40fe2d-421c-4090-95e3-a1b6df24d8c7"
     }
    ],
    "direction": "yes",
-   "checks": 6,
-   "last_checked": "2026-12-04T11:18:51.995057+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-05T15:00:56.489464+00:00"
   },
   "0x73df280b67b973e89250c624bebfef5fd7e70498": {
    "submitted": [
