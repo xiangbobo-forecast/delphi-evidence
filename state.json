@@ -879,16 +879,22 @@
    "last_checked": "2026-12-05T07:37:31.108599+00:00"
   },
   "0xf00de802c030fdf469483b5ace3ecc553ae4b0dd": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-04T02:41:56.180519+00:00"
+   "submitted": [
+    {
+     "url": "https://www.wetter.net/wetter-news/niedrigwasser-am-mittelrhein-frachter-muessen-bald-weniger-laden",
+     "summary": "On December 4, 2026, wetter.net reported that according to the forecast published by the Federal Institute for Hydrology (BfG), the water level at the Kaub gauge on the Rhine is projected to drop to a",
+     "id": "3b206167-56d7-4d00-abae-bda337fae4ad"
+    }
+   ],
+   "direction": "yes",
+   "checks": 3,
+   "last_checked": "2026-12-05T09:13:22.929973+00:00"
   },
   "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-04T05:30:15.459527+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T09:13:22.929973+00:00"
   },
   "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98": {
    "submitted": [
@@ -901,11 +907,16 @@
      "url": "https://www.20min.ch/story/bundesratswahl-anti-selenskij-russen-feiern-svp-aeschi-als-super-bundesrat-103672472",
      "summary": "On December 3, 2026, 20 Minuten reported that left-wing parties (SP, Greens, and GLP) are considering supporting a 'wild' candidate such as Pierre Alain Schnegg for the Federal Council seat, provided ",
      "id": "460a8802-df64-4274-a681-a5af551912da"
+    },
+    {
+     "url": "https://www.tagesanzeiger.ch/ueli-maurer-findet-aeschi-und-graber-sehr-gut-fuer-bundesrat-936186722001",
+     "summary": "On December 4, 2026, Tages-Anzeiger reported that former Federal Councillor Ueli Maurer publicly defended the SVP's official two-candidate ticket of Thomas Aeschi and Michael Graber to succeed Guy Par",
+     "id": "9e5f44db-e954-4645-87aa-e4d1958515b1"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-04T05:30:15.459527+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T09:13:22.929973+00:00"
   },
   "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
    "submitted": [],
