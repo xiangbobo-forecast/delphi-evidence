@@ -195,14 +195,14 @@
     }
    ],
    "direction": "no",
-   "checks": 7,
-   "last_checked": "2026-12-03T20:19:28.772315+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-05T03:22:26.601698+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 7,
-   "last_checked": "2026-12-03T20:19:28.772315+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-05T03:22:26.601698+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -708,11 +708,16 @@
      "url": "https://gazetamercantil.com/bandeira-tarifaria-dezembro-2026",
      "summary": "On December 1, 2026, Gazeta Mercantil reported that the electricity tariff flag for December 2026 is green, meaning there will be no additional charges on consumer bills for the third consecutive mont",
      "id": "9dd80519-0b2e-4a2d-938b-d642e8638906"
+    },
+    {
+     "url": "https://investidorsardinha.r7.com/opiniao/te-mentiram-sobre-o-el-nino/",
+     "summary": "On December 3, 2026, the 'Investidor Sardinha' portal reported that while some market projections for the IPCA have risen due to external shocks, several of these forecasts are 'previous and did not m",
+     "id": "35bc4654-acc6-489c-825a-8e2c305653a0"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-12-03T18:17:04.873683+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-05T03:22:26.601698+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
@@ -794,8 +799,8 @@
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-12-03T20:19:28.772315+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-05T03:22:26.601698+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [
