@@ -921,8 +921,8 @@
   "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-04T05:30:15.459527+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T11:12:53.630811+00:00"
   },
   "0x64f61950532853d162d36b640098eaabaf750497": {
    "submitted": [
@@ -933,8 +933,8 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-04T05:30:15.459527+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T11:12:53.630811+00:00"
   },
   "0x736881742146118313d7280fda6e396ec9a8fd92": {
    "submitted": [
@@ -942,11 +942,16 @@
      "url": "https://www.bigislandvideonews.com/2026/11/30/kilauea-volcano-update-for-monday-november-30/",
      "summary": "A Big Island Video News report from November 30, 2026, citing the USGS Hawaiian Volcano Observatory, states that 'forecast models indicate the next episode, 58, is likely to occur sometime between Fri",
      "id": "7b6580f5-259a-4de7-819f-4086a2014800"
+    },
+    {
+     "url": "https://www.ecoticias.com/en/kilauea-next-lava-fountain-forecast-december-7-15-usgs/54809/",
+     "summary": "On December 4, 2026, ECOnews reported that according to the USGS Hawaiian Volcano Observatory (HVO), summit inflation at Kīlauea accelerated on the night of Wednesday, December 2, 2026, roughly doubli",
+     "id": "6bd0b5e1-7de5-459a-881d-b1afe0b1b4f5"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-04T07:48:00.071347+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T11:12:53.630811+00:00"
   },
   "0xff127729d373c7c5b1b5b401a8fde2326d6d5817": {
    "submitted": [
@@ -957,8 +962,8 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-04T07:48:00.071347+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-05T11:12:53.630811+00:00"
   },
   "0xf04e9d35f967b78ba571683b042816c22fa1092c": {
    "submitted": [],
