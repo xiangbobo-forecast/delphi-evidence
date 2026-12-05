@@ -344,8 +344,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 7,
-   "last_checked": "2026-12-04T11:18:51.995057+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-05T17:09:06.080824+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -1015,14 +1015,14 @@
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-04T13:42:10.863661+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T17:09:06.080824+00:00"
   },
   "0x62139d409223b58e6e4cc2db9520df041f7d756c": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-04T13:42:10.863661+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T17:09:06.080824+00:00"
   },
   "0x9dd64e4fa433ebff46cf9632917d8ed285b390bc": {
    "submitted": [
@@ -1030,11 +1030,16 @@
      "url": "https://uk.news.yahoo.com/south-east-london-could-face-160000060.html",
      "summary": "The UK Met Office long-range forecast published on December 3, 2026, indicates that temperatures across southern England are expected to be 'nearer normal' between Monday, December 7 and Wednesday, De",
      "id": "1d4d7153-eebc-43d3-ae72-a11a5a147e5b"
+    },
+    {
+     "url": "https://beinsure.com/news/uk-weather-freeze-ecmwf-model/",
+     "summary": "The ECMWF weather model, as reported on December 4, 2026, projects that the UK will experience milder conditions through December 18, 2026, with the latest official Met Office forecast indicating temp",
+     "id": "dbc44513-8440-4f5f-995e-7abb3fcfc2f6"
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-04T13:42:10.863661+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-05T17:09:06.080824+00:00"
   },
   "0x86b27bc7298e80ef5111b2879c6b05c7ba2174b0": {
    "submitted": [],
