@@ -629,8 +629,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 7,
-   "last_checked": "2026-12-06T01:35:38.060933+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-06T23:03:30.680850+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [
@@ -1177,10 +1177,16 @@
    "last_checked": "2026-12-06T21:07:39.649215+00:00"
   },
   "0x8db3c8a4e6096293da1257eafdf868ea2b8cfe3f": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T23:01:34.807572+00:00"
+   "submitted": [
+    {
+     "url": "https://www.art-insider.com/turner-rome-from-mount-aventine-sothebys-record-rembrandt/9290",
+     "summary": "An article published on December 4, 2026, by The Art Insider reports that J.M.W. Turner's 'Rome, from Mount Aventine' will be offered at Sotheby's in London on December 9, 2026, with an estimate of 'm",
+     "id": "b4ac064f-64c4-474b-b51d-55b5e9b00526"
+    }
+   ],
+   "direction": "no",
+   "checks": 3,
+   "last_checked": "2026-12-06T23:03:30.680850+00:00"
   },
   "0x30e56b064ccaf3447d626366d9e8c37153d9ae50": {
    "submitted": [
@@ -1191,14 +1197,14 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-06T01:35:38.060933+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T23:03:30.680850+00:00"
   },
   "0xe8683d5cbcc13a77cc3d18bbf1981f5698993f49": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-06T01:35:38.060933+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T23:03:30.680850+00:00"
   }
  }
 }
