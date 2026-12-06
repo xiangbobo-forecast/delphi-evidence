@@ -1,12 +1,13 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-06 03:26 UTC
+更新时间：2026-12-06 05:45 UTC
 
-- 已提交：100 条；已评判：99 条，覆盖 48 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：99 条，覆盖 49 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-06T05:29 | 0x71917b13 | irrelevant | 0.00 | This information does not bear on the market question. |
 | 2026-12-06T01:39 | 0xb1469a81 | duplicate | 0.00 | We already have this information. |
 | 2026-12-05T23:13 | 0xa9f80556 | irrelevant | 0.00 | The submission describes a minister's warning about the consequences of a prolon |
 | 2026-12-05T17:25 | 0x9dd64e4f | irrelevant | 0.00 | This information does not bear on the market question. |
@@ -105,4 +106,3 @@
 | 2026-11-27T15:31 | 0x48c2f4d7 | duplicate | 0.00 | We already have this information. |
 | 2026-11-27T11:20 | 0x10f7f232 | duplicate | 0.00 | We already have this information. |
 | 2026-11-27T09:32 | 0x61be752b | duplicate | 0.00 | We already have this information. |
-| 2026-11-27T02:03 | 0xb50e8126 | irrelevant | 0.00 | This information does not bear on the market question. |

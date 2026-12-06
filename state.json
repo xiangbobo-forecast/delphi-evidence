@@ -192,17 +192,22 @@
      "url": "https://stock.stockstar.com/JC2026113000018657.shtml",
      "summary": "According to the National Bureau of Statistics of China, the November 2026 producer price index (PPI) for industrial products was 49.4%, a decrease of 0.1 percentage points from the previous month. Th",
      "id": "5bf313e8-5908-40a7-99ae-a4896f92dddd"
+    },
+    {
+     "url": "https://news.qq.com/rain/a/20261206A07V9I00",
+     "summary": "According to a report published on Tencent News on December 6, 2026, citing Goldman Sachs research, China's economy is currently in a range of 'low inflation and abundant capacity' (中国目前仍处于低通胀与产能充裕的区间",
+     "id": "7130e9c3-f01b-41c2-b130-036d5be376de"
     }
    ],
    "direction": "no",
-   "checks": 8,
-   "last_checked": "2026-12-05T03:22:26.601698+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T05:23:05.471003+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T03:22:26.601698+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T05:23:05.471003+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -732,8 +737,8 @@
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-05T03:22:26.601698+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-06T05:23:05.471003+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
@@ -815,8 +820,8 @@
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-05T03:22:26.601698+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-06T05:23:05.471003+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [
