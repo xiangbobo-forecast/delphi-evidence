@@ -484,11 +484,16 @@
      "url": "https://awardswatch.com/2027-golden-globe-nomination-predictions-motion-picture/",
      "summary": "In an article published on December 4, 2026, Awards Watch released its final nomination predictions for the 84th Golden Globe Awards. In the category of 'Best Motion Picture (Drama)', the publication ",
      "id": "d430707c-1feb-403c-b3c2-d648fae721f0"
+    },
+    {
+     "url": "https://www.primicias.ec/entretenimiento/cine/odisea-caballo-salvaje-favoritos-nominaciones-globos-oro2027-138667/",
+     "summary": "In an article published on December 4, 2026, Primicias reported that the film 'Fjord', directed by Cristian Mungiu, is considered a contender for the Best Motion Picture - Drama category at the 84th G",
+     "id": "769efc68-9f0b-4c2c-96d5-40d4475aa3ee"
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-04T21:09:53.742655+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-06T01:35:38.060933+00:00"
   },
   "0x15c403b726a5a713b1879268dd0191b7c2ae3cbf": {
    "submitted": [
@@ -614,8 +619,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 6,
-   "last_checked": "2026-12-04T23:14:47.862091+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-06T01:35:38.060933+00:00"
   },
   "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879": {
    "submitted": [
@@ -1139,14 +1144,14 @@
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-04T21:09:53.742655+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-06T01:35:38.060933+00:00"
   },
   "0xe8683d5cbcc13a77cc3d18bbf1981f5698993f49": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-04T21:09:53.742655+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-06T01:35:38.060933+00:00"
   }
  }
 }
