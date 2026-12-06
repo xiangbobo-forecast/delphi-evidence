@@ -1098,20 +1098,26 @@
   "0x0320fd1f4949fe136bc7258e865784b0f1a3bf09": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T21:05:56.665719+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T19:16:39.966871+00:00"
   },
   "0x6c588a25adc15fce65fd285c4d3842da68525842": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T21:05:56.665719+00:00"
+   "submitted": [
+    {
+     "url": "https://www.miradorprovincial.com/2026/12/06/crecimiento-del-rio-parana-en-santa-fe-preven-un-repunte-en-la-altura-del-agua-para-mediados-de-diciembre/",
+     "summary": "According to a report from the Instituto Nacional del Agua (INA) published on December 5, 2026, and cited by Mirador Provincial on December 6, the projected water level for the Parana River at the Ros",
+     "id": "f7cb14ab-c02b-43f4-be95-72f12e036301"
+    }
+   ],
+   "direction": "no",
+   "checks": 3,
+   "last_checked": "2026-12-06T19:16:39.966871+00:00"
   },
   "0xe5127be6d9168bb0227fd39431182bf56c1c2a14": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T21:05:56.665719+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T19:16:39.966871+00:00"
   },
   "0xe438f9d45b47f15bfabc3c845208312d4d1f3c8b": {
    "submitted": [
@@ -1119,11 +1125,16 @@
      "url": "https://www.seacoastecho.com/news/low-pressure-wave-train-to-bring-more-rain-next-week/article_e292ab4f-8e86-48f7-ba1d-7807ac2138b2.html",
      "summary": "A report from the Seacoast Echo on December 4, 2026, states that a 'wave in a train of low pressure waves is forecast to move into the southern Great Plains on Sunday (Dec. 6) and another on Wednesday",
      "id": "d02cb53a-cbd7-42c4-aca3-e9b94930db8e"
+    },
+    {
+     "url": "https://hoodline.com/2026/12/last-warm-weekend-in-st-louis-before-soaking-rains-big-chill-hit/",
+     "summary": "A report from Hoodline published on December 5, 2026, states that 'rain is expected overnight Saturday' (December 5) in St. Louis, followed by a 'colder pattern' settling over the region next week. Th",
+     "id": "8e3ce9e0-5b6f-4641-ae7b-608b2c786aa1"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-05T21:05:56.665719+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T19:16:39.966871+00:00"
   },
   "0x0ba8151e9fb470e69edd742753481e04e75fea78": {
    "submitted": [],
