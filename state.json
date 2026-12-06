@@ -291,20 +291,20 @@
   "0x94a46dbc0e0a16e7177b792062b3786d94983179": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T05:22:44.599646+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T07:36:14.313116+00:00"
   },
   "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T05:22:44.599646+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T07:36:14.313116+00:00"
   },
   "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T05:22:44.599646+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T07:36:14.313116+00:00"
   },
   "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326": {
    "submitted": [
@@ -829,11 +829,16 @@
      "url": "https://www.cnbctv18.com/india/environment/delhis-cleanest-november-in-11-years-what-helped-improve-air-quality-20047485.htm",
      "summary": "A report published by CNBC TV18 on December 3, 2026, states that Delhi recorded its cleanest November in 11 years, with a monthly average Air Quality Index (AQI) of 299. The report notes that Delhi di",
      "id": "c136f371-de78-4212-a0d6-b4fb1b563808"
+    },
+    {
+     "url": "https://english.newstrack.com/india-news/delhi-aqi-today-air-quality-remains-very-poor-at-330-as-winter-chill-intensifies-653026",
+     "summary": "On December 6, 2026, news reports indicated that Delhi's overall Air Quality Index (AQI) was 330, placing it in the 'Very Poor' category. While some individual monitoring stations recorded levels abov",
+     "id": "0fb71784-3484-445f-9db6-6cdf9fb7fbde"
     }
    ],
    "direction": "no",
-   "checks": 6,
-   "last_checked": "2026-12-05T05:22:44.599646+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-06T07:36:14.313116+00:00"
   },
   "0x554c5eaddb48582854d76a6fda7da4901eb4c507": {
    "submitted": [],
