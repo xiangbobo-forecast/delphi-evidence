@@ -1139,14 +1139,20 @@
   "0x0ba8151e9fb470e69edd742753481e04e75fea78": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T23:01:34.807572+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T21:07:39.649215+00:00"
   },
   "0x1c2edbe360c3ff90bd68f35db4f887f724502175": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T23:01:34.807572+00:00"
+   "submitted": [
+    {
+     "url": "https://www.cbc.ca/news/canada/toronto/toronto-difficult-budget-issues-9.7448527",
+     "summary": "In an article published on December 5, 2026, CBC News reported that the City of Toronto is facing a $1.1 billion funding gap for the 2027 financial plan. Interim city manager Stephen Conforti stated t",
+     "id": "1a444603-d591-4fe1-bad6-a075859a7da6"
+    }
+   ],
+   "direction": "no",
+   "checks": 3,
+   "last_checked": "2026-12-06T21:07:39.649215+00:00"
   },
   "0xa9f80556df616e5cb71552cf2d8aa66cbd855dc0": {
    "submitted": [
@@ -1159,11 +1165,16 @@
      "url": "https://www.infosimmo.com/maprimerenov-suspension-aides-renovation-2027/",
      "summary": "On December 4, 2026, Minister of Public Accounts David Amiel stated on Franceinfo that a prolonged budgetary impasse regarding the 2027 finance bill could lead to the suspension of various state commi",
      "id": "bc8f4b04-95a6-48fd-84f4-ea28db528844"
+    },
+    {
+     "url": "https://www.publicsenat.fr/actualites/parlementaire/agriculture-le-senat-adopte-le-plan-de-relance-de-340-millions-deuros-du-gouvernementbrouillon-auto",
+     "summary": "On December 4, 2026, the French Senate adopted five amendments to the 2027 finance bill (PLF 2027) introducing a new agricultural recovery plan worth 340 million euros. The report notes that the Senat",
+     "id": "9460f1dc-ee5a-4c10-9c6a-3bf9c2b4b566"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-05T23:01:34.807572+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T21:07:39.649215+00:00"
   },
   "0x8db3c8a4e6096293da1257eafdf868ea2b8cfe3f": {
    "submitted": [],
