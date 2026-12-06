@@ -913,14 +913,14 @@
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-05T09:13:22.929973+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T09:11:23.976825+00:00"
   },
   "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-05T09:13:22.929973+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T09:11:23.976825+00:00"
   },
   "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98": {
    "submitted": [
@@ -947,8 +947,8 @@
   "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-05T11:12:53.630811+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T09:11:23.976825+00:00"
   },
   "0x64f61950532853d162d36b640098eaabaf750497": {
    "submitted": [
@@ -959,8 +959,8 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-12-05T11:12:53.630811+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T09:11:23.976825+00:00"
   },
   "0x736881742146118313d7280fda6e396ec9a8fd92": {
    "submitted": [
