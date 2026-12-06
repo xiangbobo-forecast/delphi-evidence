@@ -354,8 +354,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T17:09:06.080824+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T15:04:19.016590+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -1040,14 +1040,14 @@
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-05T17:09:06.080824+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T15:04:19.016590+00:00"
   },
   "0x62139d409223b58e6e4cc2db9520df041f7d756c": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-05T17:09:06.080824+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T15:04:19.016590+00:00"
   },
   "0x9dd64e4fa433ebff46cf9632917d8ed285b390bc": {
    "submitted": [
@@ -1060,11 +1060,16 @@
      "url": "https://beinsure.com/news/uk-weather-freeze-ecmwf-model/",
      "summary": "The ECMWF weather model, as reported on December 4, 2026, projects that the UK will experience milder conditions through December 18, 2026, with the latest official Met Office forecast indicating temp",
      "id": "dbc44513-8440-4f5f-995e-7abb3fcfc2f6"
+    },
+    {
+     "url": "https://timesofindia.indiatimes.com/weather/uk/bristol-weather-forecast-for-december-5-2026-overcast-skies-with-12c-high-and-96-humidity/articleshow/136471878.cms",
+     "summary": "The Times of India, citing a weather forecast, reports that Bristol is expected to have overcast skies with a high of 12°C and a low of 10°C on December 8, 2026. The forecast table explicitly lists: '",
+     "id": "93767c4a-0fff-43d3-af74-7429c6b8e209"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-05T17:09:06.080824+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-06T15:04:19.016590+00:00"
   },
   "0x86b27bc7298e80ef5111b2879c6b05c7ba2174b0": {
    "submitted": [],
