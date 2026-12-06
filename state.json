@@ -973,11 +973,16 @@
      "url": "https://www.ecoticias.com/en/kilauea-next-lava-fountain-forecast-december-7-15-usgs/54809/",
      "summary": "On December 4, 2026, ECOnews reported that according to the USGS Hawaiian Volcano Observatory (HVO), summit inflation at Kīlauea accelerated on the night of Wednesday, December 2, 2026, roughly doubli",
      "id": "6bd0b5e1-7de5-459a-881d-b1afe0b1b4f5"
+    },
+    {
+     "url": "https://www.usgs.gov/volcanoes/kilauea/volcano-updates",
+     "summary": "On December 5, 2026, the USGS Hawaiian Volcano Observatory (HVO) issued a daily update for Kīlauea stating that \"the switch to continuous moderate to bright glow from both vents around midnight last n",
+     "id": "3d53d003-184d-4e10-8821-d0509bafd2bc"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-05T11:12:53.630811+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T11:09:43.191213+00:00"
   },
   "0xff127729d373c7c5b1b5b401a8fde2326d6d5817": {
    "submitted": [
@@ -988,20 +993,20 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-12-05T11:12:53.630811+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T11:09:43.191213+00:00"
   },
   "0xf04e9d35f967b78ba571683b042816c22fa1092c": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-05T13:28:12.675966+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T11:09:43.191213+00:00"
   },
   "0x9b1f375767e95d217e86f187fd8ab429120ed251": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-05T13:28:12.675966+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T11:09:43.191213+00:00"
   },
   "0x58bda109e93d175fb31a70af639fce2336e58503": {
    "submitted": [],
