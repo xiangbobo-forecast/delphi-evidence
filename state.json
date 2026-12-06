@@ -312,17 +312,22 @@
      "url": "https://www.buerger-geld.org/news/pflege/pflegegrad-hoeherstufen-vor-der-pflegereform-fuer-die-alten-punktgrenzen-zaehlt-der-antragseingang-bis-31-dezember/",
      "summary": "An article published on December 5, 2026, on buerger-geld.org regarding the Pflegeneuordnungsgesetz (PNOG, BT-Drs. 21/8869) explicitly states: 'Verabschiedet ist die Reform allerdings noch nicht' (The",
      "id": "74f07584-7086-4a05-a1a8-67c54d39a49a"
+    },
+    {
+     "url": "https://www.netz-trends.de/pflegereform-einigung-pflegegeld-dezember-2026/",
+     "summary": "An article published on December 5, 2026, by Netz-Trends reports that while the coalition parties CDU/CSU and SPD have reached an agreement on the Pflegeneuordnungsgesetz (PNOG), the bill has not yet ",
+     "id": "8a7efe02-794c-4c26-81c6-23fe2084a570"
     }
    ],
    "direction": "no",
-   "checks": 8,
-   "last_checked": "2026-12-05T15:00:56.489464+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T13:23:07.900280+00:00"
   },
   "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1": {
    "submitted": [],
    "direction": null,
-   "checks": 8,
-   "last_checked": "2026-12-05T15:00:56.489464+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-06T13:23:07.900280+00:00"
   },
   "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94": {
    "submitted": [
@@ -1011,8 +1016,8 @@
   "0x58bda109e93d175fb31a70af639fce2336e58503": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-05T13:28:12.675966+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T13:23:07.900280+00:00"
   },
   "0x753cfef1272067f5acf9c49945e01f8a6a9a3dcf": {
    "submitted": [
@@ -1023,8 +1028,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-05T13:28:12.675966+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-06T13:23:07.900280+00:00"
   },
   "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8": {
    "submitted": [
