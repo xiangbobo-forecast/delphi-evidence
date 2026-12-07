@@ -857,8 +857,8 @@
     }
    ],
    "direction": "no",
-   "checks": 7,
-   "last_checked": "2026-12-06T07:36:14.313116+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T07:58:46.754643+00:00"
   },
   "0x554c5eaddb48582854d76a6fda7da4901eb4c507": {
    "submitted": [],
@@ -939,8 +939,8 @@
   "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-06T09:11:23.976825+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-07T07:58:46.754643+00:00"
   },
   "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98": {
    "submitted": [
@@ -965,10 +965,16 @@
    "last_checked": "2026-12-05T09:13:22.929973+00:00"
   },
   "0x9ee1506a7e7e1a569ff3e9e743005d06feacde10": {
-   "submitted": [],
-   "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-06T09:11:23.976825+00:00"
+   "submitted": [
+    {
+     "url": "https://iz.com.ua/zarplata-dlya-bronyuvannya-2027/",
+     "summary": "On December 4, 2026, Ukrainian media outlet IZ reported details on bill No. 16000 regarding the 2027 State Budget. Following the Cabinet of Ministers' approval of the revised draft for the second read",
+     "id": "c4bb8a22-dbbd-495e-aa54-03434fae7431"
+    }
+   ],
+   "direction": "yes",
+   "checks": 5,
+   "last_checked": "2026-12-07T07:58:46.754643+00:00"
   },
   "0x64f61950532853d162d36b640098eaabaf750497": {
    "submitted": [
@@ -979,8 +985,8 @@
     }
    ],
    "direction": "no",
-   "checks": 4,
-   "last_checked": "2026-12-06T09:11:23.976825+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-07T07:58:46.754643+00:00"
   },
   "0x736881742146118313d7280fda6e396ec9a8fd92": {
    "submitted": [
