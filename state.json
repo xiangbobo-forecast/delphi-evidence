@@ -1119,8 +1119,8 @@
   "0x0320fd1f4949fe136bc7258e865784b0f1a3bf09": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-06T19:16:39.966871+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-07T23:22:41.488999+00:00"
   },
   "0x6c588a25adc15fce65fd285c4d3842da68525842": {
    "submitted": [
@@ -1131,14 +1131,14 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-12-06T19:16:39.966871+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-07T23:22:41.488999+00:00"
   },
   "0xe5127be6d9168bb0227fd39431182bf56c1c2a14": {
    "submitted": [],
    "direction": null,
-   "checks": 3,
-   "last_checked": "2026-12-06T19:16:39.966871+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-07T23:22:41.488999+00:00"
   },
   "0xe438f9d45b47f15bfabc3c845208312d4d1f3c8b": {
    "submitted": [
@@ -1151,11 +1151,16 @@
      "url": "https://hoodline.com/2026/12/last-warm-weekend-in-st-louis-before-soaking-rains-big-chill-hit/",
      "summary": "A report from Hoodline published on December 5, 2026, states that 'rain is expected overnight Saturday' (December 5) in St. Louis, followed by a 'colder pattern' settling over the region next week. Th",
      "id": "8e3ce9e0-5b6f-4641-ae7b-608b2c786aa1"
+    },
+    {
+     "url": "https://drgnews.com/2026/12/07/gavins-point-dam-releases-set-to-winter-release-rate/",
+     "summary": "A report from DRGNews published on December 7, 2026, states that the U.S. Army Corps of Engineers increased releases from the Gavins Point Dam to 12,000 cubic feet per second (cfs) starting in Decembe",
+     "id": "9bfdbf86-f6ed-4c54-97ac-2fc789143a91"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-06T19:16:39.966871+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-07T23:22:41.488999+00:00"
   },
   "0x0ba8151e9fb470e69edd742753481e04e75fea78": {
    "submitted": [],
