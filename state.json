@@ -643,11 +643,16 @@
      "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/new-york-city-ny-10007",
      "summary": "WeatherBug’s 10‑day forecast for New York City, posted on 3 December 2026, lists the low temperature for Thursday 10 December 2026 as 38 °F (“Night 38 °F … Low temperature around 38 °F”). This is a co",
      "id": "f1b82c4d-4e71-462f-8404-ec8f75c34aeb"
+    },
+    {
+     "url": "https://www.aol.com/articles/three-big-east-coast-cities-173000000.html",
+     "summary": "An AccuWeather report updated on December 3, 2026, notes that Central Park experienced its warmest November on record since 1869, with an average temperature of 53.1°F. Regarding the upcoming mid-Dece",
+     "id": "631ef6ec-a9c5-448b-8ea9-f1e73709aeaa"
     }
    ],
    "direction": "yes",
-   "checks": 7,
-   "last_checked": "2026-12-06T03:11:55.671948+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T01:42:05.474815+00:00"
   },
   "0x1340f8f42377054932a7f9ffd5d1d590a5992567": {
    "submitted": [
@@ -680,8 +685,8 @@
     }
    ],
    "direction": "no",
-   "checks": 7,
-   "last_checked": "2026-12-06T03:11:55.671948+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T01:42:05.474815+00:00"
   },
   "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12": {
    "submitted": [
@@ -708,8 +713,8 @@
   "0x1506b63964c03013bb2de1564fa790945193779d": {
    "submitted": [],
    "direction": null,
-   "checks": 7,
-   "last_checked": "2026-12-06T03:11:55.671948+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T01:42:05.474815+00:00"
   },
   "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8": {
    "submitted": [
@@ -725,8 +730,8 @@
     }
    ],
    "direction": "no",
-   "checks": 7,
-   "last_checked": "2026-12-06T03:11:55.671948+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T01:42:05.474815+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
    "submitted": [
