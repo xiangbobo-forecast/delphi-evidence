@@ -1226,6 +1226,36 @@
    "direction": null,
    "checks": 3,
    "last_checked": "2026-12-06T23:03:30.680850+00:00"
+  },
+  "0xfa44bc971e24f5ea1a4b7c7d79eeb1ba110146bc": {
+   "submitted": [
+    {
+     "url": "https://www.riotimesonline.com/oecd-cuts-brazil-growth-forecast-2027/",
+     "summary": "On 6 December 2026 the OECD announced that it cut its forecast for Brazil’s real GDP growth in 2027 to 1.6% (\"OECD Cuts Brazil Growth Forecast to 1.6%\"). The statement was published on the Riotimes On",
+     "id": "438f1c77-7fc3-43c7-a52f-17513fe28302"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-07T13:44:36.301779+00:00"
+  },
+  "0x00f14bc084a9d7c9762118ebd98d012733f9b1d8": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-07T13:44:36.301779+00:00"
+  },
+  "0x26dd6a5627377f11510607ddb0ee92f961717c23": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-07T13:44:36.301779+00:00"
+  },
+  "0xf403e99006aa2bd7be6bc1a1ed54de3f68c63a21": {
+   "submitted": [],
+   "direction": null,
+   "checks": 1,
+   "last_checked": "2026-12-07T13:44:36.301779+00:00"
   }
  }
 }
