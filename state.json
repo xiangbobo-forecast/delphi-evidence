@@ -197,17 +197,22 @@
      "url": "https://news.qq.com/rain/a/20261206A07V9I00",
      "summary": "According to a report published on Tencent News on December 6, 2026, citing Goldman Sachs research, China's economy is currently in a range of 'low inflation and abundant capacity' (中国目前仍处于低通胀与产能充裕的区间",
      "id": "7130e9c3-f01b-41c2-b130-036d5be376de"
+    },
+    {
+     "url": "https://www.sohu.com/a/1111138211_222256",
+     "summary": "According to a report published by Cailian Press on Sohu on December 6, 2026, the National Bureau of Statistics of China is scheduled to release the November 2026 CPI and PPI data on December 9, 2026 ",
+     "id": "0c82044b-52c1-4727-b760-79ed8e5f2ce7"
     }
    ],
    "direction": "no",
-   "checks": 9,
-   "last_checked": "2026-12-06T05:23:05.471003+00:00"
+   "checks": 10,
+   "last_checked": "2026-12-07T03:21:09.487893+00:00"
   },
   "0xf640443d15af94932e1a7294c15312f0ad9e1136": {
    "submitted": [],
    "direction": null,
-   "checks": 9,
-   "last_checked": "2026-12-06T05:23:05.471003+00:00"
+   "checks": 10,
+   "last_checked": "2026-12-07T03:21:09.487893+00:00"
   },
   "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2": {
    "submitted": [
@@ -744,11 +749,16 @@
      "url": "https://investidorsardinha.r7.com/opiniao/te-mentiram-sobre-o-el-nino/",
      "summary": "On December 3, 2026, the 'Investidor Sardinha' portal reported that while some market projections for the IPCA have risen due to external shocks, several of these forecasts are 'previous and did not m",
      "id": "35bc4654-acc6-489c-825a-8e2c305653a0"
+    },
+    {
+     "url": "https://www.infomoney.com.br/mercados/calendario-economico-decisao-de-juros-no-brasil-e-nos-eua-e-destaque-da-semana/",
+     "summary": "On December 6, 2026, InfoMoney reported that the market expectation for Brazil's November 2026 IPCA is an increase of 0.37% in the monthly comparison ('A semana se encerra com a divulgação do IPCA de ",
+     "id": "2c0f0405-3ee6-44b5-9783-75dbc205c879"
     }
    ],
    "direction": "no",
-   "checks": 7,
-   "last_checked": "2026-12-06T05:23:05.471003+00:00"
+   "checks": 8,
+   "last_checked": "2026-12-07T03:21:09.487893+00:00"
   },
   "0xfcea3adcca7457feee5c95323f1440dd1b150f18": {
    "submitted": [
