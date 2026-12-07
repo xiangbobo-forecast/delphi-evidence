@@ -1,13 +1,13 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-07 14:10 UTC
+更新时间：2026-12-07 15:48 UTC
 
-- 已提交：100 条；已评判：98 条，覆盖 50 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：99 条，覆盖 51 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
-| 2026-12-07T13:49 | 0xfa44bc97 | None | 0.00 | None |
+| 2026-12-07T13:49 | 0xfa44bc97 | irrelevant | 0.00 | This information does not bear on the market question. |
 | 2026-12-07T08:06 | 0x9ee1506a | duplicate | 0.00 | We already have this information. |
 | 2026-12-07T03:31 | 0x829818f0 | duplicate | 0.00 | We already have this information. |
 | 2026-12-07T03:23 | 0x71917b13 | irrelevant | 0.00 | This information does not bear on the market question. |
