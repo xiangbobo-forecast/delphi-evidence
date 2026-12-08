@@ -302,14 +302,14 @@
   "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5": {
    "submitted": [],
    "direction": null,
-   "checks": 11,
-   "last_checked": "2026-12-08T05:24:51.136295+00:00"
+   "checks": 12,
+   "last_checked": "2026-12-08T23:19:18.966601+00:00"
   },
   "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82": {
    "submitted": [],
    "direction": null,
-   "checks": 11,
-   "last_checked": "2026-12-08T05:24:51.136295+00:00"
+   "checks": 12,
+   "last_checked": "2026-12-08T23:19:18.966601+00:00"
   },
   "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326": {
    "submitted": [
@@ -740,8 +740,8 @@
     }
    ],
    "direction": "no",
-   "checks": 9,
-   "last_checked": "2026-12-08T05:24:51.136295+00:00"
+   "checks": 10,
+   "last_checked": "2026-12-08T23:19:18.966601+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
    "submitted": [
@@ -842,11 +842,16 @@
      "url": "https://note.com/cap_marunouchi/n/nc3462eec600f?hl=en",
      "summary": "On December 2, 2026, it was reported that while the bill to reduce 31 proportional representation seats in the House of Representatives passed the Lower House on December 1, its enactment within the c",
      "id": "74a7e2e6-1923-456b-80e0-335739f05add"
+    },
+    {
+     "url": "https://www.sbisec.co.jp/ETGate/?OutSide=on&_ControlID=WPLETmgR001Control&_PageID=WPLETmgR001Mdtl20&_DataStoreID=DSWPLETmgR001Control&_ActionID=DefaultAID&getFlg=on&burl=search_market&cat1=market&cat2=report&dir=report&file=market_report_fx_toku_261208_16417.html",
+     "summary": "On December 8, 2026, SBI Securities reported that while the Diet is considering an extension of the current session beyond December 12, there is no official confirmation of such a decision as of that ",
+     "id": "d5e308c1-df2f-4cad-87a2-8736d11b4aa8"
     }
    ],
    "direction": "no",
-   "checks": 9,
-   "last_checked": "2026-12-08T07:43:25.859274+00:00"
+   "checks": 10,
+   "last_checked": "2026-12-08T23:19:18.966601+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [
