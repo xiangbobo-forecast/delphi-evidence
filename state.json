@@ -840,8 +840,8 @@
     }
    ],
    "direction": "no",
-   "checks": 8,
-   "last_checked": "2026-12-07T05:36:35.339983+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-08T07:43:25.859274+00:00"
   },
   "0x2a157ad1591cec9d7e96e6d818bf510249e4a108": {
    "submitted": [
@@ -854,11 +854,16 @@
      "url": "https://english.newstrack.com/india-news/delhi-aqi-today-air-quality-remains-very-poor-at-330-as-winter-chill-intensifies-653026",
      "summary": "On December 6, 2026, news reports indicated that Delhi's overall Air Quality Index (AQI) was 330, placing it in the 'Very Poor' category. While some individual monitoring stations recorded levels abov",
      "id": "0fb71784-3484-445f-9db6-6cdf9fb7fbde"
+    },
+    {
+     "url": "https://news.abplive.com/cities/delhi-aqi-improves-to-poor-at-277-14-stations-remain-in-very-poor-category-grap-2-imposed-1879128",
+     "summary": "As of December 7, 2026, the Commission for Air Quality Management (CAQM) continues to enforce only Stage II of the Graded Response Action Plan (GRAP) across Delhi-NCR. According to an ABP Live report,",
+     "id": "1c5ca6dd-a317-4dfb-bff7-9236e10f8c2c"
     }
    ],
    "direction": "no",
-   "checks": 8,
-   "last_checked": "2026-12-07T07:58:46.754643+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-08T07:43:25.859274+00:00"
   },
   "0x554c5eaddb48582854d76a6fda7da4901eb4c507": {
    "submitted": [],
@@ -982,11 +987,16 @@
      "url": "https://tvn24.pl/tvnmeteo/prognoza/prognoza-dlugoterminowa-na-grudzien-2026-rosyjski-model-widzi-na-mala-epoke-lodowcowa-pogoda-na-swieta-st9366020",
      "summary": "A long-term weather forecast published by TVN Meteo on December 2, 2026, reports that Poland has entered a 'thermal winter' with average daily temperatures falling below 0 degrees Celsius. The article",
      "id": "f721b525-ed92-474a-a8cf-7efe22d5f8bc"
+    },
+    {
+     "url": "https://www.farmer.pl/fakty/prognoza-pogody-na-8-i-9-grudnia,188398.html",
+     "summary": "The Institute of Meteorology and Water Management (IMGW) forecast for December 9, 2026, predicts a maximum temperature of -2°C in the southeastern regions of Poland, with generally cold conditions acr",
+     "id": "0a6aca08-a247-4c2f-a4a5-6982b06a5bda"
     }
    ],
    "direction": "no",
-   "checks": 5,
-   "last_checked": "2026-12-07T07:58:46.754643+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-08T07:43:25.859274+00:00"
   },
   "0x736881742146118313d7280fda6e396ec9a8fd92": {
    "submitted": [
