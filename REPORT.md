@@ -1,12 +1,13 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-08 09:44 UTC
+更新时间：2026-12-08 11:32 UTC
 
 - 已提交：100 条；已评判：99 条，覆盖 50 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-08T11:23 | 0x2b7c2f3f | duplicate | 0.00 | We already have this information. |
 | 2026-12-08T08:01 | 0x2a157ad1 | duplicate | 0.00 | We already have this information. |
 | 2026-12-08T07:54 | 0x64f61950 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-07T23:30 | 0xe438f9d4 | accepted | 0.00 | This information was reviewed against the market question. |
@@ -106,4 +107,3 @@
 | 2026-11-29T03:22 | 0xda797f5f | duplicate | 0.00 | We already have this information. |
 | 2026-11-29T03:15 | 0x15c403b7 | duplicate | 0.00 | We already have this information. |
 | 2026-11-29T01:43 | 0x73df280b | irrelevant | 0.00 | This information does not bear on the market question. |
-| 2026-11-28T23:14 | 0xc99496a8 | irrelevant | 0.00 | The submission describes a campaign policy announcement by CTP's General Secreta |

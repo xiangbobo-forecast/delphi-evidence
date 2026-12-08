@@ -322,17 +322,22 @@
      "url": "https://www.netz-trends.de/pflegereform-einigung-pflegegeld-dezember-2026/",
      "summary": "An article published on December 5, 2026, by Netz-Trends reports that while the coalition parties CDU/CSU and SPD have reached an agreement on the Pflegeneuordnungsgesetz (PNOG), the bill has not yet ",
      "id": "8a7efe02-794c-4c26-81c6-23fe2084a570"
+    },
+    {
+     "url": "https://www.carevor9.de/inside/verbaende-erleichtert-ueber-aenderungen-beim-pflegeneuordnungsgesetz",
+     "summary": "On December 6, 2026, industry news outlet Care vor9 reported on updates regarding the Pflegeneuordnungsgesetz (PNOG). Although the bill is intended to be passed in the German Bundestag on Friday, Dece",
+     "id": "6b7b1043-f361-45ef-bc9f-2e84dd5277c3"
     }
    ],
    "direction": "no",
-   "checks": 10,
-   "last_checked": "2026-12-07T11:25:26.030152+00:00"
+   "checks": 11,
+   "last_checked": "2026-12-08T11:18:34.775010+00:00"
   },
   "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1": {
    "submitted": [],
    "direction": null,
-   "checks": 10,
-   "last_checked": "2026-12-07T11:25:26.030152+00:00"
+   "checks": 11,
+   "last_checked": "2026-12-08T11:18:34.775010+00:00"
   },
   "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94": {
    "submitted": [
@@ -359,8 +364,8 @@
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
    "submitted": [],
    "direction": null,
-   "checks": 10,
-   "last_checked": "2026-12-07T11:25:26.030152+00:00"
+   "checks": 11,
+   "last_checked": "2026-12-08T11:18:34.775010+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -1059,8 +1064,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 5,
-   "last_checked": "2026-12-07T11:25:26.030152+00:00"
+   "checks": 6,
+   "last_checked": "2026-12-08T11:18:34.775010+00:00"
   },
   "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8": {
    "submitted": [
