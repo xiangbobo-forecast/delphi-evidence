@@ -308,8 +308,8 @@
   "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82": {
    "submitted": [],
    "direction": null,
-   "checks": 13,
-   "last_checked": "2026-12-09T11:56:47.488030+00:00"
+   "checks": 14,
+   "last_checked": "2026-12-09T17:50:26.097693+00:00"
   },
   "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326": {
    "submitted": [
@@ -749,11 +749,16 @@
      "url": "https://ca.news.yahoo.com/provincial-aid-could-soften-calgary-181042054.html",
      "summary": "On December 2, 2026, Calgary City Council continued deliberations on the 2027-30 budget, where the proposed 15% property tax increase remains linked to funding $2.3 billion in water and wastewater inf",
      "id": "b5c1bfae-ed0f-4063-838f-4650804000a7"
+    },
+    {
+     "url": "https://www.cbc.ca/news/canada/calgary/thursday-deadline-marathon-budget-9.7451819",
+     "summary": "On December 8, 2026, Calgary's Chief Financial Officer Les Tochor informed City Council that they face a hard deadline of 11:59 p.m. on Thursday, December 10, 2026, to approve the 2027-2030 budget. Th",
+     "id": "9f9dc2e2-2a1a-4ea2-b3e9-1922be45474e"
     }
    ],
    "direction": "no",
-   "checks": 11,
-   "last_checked": "2026-12-09T11:56:47.488030+00:00"
+   "checks": 12,
+   "last_checked": "2026-12-09T17:50:26.097693+00:00"
   },
   "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0": {
    "submitted": [
@@ -1081,8 +1086,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 8,
-   "last_checked": "2026-12-09T11:56:47.488030+00:00"
+   "checks": 9,
+   "last_checked": "2026-12-09T17:50:26.097693+00:00"
   },
   "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8": {
    "submitted": [
@@ -1386,8 +1391,8 @@
   "0xdc9fd89e18bfd15d182173c2b65a31e598b52ebb": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-09T14:06:00.055769+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-09T17:50:26.097693+00:00"
   },
   "0xd72c4bb648e881c2b5fe17f55db0c7caaa0a0bfd": {
    "submitted": [],
