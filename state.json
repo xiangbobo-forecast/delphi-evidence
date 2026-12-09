@@ -334,10 +334,16 @@
    "last_checked": "2026-12-08T11:18:34.775010+00:00"
   },
   "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1": {
-   "submitted": [],
-   "direction": null,
-   "checks": 11,
-   "last_checked": "2026-12-08T11:18:34.775010+00:00"
+   "submitted": [
+    {
+     "url": "https://www.theglobalrecruiter.com/uk-recruitment-market-snapshot-december-2026/",
+     "summary": "The 'UK Recruitment Market Snapshot' for December 2026, published on December 8, 2026, reports that 'permanent placements have fallen again' and 'temporary billings have recorded their sharpest declin",
+     "id": "96a40471-f0e6-4516-b0c5-a04dd818c76f"
+    }
+   ],
+   "direction": "no",
+   "checks": 12,
+   "last_checked": "2026-12-09T01:43:12.597508+00:00"
   },
   "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94": {
    "submitted": [
@@ -362,10 +368,16 @@
    "last_checked": "2026-11-30T23:26:30.737378+00:00"
   },
   "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0": {
-   "submitted": [],
-   "direction": null,
-   "checks": 11,
-   "last_checked": "2026-12-08T11:18:34.775010+00:00"
+   "submitted": [
+    {
+     "url": "https://note.com/aicu/n/n6fda1feca1d0?hl=en",
+     "summary": "On December 8, 2026, the Node.js development project announced that security fix versions for the 26.x, 24.x, and 22.x series would be released on or shortly after Wednesday, December 9, 2026. The ann",
+     "id": "792184ec-d554-43ef-a6cd-b4a2b1d224cb"
+    }
+   ],
+   "direction": "yes",
+   "checks": 12,
+   "last_checked": "2026-12-09T01:43:12.597508+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -1057,8 +1069,8 @@
   "0x58bda109e93d175fb31a70af639fce2336e58503": {
    "submitted": [],
    "direction": null,
-   "checks": 6,
-   "last_checked": "2026-12-08T09:33:04.731618+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-09T01:43:12.597508+00:00"
   },
   "0x753cfef1272067f5acf9c49945e01f8a6a9a3dcf": {
    "submitted": [
@@ -1069,8 +1081,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 6,
-   "last_checked": "2026-12-08T11:18:34.775010+00:00"
+   "checks": 7,
+   "last_checked": "2026-12-09T01:43:12.597508+00:00"
   },
   "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8": {
    "submitted": [
