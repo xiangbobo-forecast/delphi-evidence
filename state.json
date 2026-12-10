@@ -1452,6 +1452,30 @@
    "direction": "yes",
    "checks": 1,
    "last_checked": "2026-12-10T17:54:08.006761+00:00"
+  },
+  "0x378dab7916c2b99098772d904e9abb795493939a": {
+   "submitted": [
+    {
+     "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/denver-co-80203",
+     "summary": "On December 10, 2026, WeatherBug published an updated 10-day weather forecast for Denver, Colorado. For Saturday night, December 12 (leading into the morning of Sunday, December 13), the forecast proj",
+     "id": "b3ed187d-4936-4f1e-ba69-886e94d0cf9a"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-10T19:50:53.441010+00:00"
+  },
+  "0x3f0041d3ae9ff2bfe792aa5e2ac8d93faadedc3d": {
+   "submitted": [
+    {
+     "url": "https://www.proxcskiing.com/biathlon/swedish-star-wins-by-20-seconds-as-the-top-three-shoot-clean-in-le-grand-bornand/",
+     "summary": "In the women's 7.5km Sprint at the Le Grand-Bornand World Cup on December 10, 2026, Norwegian biathlete Karoline Offigstad Knotten placed third, while Maren Kirkeeide placed fourth. The official progr",
+     "id": "a63004ac-2b4f-4707-9ac3-923942e0b649"
+    }
+   ],
+   "direction": "no",
+   "checks": 1,
+   "last_checked": "2026-12-10T19:50:53.441010+00:00"
   }
  }
 }
