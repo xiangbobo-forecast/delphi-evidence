@@ -1428,6 +1428,30 @@
    "direction": null,
    "checks": 1,
    "last_checked": "2026-12-10T16:00:08.347488+00:00"
+  },
+  "0x93f26ea6aee35f953e1a64956c6073740bce67a5": {
+   "submitted": [
+    {
+     "url": "https://keiba.sponichi.co.jp/tokusyu/946",
+     "summary": "On December 10, 2026, Sponichi Keiba reported final workout performance details ahead of the December 13 Hanshin Juvenile Fillies (G1). Target contender GT Maika completed training easily matching str",
+     "id": "b54907e1-be6e-4a68-9a2f-c402a8aa5d0d"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-10T17:54:08.006761+00:00"
+  },
+  "0xdf81387495ee2f1b6983d9b5e8869dddc584a150": {
+   "submitted": [
+    {
+     "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/chicago-midway-arpt-il-60638",
+     "summary": "The WeatherBug 10-day forecast for Chicago/Midway Airport, updated as of Dec 10, 2026, 03:00 PM UTC, projects a daytime high of 40°F (approximately 4.4°C) for Sunday, Dec 13, 2026. The forecast states",
+     "id": "332d534a-c75c-445e-b9ca-a980cb003d69"
+    }
+   ],
+   "direction": "yes",
+   "checks": 1,
+   "last_checked": "2026-12-10T17:54:08.006761+00:00"
   }
  }
 }
