@@ -373,11 +373,16 @@
      "url": "https://note.com/aicu/n/n6fda1feca1d0?hl=en",
      "summary": "On December 8, 2026, the Node.js development project announced that security fix versions for the 26.x, 24.x, and 22.x series would be released on or shortly after Wednesday, December 9, 2026. The ann",
      "id": "792184ec-d554-43ef-a6cd-b4a2b1d224cb"
+    },
+    {
+     "url": "https://xenospectrum.com/en/nodejs-december-security-17-fixes/",
+     "summary": "On December 9, 2026, XenoSpectrum reported that the JavaScript runtime Node.js development team released security updates for three supported release branches: 26.x, 24.x, and 22.x. The updates fixed ",
+     "id": "e02e0c52-f5d0-4f2a-af00-c4be3c2d23b8"
     }
    ],
    "direction": "yes",
-   "checks": 18,
-   "last_checked": "2026-12-10T06:02:40.983944+00:00"
+   "checks": 19,
+   "last_checked": "2026-12-10T08:28:43.110564+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
