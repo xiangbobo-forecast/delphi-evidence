@@ -378,11 +378,16 @@
      "url": "https://xenospectrum.com/en/nodejs-december-security-17-fixes/",
      "summary": "On December 9, 2026, XenoSpectrum reported that the JavaScript runtime Node.js development team released security updates for three supported release branches: 26.x, 24.x, and 22.x. The updates fixed ",
      "id": "e02e0c52-f5d0-4f2a-af00-c4be3c2d23b8"
+    },
+    {
+     "url": "https://note.com/aicu/n/n6fda1feca1d0?hl=ko",
+     "summary": "On December 8, 2026, the AICU report confirmed that the Node.js development project officially announced security updates for the 26.x, 24.x, and 22.x release branches, scheduled for distribution on D",
+     "id": "c06594b3-88cf-466f-a307-c1190d420a80"
     }
    ],
    "direction": "yes",
-   "checks": 21,
-   "last_checked": "2026-12-10T14:12:34.146305+00:00"
+   "checks": 22,
+   "last_checked": "2026-12-10T21:38:50.848695+00:00"
   },
   "0x1caa8ede6a19d50c0984e0b6101ee1cf1be7035d": {
    "submitted": [
@@ -1406,10 +1411,16 @@
    "last_checked": "2026-12-09T23:28:53.061257+00:00"
   },
   "0x25b02550aac4ad2647a7a079dec2a69e164fcd1a": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-10T16:00:08.347488+00:00"
+   "submitted": [
+    {
+     "url": "https://www.ledauphine.com/skichrono/2026/12/10/quentin-fillon-maillet-premier-bleu-en-lice-eric-perrot-dans-les-derniers-des-favoris-les-dossards-du-sprint-hommes",
+     "summary": "The official start list for the men's 10 km sprint at Le Grand-Bornand, scheduled for December 11, 2026, includes several key French athletes: Quentin Fillon Maillet (bib 16), Fabien Claude (bib 20), ",
+     "id": "8a858941-0fe4-412f-9120-f1e7c5fbfe53"
+    }
+   ],
+   "direction": "yes",
+   "checks": 2,
+   "last_checked": "2026-12-10T21:38:50.848695+00:00"
   },
   "0x59e06230f8d86b1b0e35c87330c479012f2137b2": {
    "submitted": [],
