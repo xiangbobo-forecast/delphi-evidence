@@ -1460,8 +1460,8 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-12-11T08:13:33.545321+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-11T11:50:19.547905+00:00"
   },
   "0x93f26ea6aee35f953e1a64956c6073740bce67a5": {
    "submitted": [
@@ -1469,11 +1469,16 @@
      "url": "https://keiba.sponichi.co.jp/tokusyu/946",
      "summary": "On December 10, 2026, Sponichi Keiba reported final workout performance details ahead of the December 13 Hanshin Juvenile Fillies (G1). Target contender GT Maika completed training easily matching str",
      "id": "b54907e1-be6e-4a68-9a2f-c402a8aa5d0d"
+    },
+    {
+     "url": "https://umatoku.hochi.co.jp/articles/20261210-OHT1T51146.html?revision_id=1",
+     "summary": "On December 11, 2026, UMATOKU (Sports Hochi) reported that contender Pulvinar, coming off two consecutive wins including the Artemis Stakes, drew gate 9 in frame 5 for the Hanshin Juvenile Fillies (G1",
+     "id": "6baa44fa-84a9-496c-a42a-ae893adeb5ff"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-11T08:13:33.545321+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-11T11:50:19.547905+00:00"
   },
   "0xdf81387495ee2f1b6983d9b5e8869dddc584a150": {
    "submitted": [
@@ -1486,11 +1491,16 @@
      "url": "https://www.wbez.org/wbez-newsletter/2026/12/10/the-rundown-chicagos-latest-snowfall-in-140-years",
      "summary": "In a report published on December 10, 2026, WBEZ and the Chicago Sun-Times noted that Chicago is experiencing a 'Super El Niño' climate pattern, which meteorologists attribute to the current lack of s",
      "id": "9a9ad5b9-b55a-426e-9761-0562da421091"
+    },
+    {
+     "url": "https://www.yahoo.com/news/weather-news/articles/chicago-weather-mild-december-stretch-202515230.html",
+     "summary": "According to a report published on December 9, 2026, by Yahoo News citing Fox Chicago Meteorologist Kaitlin Cody and the National Weather Service, Chicago is experiencing a historically mild December,",
+     "id": "da491d8b-b314-4275-9627-4724f4d99136"
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-11T08:13:33.545321+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-11T11:50:19.547905+00:00"
   },
   "0x378dab7916c2b99098772d904e9abb795493939a": {
    "submitted": [
