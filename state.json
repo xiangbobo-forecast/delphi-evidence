@@ -1451,10 +1451,16 @@
    "last_checked": "2026-12-11T05:57:46.230565+00:00"
   },
   "0xb0a0ed092c667bb15c8ed07e99bdc52e6810aae9": {
-   "submitted": [],
-   "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-11T02:02:13.796364+00:00"
+   "submitted": [
+    {
+     "url": "https://www.rugbypass.com/news/host-of-boks-ready-for-japanese-bow-but-british-irish-lion-has-to-wait-james-lowe-ruan-nortje-grant-williams-aphelele-fassi/",
+     "summary": "On December 10, 2026, RugbyPass reported player availability details ahead of the upcoming Japan Rugby League One match between Mitsubishi Heavy Industries Sagamihara DynaBoars and Yokohama Canon Eagl",
+     "id": "3dab5f88-21b8-4aee-8318-8baf79afe72d"
+    }
+   ],
+   "direction": "no",
+   "checks": 3,
+   "last_checked": "2026-12-11T08:13:33.545321+00:00"
   },
   "0x93f26ea6aee35f953e1a64956c6073740bce67a5": {
    "submitted": [
@@ -1465,8 +1471,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-11T02:02:13.796364+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T08:13:33.545321+00:00"
   },
   "0xdf81387495ee2f1b6983d9b5e8869dddc584a150": {
    "submitted": [
@@ -1482,8 +1488,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-11T03:57:26.606438+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T08:13:33.545321+00:00"
   },
   "0x378dab7916c2b99098772d904e9abb795493939a": {
    "submitted": [
@@ -1499,8 +1505,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-11T03:57:26.606438+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T08:13:33.545321+00:00"
   },
   "0x3f0041d3ae9ff2bfe792aa5e2ac8d93faadedc3d": {
    "submitted": [
