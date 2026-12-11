@@ -1,13 +1,14 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-11 12:05 UTC
+更新时间：2026-12-11 14:20 UTC
 
-- 已提交：100 条；已评判：97 条，覆盖 55 个市场（门槛：10 条、3 个市场）
-- 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
+- 已提交：100 条；已评判：98 条，覆盖 54 个市场（门槛：10 条、3 个市场）
+- 评判奖励合计：0.83 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
-| 2026-12-11T12:01 | 0xdf813874 | None | 0.00 | None |
+| 2026-12-11T14:11 | 0x25b02550 | accepted | 0.83 | This information was reviewed against the market question. |
+| 2026-12-11T12:01 | 0xdf813874 | irrelevant | 0.00 | This information does not bear on the market question. |
 | 2026-12-11T11:53 | 0x93f26ea6 | manipulation | 0.00 | None |
 | 2026-12-11T08:14 | 0xb0a0ed09 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-11T06:13 | 0xd373c7b5 | irrelevant | 0.00 | This information does not bear on the market question. |
@@ -106,4 +107,3 @@
 | 2026-11-30T19:30 | 0x71917b13 | manipulation | 0.00 | None |
 | 2026-11-30T17:42 | 0x55224cfb | duplicate | 0.00 | We already have this information. |
 | 2026-11-30T15:43 | 0x96fd0405 | duplicate | 0.00 | We already have this information. |
-| 2026-11-30T15:33 | 0x36f7937d | accepted | 0.00 | This information was reviewed against the market question. |

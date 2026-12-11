@@ -1421,17 +1421,22 @@
      "url": "https://www.cnews.fr/sport/2026-12-10/biathlon-le-programme-et-les-resultats-complets-de-la-3e-etape-de-la-coupe-du",
      "summary": "The official schedule for the 3rd stage of the Biathlon World Cup at Le Grand-Bornand confirms that the men's 12.5 km pursuit is scheduled for Saturday, December 12, 2026, at 14:45 (Samedi 12 décembre",
      "id": "214570cd-b52d-4725-93cb-aede41d7f35f"
+    },
+    {
+     "url": "https://www.ledauphine.com/skichrono/2026/12/11/coupe-du-monde-au-grand-bornand-eric-perrot-va-t-il-decrocher-sa-troisieme-victoire-de-la-saison-suivez-le-sprint-hommes",
+     "summary": "In the men's 10 km sprint at Le Grand-Bornand on December 11, 2026, French athlete Fabien Claude achieved the provisional best time at 14:49, and Gaëtan Paturel recorded a 9/10 shooting performance. T",
+     "id": "aebf182d-ea68-4d79-9fc9-8bea30cda0d0"
     }
    ],
    "direction": "yes",
-   "checks": 4,
-   "last_checked": "2026-12-11T10:03:00.765464+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-11T14:00:54.219462+00:00"
   },
   "0x59e06230f8d86b1b0e35c87330c479012f2137b2": {
    "submitted": [],
    "direction": null,
-   "checks": 4,
-   "last_checked": "2026-12-11T10:03:00.765464+00:00"
+   "checks": 5,
+   "last_checked": "2026-12-11T14:00:54.219462+00:00"
   },
   "0xd373c7b5ca850f5411146d394e777558c2167695": {
    "submitted": [
@@ -1516,8 +1521,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 3,
-   "last_checked": "2026-12-11T08:13:33.545321+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-11T14:00:54.219462+00:00"
   },
   "0x3f0041d3ae9ff2bfe792aa5e2ac8d93faadedc3d": {
    "submitted": [
@@ -1528,8 +1533,8 @@
     }
    ],
    "direction": "no",
-   "checks": 3,
-   "last_checked": "2026-12-11T10:03:00.765464+00:00"
+   "checks": 4,
+   "last_checked": "2026-12-11T14:00:54.219462+00:00"
   }
  }
 }
