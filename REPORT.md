@@ -1,13 +1,15 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-11 02:16 UTC
+更新时间：2026-12-11 04:14 UTC
 
-- 已提交：100 条；已评判：98 条，覆盖 57 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：99 条，覆盖 57 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
-| 2026-12-11T02:08 | 0xd373c7b5 | None | 0.00 | None |
+| 2026-12-11T04:10 | 0x378dab79 | accepted | 0.00 | This information was reviewed against the market question. |
+| 2026-12-11T04:02 | 0xdf813874 | accepted | 0.00 | This information was reviewed against the market question. |
+| 2026-12-11T02:08 | 0xd373c7b5 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-10T23:53 | 0x93f26ea6 | accepted | 0.00 | The submission provides verifiable information from a Sporting News Japan articl |
 | 2026-12-10T23:45 | 0xd373c7b5 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-10T21:50 | 0x25b02550 | duplicate | 0.00 | We already have this information. |
@@ -105,5 +107,3 @@
 | 2026-11-30T09:56 | 0xaaceb073 | duplicate | 0.00 | We already have this information. |
 | 2026-11-30T08:07 | 0xdd37d817 | irrelevant | 0.00 | This information does not bear on the market question. |
 | 2026-11-30T08:02 | 0xda797f5f | duplicate | 0.00 | We already have this information. |
-| 2026-11-30T05:48 | 0x15c403b7 | accepted | 0.00 | This information was reviewed against the market question. |
-| 2026-11-30T03:36 | 0xc99496a8 | accepted | 0.00 | This information was reviewed against the market question. |

@@ -1464,11 +1464,16 @@
      "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/chicago-midway-arpt-il-60638",
      "summary": "The WeatherBug 10-day forecast for Chicago/Midway Airport, updated as of Dec 10, 2026, 03:00 PM UTC, projects a daytime high of 40°F (approximately 4.4°C) for Sunday, Dec 13, 2026. The forecast states",
      "id": "332d534a-c75c-445e-b9ca-a980cb003d69"
+    },
+    {
+     "url": "https://www.wbez.org/wbez-newsletter/2026/12/10/the-rundown-chicagos-latest-snowfall-in-140-years",
+     "summary": "In a report published on December 10, 2026, WBEZ and the Chicago Sun-Times noted that Chicago is experiencing a 'Super El Niño' climate pattern, which meteorologists attribute to the current lack of s",
+     "id": "9a9ad5b9-b55a-426e-9761-0562da421091"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-12-10T17:54:08.006761+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T03:57:26.606438+00:00"
   },
   "0x378dab7916c2b99098772d904e9abb795493939a": {
    "submitted": [
@@ -1476,11 +1481,16 @@
      "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/denver-co-80203",
      "summary": "On December 10, 2026, WeatherBug published an updated 10-day weather forecast for Denver, Colorado. For Saturday night, December 12 (leading into the morning of Sunday, December 13), the forecast proj",
      "id": "b3ed187d-4936-4f1e-ba69-886e94d0cf9a"
+    },
+    {
+     "url": "https://www.denverpost.com/2026/12/10/denver-snow-cold-weather-shelters/",
+     "summary": "On December 10, 2026, The Denver Post reported that Denver city officials are activating cold weather shelters for the upcoming weekend due to a 'wave of freezing temperatures and light snow' arriving",
+     "id": "05b5109b-90bf-4d8c-9d1f-b6ac9bc3d89c"
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-12-10T19:50:53.441010+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T03:57:26.606438+00:00"
   },
   "0x3f0041d3ae9ff2bfe792aa5e2ac8d93faadedc3d": {
    "submitted": [
