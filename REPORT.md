@@ -1,12 +1,14 @@
 # Delphi 证据挖掘战报
 
-更新时间：2026-12-11 04:14 UTC
+更新时间：2026-12-11 06:16 UTC
 
-- 已提交：100 条；已评判：99 条，覆盖 57 个市场（门槛：10 条、3 个市场）
+- 已提交：100 条；已评判：98 条，覆盖 56 个市场（门槛：10 条、3 个市场）
 - 评判奖励合计：0.00 USDC.e（24 小时后到账，结算奖励另算）
 
 | 时间 | 市场 | 结论 | 奖励 USDC | 理由 |
 |---|---|---|---|---|
+| 2026-12-11T06:13 | 0xd373c7b5 | irrelevant | 0.00 | This information does not bear on the market question. |
+| 2026-12-11T06:04 | 0x25b02550 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-11T04:10 | 0x378dab79 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-11T04:02 | 0xdf813874 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-11T02:08 | 0xd373c7b5 | accepted | 0.00 | This information was reviewed against the market question. |
@@ -79,7 +81,6 @@
 | 2026-12-03T07:01 | 0x73df280b | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-03T00:26 | 0x753cfef1 | duplicate | 0.00 | We already have this information. |
 | 2026-12-02T22:24 | 0xff127729 | irrelevant | 0.00 | This information does not bear on the market question. |
-| 2026-12-02T22:18 | 0x73688174 | duplicate | 0.00 | We already have this information. |
 | 2026-12-02T20:39 | 0x64f61950 | accepted | 0.00 | This information was reviewed against the market question. |
 | 2026-12-02T20:30 | 0x11ec7cd4 | duplicate | 0.00 | We already have this information. |
 | 2026-12-02T14:57 | 0x0f5cc46a | accepted | 0.00 | This information was reviewed against the market question. |
@@ -105,5 +106,3 @@
 | 2026-11-30T14:00 | 0xfcea3adc | duplicate | 0.00 | We already have this information. |
 | 2026-11-30T11:36 | 0x87ae0bb3 | irrelevant | 0.00 | This information does not bear on the market question. |
 | 2026-11-30T09:56 | 0xaaceb073 | duplicate | 0.00 | We already have this information. |
-| 2026-11-30T08:07 | 0xdd37d817 | irrelevant | 0.00 | This information does not bear on the market question. |
-| 2026-11-30T08:02 | 0xda797f5f | duplicate | 0.00 | We already have this information. |

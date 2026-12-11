@@ -1416,17 +1416,22 @@
      "url": "https://www.ledauphine.com/skichrono/2026/12/10/quentin-fillon-maillet-premier-bleu-en-lice-eric-perrot-dans-les-derniers-des-favoris-les-dossards-du-sprint-hommes",
      "summary": "The official start list for the men's 10 km sprint at Le Grand-Bornand, scheduled for December 11, 2026, includes several key French athletes: Quentin Fillon Maillet (bib 16), Fabien Claude (bib 20), ",
      "id": "8a858941-0fe4-412f-9120-f1e7c5fbfe53"
+    },
+    {
+     "url": "https://www.cnews.fr/sport/2026-12-10/biathlon-le-programme-et-les-resultats-complets-de-la-3e-etape-de-la-coupe-du",
+     "summary": "The official schedule for the 3rd stage of the Biathlon World Cup at Le Grand-Bornand confirms that the men's 12.5 km pursuit is scheduled for Saturday, December 12, 2026, at 14:45 (Samedi 12 décembre",
+     "id": "214570cd-b52d-4725-93cb-aede41d7f35f"
     }
    ],
    "direction": "yes",
-   "checks": 2,
-   "last_checked": "2026-12-10T21:38:50.848695+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T05:57:46.230565+00:00"
   },
   "0x59e06230f8d86b1b0e35c87330c479012f2137b2": {
    "submitted": [],
    "direction": null,
-   "checks": 2,
-   "last_checked": "2026-12-11T02:02:13.796364+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T05:57:46.230565+00:00"
   },
   "0xd373c7b5ca850f5411146d394e777558c2167695": {
    "submitted": [
@@ -1434,11 +1439,16 @@
      "url": "https://skiasia.com/news/japan-flags-once-in-a-decade-december-warmth-excluding-hokkaido/",
      "summary": "On December 11, 2026, the Japan Meteorological Agency (JMA) issued a forecast indicating a brief but strong cold outbreak is expected in Japan early next week, following a period of warm weather. The ",
      "id": "17e0819a-5b4d-4800-9197-2c8f5064db4f"
+    },
+    {
+     "url": "https://newsonjapan.com/article/151673.php",
+     "summary": "A report from News On Japan published on December 9, 2026, notes that 'deteriorating weather conditions continue to affect travelers' in Japan following a system failure at Haneda Airport. Furthermore",
+     "id": "723453f0-0db4-4c7a-a6dc-a924acc9538a"
     }
    ],
    "direction": "no",
-   "checks": 2,
-   "last_checked": "2026-12-11T02:02:13.796364+00:00"
+   "checks": 3,
+   "last_checked": "2026-12-11T05:57:46.230565+00:00"
   },
   "0xb0a0ed092c667bb15c8ed07e99bdc52e6810aae9": {
    "submitted": [],
@@ -1501,8 +1511,8 @@
     }
    ],
    "direction": "no",
-   "checks": 1,
-   "last_checked": "2026-12-10T19:50:53.441010+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T05:57:46.230565+00:00"
   }
  }
 }
