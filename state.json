@@ -1425,20 +1425,26 @@
   "0x59e06230f8d86b1b0e35c87330c479012f2137b2": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-10T16:00:08.347488+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T02:02:13.796364+00:00"
   },
   "0xd373c7b5ca850f5411146d394e777558c2167695": {
-   "submitted": [],
-   "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-10T16:00:08.347488+00:00"
+   "submitted": [
+    {
+     "url": "https://skiasia.com/news/japan-flags-once-in-a-decade-december-warmth-excluding-hokkaido/",
+     "summary": "On December 11, 2026, the Japan Meteorological Agency (JMA) issued a forecast indicating a brief but strong cold outbreak is expected in Japan early next week, following a period of warm weather. The ",
+     "id": "17e0819a-5b4d-4800-9197-2c8f5064db4f"
+    }
+   ],
+   "direction": "no",
+   "checks": 2,
+   "last_checked": "2026-12-11T02:02:13.796364+00:00"
   },
   "0xb0a0ed092c667bb15c8ed07e99bdc52e6810aae9": {
    "submitted": [],
    "direction": null,
-   "checks": 1,
-   "last_checked": "2026-12-10T16:00:08.347488+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T02:02:13.796364+00:00"
   },
   "0x93f26ea6aee35f953e1a64956c6073740bce67a5": {
    "submitted": [
@@ -1449,8 +1455,8 @@
     }
    ],
    "direction": "yes",
-   "checks": 1,
-   "last_checked": "2026-12-10T17:54:08.006761+00:00"
+   "checks": 2,
+   "last_checked": "2026-12-11T02:02:13.796364+00:00"
   },
   "0xdf81387495ee2f1b6983d9b5e8869dddc584a150": {
    "submitted": [
