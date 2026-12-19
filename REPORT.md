@@ -1,10 +1,11 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-19 20:31 UTC
+更新：2026-12-19 21:03 UTC
 
-- 重启后提交 1 条；结果分布：{"failed": 1}
+- 重启后提交 2 条；结果分布：{"accepted": 1, "failed": 1}
 - 判定奖励合计 0.00 USDC.e（24 小时后到账；结算奖励另算）
 
 | 时间 UTC | 市场 | 结论 | 判定奖励 | 结算上限 | 理由 |
 |---|---|---|---|---|---|
+| 12-19 20:59 | 0x15a7e4bd | accepted | 0.00 | 0 | The submission provides concrete, sourced information directly relevant to the settlement  |
 | 12-19 17:57 | 0x6b6f309e | failed | 0.00 | None | None |
