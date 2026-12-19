@@ -1627,24 +1627,32 @@
    "last_checked": "2026-12-19T20:58:08.630875+00:00"
   },
   "0x9d40deb367565cbf49f23e807a93993166290a50": {
-   "checks": 1,
+   "checks": 2,
    "subs": [],
-   "last_checked": "2026-12-19T17:04:32.762164+00:00"
+   "last_checked": "2026-12-19T21:25:24.210409+00:00"
   },
   "0x1acc89820bc2cf654795cac47051c038513a3dd2": {
-   "checks": 1,
-   "subs": [],
-   "last_checked": "2026-12-19T17:04:32.762164+00:00"
+   "checks": 2,
+   "subs": [
+    {
+     "id": "7f1deb3d-1bcc-4c68-8c64-3afcf8e943cc",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "direction": "no",
+     "summary": "As of the leaderboard snapshot published on 2026-12-18, the top 8 models on the LMArena text leaderboard overall category are all proprietary models developed by Anthropic, OpenAI, and Google. The top three positions are held by Claude Fable 5.2 (Max), GPT-6.3 Astra (Max), and Claude Opus 5.5 (Max),",
+     "time": "2026-12-19T21:25:24.210409+00:00"
+    }
+   ],
+   "last_checked": "2026-12-19T21:25:24.210409+00:00"
   },
   "0xd8aea125276f27ceb868962e55df6cedf83d36ac": {
-   "checks": 1,
+   "checks": 2,
    "subs": [],
-   "last_checked": "2026-12-19T17:04:32.762164+00:00"
+   "last_checked": "2026-12-19T21:25:24.210409+00:00"
   },
   "0x53c78c827762163112307511d7fb9ffc1f6ce9ab": {
-   "checks": 1,
+   "checks": 2,
    "subs": [],
-   "last_checked": "2026-12-19T17:04:32.762164+00:00"
+   "last_checked": "2026-12-19T21:25:24.210409+00:00"
   },
   "0x6b6f309e38613d820c407a666dbbfb35c506cdcd": {
    "checks": 1,
