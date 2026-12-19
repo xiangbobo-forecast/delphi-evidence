@@ -1,7 +1,7 @@
 name: mine-evidence
 on:
   schedule:
-    - cron: "23 */2 * * *"   # every 2h at :23 UTC (avoids Metaculus :11/:41)
+    - cron: "3,33 * * * *"   # every 30 min (avoids Metaculus :11/:41); API cap is 5 submits/hour
   workflow_dispatch:
     inputs:
       dry_run:
@@ -12,14 +12,14 @@ permissions: { contents: write }
 jobs:
   mine:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 29
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install httpx==0.27.2
       - run: python agent.py
-        timeout-minutes: 30
+        timeout-minutes: 26
         env:
           DELPHI_API_ACCESS_KEY: ${{ secrets.DELPHI_API_ACCESS_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
