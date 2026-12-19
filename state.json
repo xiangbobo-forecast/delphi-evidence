@@ -1637,6 +1637,29 @@
    "checks": 1,
    "subs": [],
    "last_checked": "2026-12-19T17:04:32.762164+00:00"
+  },
+  "0x6b6f309e38613d820c407a666dbbfb35c506cdcd": {
+   "checks": 1,
+   "subs": [
+    {
+     "id": "990acf2b-aacc-493a-83c0-46ba12c4c8a6",
+     "url": "https://www.minimax.io",
+     "direction": "yes",
+     "summary": "MiniMax has officially released the 'MiniMax M4' model. According to the official MiniMax website (minimax.io) as of December 19, 2026, the company lists 'MiniMax M4' as one of its flagship models, featuring 'Frontier Intelligence for Every Industry.' The site provides a 'Learn More' link for the mo",
+     "time": "2026-12-19T17:55:37.499460+00:00"
+    }
+   ],
+   "last_checked": "2026-12-19T17:55:37.499460+00:00"
+  },
+  "0x1fb033e24bb36fd6014db450b6b5d43005252fe6": {
+   "checks": 1,
+   "subs": [],
+   "last_checked": "2026-12-19T17:55:37.499460+00:00"
+  },
+  "0x554abb6b46f37d329af8eea741a568705432640b": {
+   "checks": 1,
+   "subs": [],
+   "last_checked": "2026-12-19T17:55:37.499460+00:00"
   }
  }
 }
