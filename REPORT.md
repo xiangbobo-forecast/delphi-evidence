@@ -1,12 +1,13 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-19 22:56 UTC
+更新：2026-12-19 23:27 UTC
 
-- 重启后提交 3 条；结果分布：{"manipulation": 1, "accepted": 1, "failed": 1}
+- 重启后提交 4 条；结果分布：{"accepted": 2, "manipulation": 1, "failed": 1}
 - 判定奖励合计 0.00 USDC.e（24 小时后到账；结算奖励另算）
 
 | 时间 UTC | 市场 | 结论 | 判定奖励 | 结算上限 | 理由 |
 |---|---|---|---|---|---|
+| 12-19 23:23 | 0x42ed018a | accepted | 0.00 | 0 | This information was reviewed against the market question. |
 | 12-19 21:26 | 0x1acc8982 | manipulation | 0.00 | None | None |
 | 12-19 20:59 | 0x15a7e4bd | accepted | 0.00 | 0 | The submission provides concrete, sourced information directly relevant to the settlement  |
 | 12-19 17:57 | 0x6b6f309e | failed | 0.00 | None | None |
