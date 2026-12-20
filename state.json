@@ -1557,9 +1557,9 @@
    "last_checked": "2026-12-19T23:23:14.753645+00:00"
   },
   "0xf014ff98916680bbe02cec91bb0bdf21f2ac735b": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-19T23:23:14.753645+00:00"
+   "last_checked": "2026-12-20T04:34:20.573460+00:00"
   },
   "0x44cf6d128e086961b7c0844de6285c75046d7b7c": {
    "checks": 4,
@@ -1617,7 +1617,7 @@
    "last_checked": "2026-12-20T02:34:17.747710+00:00"
   },
   "0x15a7e4bdbd12f1bc9fbbe4c761c375a68c8ec44d": {
-   "checks": 2,
+   "checks": 3,
    "subs": [
     {
      "id": "86b41df4-a4bd-4546-9194-6cdcea691d6c",
@@ -1627,7 +1627,7 @@
      "time": "2026-12-19T20:58:08.630875+00:00"
     }
    ],
-   "last_checked": "2026-12-19T20:58:08.630875+00:00"
+   "last_checked": "2026-12-20T04:34:20.573460+00:00"
   },
   "0x9b2643cf7d30fc9f1702b56e5c62c639b8b41160": {
    "checks": 3,
@@ -1676,14 +1676,22 @@
    "last_checked": "2026-12-19T21:57:05.553105+00:00"
   },
   "0x1fb033e24bb36fd6014db450b6b5d43005252fe6": {
-   "checks": 2,
+   "checks": 3,
    "subs": [],
-   "last_checked": "2026-12-19T21:57:05.553105+00:00"
+   "last_checked": "2026-12-20T04:34:20.573460+00:00"
   },
   "0x554abb6b46f37d329af8eea741a568705432640b": {
-   "checks": 2,
-   "subs": [],
-   "last_checked": "2026-12-19T21:57:05.553105+00:00"
+   "checks": 3,
+   "subs": [
+    {
+     "id": "f4066857-ce35-4a81-a82d-21ea473438c4",
+     "url": "https://www.arise.tv/ukraine-attacks-crimean-bridge-ahead-of-planned-us-brokered-holiday-ceasefire/",
+     "direction": "yes",
+     "summary": "According to a report by Arise News published on December 18, 2026, Russia and Ukraine are scheduled to observe a series of US-brokered holiday ceasefires between December 24, 2026, and January 8, 2027. The report states: 'The latest attack comes ahead of three separate 48-hour ceasefires scheduled ",
+     "time": "2026-12-20T04:34:20.573460+00:00"
+    }
+   ],
+   "last_checked": "2026-12-20T04:34:20.573460+00:00"
   }
  }
 }
