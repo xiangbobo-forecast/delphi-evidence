@@ -14,3 +14,11 @@ v2（2026-12-19 起）面向 delphi.fyi 常设证据通道：每 30 分钟跑一
 - 调整：`MARKETS_PER_RUN`（默认 4）、`MAX_SUBMITS_PER_RUN`（默认 3）、`MIN_IMPACT`（默认 4）。
 
 MIT License.
+
+## 2026-12-21 修订（4 条被判 manipulation / unsupported_data 之后）
+
+- note 只写事实：谁发布、哪天、原文数字和一句原文引语；代码逐句删掉结论/概率/“confirms”/“therefore”/提到阈值、截止、结算、Yes/No 的句子，删完还剩就不交。
+- 每个数字和引语必须能在链接页面（或附带 CSV）里找到；DATA 类不再写代码算出的百分比、阈值差、波动率；提交前重新抓一次页面核对引语。
+- 屏蔽聚合/改写站（ainvest.com 等，见 `BLOCK_DOMAINS`），候选来源按 official > major > other 排序；other 级来源要 impact 5 才交。
+- 试运行模式（默认开，`TRIAL_MODE=0` 才关）：每次最多 2 条、24 小时最多 4 条；修订后出现任何 manipulation 判定，或 Delphi 24 小时 strikes ≥ 6，自动停交。试运行时优先有机读一手数据的市场和刚上线几小时内的市场。
+- 模型默认先用 Groq（`MODEL_ORDER=groq`），Gemini 只做后备。

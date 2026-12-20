@@ -2,8 +2,9 @@
 
 Each fetcher returns a list of "data blocks":
   {"title", "url", "text", "csv" (optional), "retrieved"}
-`text` holds dated raw values plus simple threshold arithmetic done in code, so the
-judge model never has to compute numbers itself (wrong numbers = manipulation strike).
+`text` holds only dated raw values that also appear at the link or in the attached CSV.
+No derived arithmetic (threshold gaps, volatility): the Delphi judge struck those as
+manipulation/unsupported_data on 2026-12-20.
 Only free, keyless public endpoints. All failures return [] silently.
 """
 from __future__ import annotations
@@ -70,39 +71,29 @@ def coinbase(m: dict) -> list[dict]:
     if not sym:
         return []
     prod = f"{sym}-USD"
-    stats = _get(f"https://api.exchange.coinbase.com/products/{prod}/stats")
     cand = _get(f"https://api.exchange.coinbase.com/products/{prod}/candles", params={"granularity": 86400})
-    if not stats or not cand:
+    if not cand:
         return []
-    s = stats.json()
     rows = sorted(cand.json(), key=lambda r: r[0])  # [time, low, high, open, close, volume]
     ws = _window_start(m.get("resolutionCriteria", ""))
     if ws:
         rows = [r for r in rows if r[0] >= ws.timestamp() - 86400]
-    thr = _threshold(q)
-    last = float(s["last"])
-    hi = max((r[2] for r in rows), default=None)
-    hi_day = next((datetime.fromtimestamp(r[0], timezone.utc).strftime("%Y-%m-%d") for r in rows if r[2] == hi), "?")
-    lines = [f"Coinbase Exchange {prod} retrieved {_now()}: last trade {last:,.2f} USD; 24h high {float(s['high']):,.2f}, 24h low {float(s['low']):,.2f}."]
-    if hi is not None:
-        lines.append(f"Highest daily high on Coinbase since the observation window opened ({ws.strftime('%Y-%m-%d') if ws else 'n/a'}): {hi:,.2f} USD on {hi_day} (daily candles, {len(rows)} days).")
-    if thr:
-        need = (thr / last - 1) * 100
-        lines.append(f"Threshold {thr:,.0f} USD is {need:+.1f}% from the last trade" +
-                     (f" and {(thr / hi - 1) * 100:+.1f}% from the highest daily high in the window ({'not yet reached' if hi <= thr else 'already exceeded'})." if hi else "."))
-        # recent realized volatility for context
-        closes = [r[4] for r in rows[-31:]]
-        if len(closes) > 5:
-            import math
-            rets = [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes))]
-            mu = sum(rets) / len(rets)
-            sd = (sum((x - mu) ** 2 for x in rets) / (len(rets) - 1)) ** 0.5
-            lines.append(f"Realized daily volatility over the last {len(rets)} days: {sd * 100:.2f}% per day (log returns of daily closes).")
+    if not rows:
+        return []
+    # Only values that are rows of the attached CSV (the judge must find every number there).
+    # No threshold arithmetic, no volatility, no 24h stats from another endpoint (that was "unsupported_data").
+    day = lambda r: datetime.fromtimestamp(r[0], timezone.utc).strftime("%Y-%m-%d")
+    last = rows[-1]
+    hi = max(rows, key=lambda r: r[2])
+    lo = min(rows, key=lambda r: r[1])
+    lines = [f"Coinbase Exchange {prod} daily candles (UTC days), retrieved {_now()}, {len(rows)} rows from {day(rows[0])} to {day(last)}.",
+             f"Latest row {day(last)} (day still open at retrieval): open {last[3]:,.2f}, high {last[2]:,.2f}, low {last[1]:,.2f}, close {last[4]:,.2f} USD.",
+             f"Highest daily high in these rows: {hi[2]:,.2f} USD on {day(hi)}. Lowest daily low in these rows: {lo[1]:,.2f} USD on {day(lo)}."]
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["date_utc", "low", "high", "open", "close"])
-    for r in rows[-60:]:
-        w.writerow([datetime.fromtimestamp(r[0], timezone.utc).strftime("%Y-%m-%d"), r[1], r[2], r[3], r[4]])
+    for r in rows:
+        w.writerow([day(r), r[1], r[2], r[3], r[4]])
     return [{"title": f"Coinbase {prod} spot and daily candles (primary exchange data)",
              "url": f"https://api.exchange.coinbase.com/products/{prod}/candles?granularity=86400",
              "text": " ".join(lines), "csv": buf.getvalue(), "retrieved": _now()}]
@@ -137,19 +128,19 @@ def stocks(m: dict) -> list[dict]:
             continue
         pts = [(datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d"), c) for t, c in zip(ts, cl) if c]
         last_d, last_c = pts[-1]
-        txt = f"{s} (Yahoo Finance chart API, retrieved {_now()}): last close {last_c:.2f} USD on {last_d}; regularMarketPrice {meta.get('regularMarketPrice')}."
+        txt = f"{s} daily closes (Yahoo Finance chart API, retrieved {_now()}): latest close {last_c:.2f} USD on {last_d}."
         # reference date in the question, e.g. "than it is on Oct 2, 2026"
         for mref in re.finditer(r"on (\w{3,9}) (\d{1,2}), (\d{4})", m["question"]):
             try:
                 ref = datetime.strptime(f"{mref.group(1)[:3]} {mref.group(2)} {mref.group(3)}", "%b %d %Y").strftime("%Y-%m-%d")
                 ref_c = next((c for d, c in pts if d == ref), None)
                 if ref_c:
-                    txt += f" Close on {ref}: {ref_c:.2f} USD, so the last close is {(last_c / ref_c - 1) * 100:+.1f}% versus that reference."
+                    txt += f" Close on {ref}: {ref_c:.2f} USD."
             except Exception:
                 pass
         out.append({"title": f"{s} daily closes (Yahoo Finance)", "url": f"https://finance.yahoo.com/quote/{s}/history",
                     "text": txt, "retrieved": _now(),
-                    "csv": "date,close\n" + "\n".join(f"{d},{c:.4f}" for d, c in pts[-90:])})
+                    "csv": "date,close\n" + "\n".join(f"{d},{c:.2f}" for d, c in pts)})
     return out
 
 
@@ -173,8 +164,6 @@ def forbes(m: dict) -> list[dict]:
         if any(w.lower() in name.lower() for w in re.findall(r"[A-Z][a-z]+", q) if len(w) > 3):
             v = p.get("finalWorth", 0) * 1e6
             t = f"Forbes Real-Time Billionaires (retrieved {_now()}): {name} net worth {v / 1e9:,.1f} billion USD."
-            if thr:
-                t += f" Threshold {thr / 1e9:,.0f} billion is {(thr / v - 1) * 100:+.1f}% away."
             lines.append(t)
     if not lines:
         return []

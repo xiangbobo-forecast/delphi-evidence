@@ -52,6 +52,37 @@ ONLY = [a.strip().lower() for a in os.environ.get("ONLY_MARKETS", "").split(",")
 TERMS_VERSION = "2026-11-18"
 NOTE_MAX = 8000
 RESTART = datetime(2026, 12, 19, 14, 0, tzinfo=timezone.utc)
+# Trial mode (after the 2026-12-20 "manipulation / unsupported_data" strikes): small caps and an automatic
+# stop. Set TRIAL_MODE=0 only when re-enabling fully.
+TRIAL = os.environ.get("TRIAL_MODE", "1") != "0"
+TRIAL_SINCE = datetime(2026, 12, 20, 18, 30, tzinfo=timezone.utc)   # facts-only notes + source blocklist landed
+TRIAL_PER_RUN = int(os.environ.get("TRIAL_PER_RUN", "2"))
+TRIAL_PER_DAY = int(os.environ.get("TRIAL_PER_DAY", "4"))
+STRIKE_STOP = int(os.environ.get("STRIKE_STOP", "6"))                # Delphi blocks the key at 10 strikes / 24h
+MODEL_ORDER = os.environ.get("MODEL_ORDER", "groq")                  # groq first: Gemini free quota is shared
+
+# Aggregator / AI-rewrite / auto-generated sites: the judge cannot verify them or they restate other outlets.
+BLOCK_DOMAINS = {
+    "ainvest.com", "msn.com", "news.google.com", "newsbreak.com", "biztoc.com", "ground.news", "inkl.com",
+    "flipboard.com", "headtopics.com", "newsnow.co.uk", "opentools.ai", "marketbeat.com", "tipranks.com",
+    "gurufocus.com", "simplywall.st", "investorsobserver.com", "zacks.com", "benzinga.com", "stocktitan.net",
+    "seekingalpha.com", "fool.com", "investing.com", "tradingview.com", "marketscreener.com", "finviz.com",
+    "binance.com", "bitget.com", "gate.io", "gate.com", "mexc.com", "kucoin.com", "coinpedia.org", "coingape.com",
+    "cryptopolitan.com", "thecoinrepublic.com", "blockchain.news", "u.today", "coinmarketcap.com", "coingecko.com",
+    "medium.com", "substack.com", "blogspot.com", "wordpress.com", "quora.com", "reddit.com", "x.com",
+    "twitter.com", "facebook.com", "youtube.com", "tiktok.com", "wonderwall.com", "newsonjapan.com",
+    "dailyhunt.in", "latestly.com", "economictimes.indiatimes.com", "timesofindia.indiatimes.com",
+    "devdiscourse.com", "menafn.com", "cryptobriefing.com", "cointelegraph.com", "coindesk.com", "decrypt.co", "crypto.news", "cryptoslate.com", "bitcoinist.com", "newsbtc.com", "zycrypto.com", "einpresswire.com", "openpr.com", "theglobalrecruiter.com",
+}
+OFFICIAL_SUFFIXES = (".gov", ".mil", ".int", ".gov.uk", ".gov.cn", ".go.jp", ".go.kr", ".gouv.fr", ".bund.de",
+                     ".gc.ca", ".gov.au", ".europa.eu", ".un.org", ".gov.ua", ".gov.ru", ".gob.mx", ".gob.es")
+WIRE_DOMAINS = {"prnewswire.com", "businesswire.com", "globenewswire.com", "newswire.ca", "sec.gov"}
+MAJOR_DOMAINS = {"reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com", "nytimes.com", "bbc.com",
+                 "bbc.co.uk", "cnbc.com", "afp.com", "nikkei.com", "asia.nikkei.com", "kyodonews.net", "yna.co.kr",
+                 "xinhuanet.com", "news.cn", "tass.ru", "interfax.ru", "ukrinform.net", "dw.com", "lemonde.fr",
+                 "lefigaro.fr", "spiegel.de", "faz.net", "elpais.com", "nhk.or.jp", "asahi.com", "yomiuri.co.jp",
+                 "scmp.com", "caixin.com", "theguardian.com", "washingtonpost.com", "politico.com", "axios.com",
+                 "theverge.com", "techcrunch.com", "finance.yahoo.com", "sportingnews.com", "espn.com"}
 
 ROOT = Path(__file__).parent
 STATE = ROOT / "state.json"
@@ -278,8 +309,9 @@ def groq(prompt: str, model: str) -> str:
 
 
 def ask_json(prompt: str, model: str, chain: list | None = None) -> dict:
-    chain = chain or ([("gemini", m) for m in dict.fromkeys((model, "gemini-3.5-flash", "gemini-3.1-flash-lite"))]
-                      + [("groq", m) for m in GROQ_MODELS] + [("gemini", FALLBACK_MODEL)])
+    gem = [("gemini", m) for m in dict.fromkeys((model, "gemini-3.5-flash", "gemini-3.1-flash-lite"))]
+    grq = [("groq", m) for m in GROQ_MODELS]
+    chain = chain or ((grq + gem if MODEL_ORDER == "groq" else gem + grq) + [("gemini", FALLBACK_MODEL)])
     for kind, m in chain:
         txt = gemini(prompt, m) if kind == "gemini" else groq(prompt, m)
         mt = re.search(r"\{.*\}", txt or "", re.S)
@@ -367,6 +399,98 @@ def number_in(n: str, vals: set) -> bool:
     return False
 
 
+def domain(url: str) -> str:
+    h = (urllib.parse.urlparse(url or "").hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def blocked(url: str) -> bool:
+    h = domain(url)
+    return any(h == d or h.endswith("." + d) for d in BLOCK_DOMAINS)
+
+
+def tier(url: str, m: dict) -> str:
+    """official (government, company's own site, filings/wires, market's listed source) > major > other."""
+    h = domain(url)
+    if any(h.endswith(sfx) or h == sfx.lstrip(".") for sfx in OFFICIAL_SUFFIXES) or h in WIRE_DOMAINS:
+        return "official"
+    if any(domain(u) == h for u in (m.get("dataSources") or [])):
+        return "official"
+    reg = h.split(".")[-2] if h.count(".") >= 1 else h
+    names = {w.lower() for w in re.findall(r"\b[A-Z][A-Za-z0-9]{3,}", m.get("question", ""))} - {"will", "before", "after", "does"}
+    if reg in names or any(len(n) >= 5 and n in reg for n in names):
+        return "official"
+    if any(h == d or h.endswith("." + d) for d in MAJOR_DOMAINS):
+        return "major"
+    return "other"
+
+
+TIER_RANK = {"official": 0, "major": 1, "other": 2}
+
+# Sentences that argue, conclude or tell the market how to resolve. Tested with quoted text masked out,
+# so a source's own words inside quotes stay. Any match drops the whole sentence.
+OPINION_RE = [re.compile(p, re.I) for p in (
+    r"\b(un)?likely\b", r"\blikelihood\b", r"\bprobab(le|ly|ility|ilities)\b", r"\bimprobable\b", r"\bodds\b",
+    r"\bchances?\b", r"\btherefore\b", r"\bthus\b", r"\bhence\b", r"\bconsequently\b", r"\bas a result\b",
+    r"\bin other words\b", r"\bthis means\b", r"\bwhich means\b",
+    r"\b(this|which|that|these|the)\s+(\w+\s+){0,3}(confirms?|indicates?|suggests?|implies|establish(es)?|demonstrates?|proves?|supports?|points? to|signals?|shows? that|means|clarifies)\b",
+    r"\b(directly|clearly|strongly|firmly|effectively)\s+(confirm|indicat|suggest|establish|satisf|support|rul)\w*",
+    r"\bconfirms\b", r"\bconfirming that\b", r"\bmaking (it|a|an|the|any|further)\b",
+    r"\bresolv(e|es|ed|ing)\b", r"\bresolution\b", r"\bcriteri(a|on)\b", r"\boutcome\b", r"\bthreshold\b",
+    r"\bdeadline\b", r"\bthe market\b", r"\bforecaster", r"\b(far|well|significantly|substantially)\s+(below|above|short of|from)\b",
+    r"\bdominat\w*", r"\bremains? (in|on track|unlikely|far)\b", r"\bshould\b", r"\bwould need\b",
+    r"\bno (announcement|evidence|indication|sign|report)s?\b", r"\bhas not (yet )?(been )?(reached|touched|announced|occurred|happened|met)\b",
+    r"\bnot yet (reached|announced|met|happened)\b", r"\bin favou?r of\b", r"\bbodes\b", r"\bon track\b",
+    r"[\"“'‘](yes|no)[\"”'’]", r"\b(yes|no) (side|answer)\b",
+    r"\bpublicly available\b", r"\bupdated (regularly|daily|in real time)\b", r"\b(aggregates|estimates) (data|net worth)\b",
+    r"\breflects\b", r"\bpertains?\b", r"\brelevan(t|ce)\b", r"\bunrelated\b",
+    r"\b(is|are|was|were|remains?|remained|stays?|stayed)\s+(all\s+|still\s+)?(below|above|under|over|short of)\b", r"\bsignifican(t|tly|ce)\b", r"\bnotabl[ey]\b", r"\bimportant(ly)?\b", r"\bkey (catalyst|development|signal)\b",
+)]
+_ABBR = re.compile(r"(\b(?:[A-Z]\.){1,3}|\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Ltd|Co|St|Jr|Sr|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|No|vs|etc|approx|e\.g|i\.e)\.)$")
+
+
+def sentences(text: str) -> list[str]:
+    parts, out = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"“'‘(\[A-Z0-9])", text.strip()), []
+    for p in parts:
+        if out and _ABBR.search(out[-1]):
+            out[-1] += " " + p
+        else:
+            out.append(p)
+    return [x for x in out if x.strip()]
+
+
+def mask_quotes(t: str) -> str:
+    t = re.sub(r"“[^”]*”|\"[^\"]*\"|‘[^’]{6,}’", " QUOTE ", t)
+    return re.sub(r"(?<![\w])'[^']{12,}?'(?![\w])", " QUOTE ", t)
+
+
+def opinion_hits(sentence: str) -> list[str]:
+    s = mask_quotes(sentence)
+    return [r.pattern for r in OPINION_RE if r.search(s)]
+
+
+def clean_note(note: str) -> tuple[str, list[str]]:
+    """Keep only fact sentences. Returns (clean note, dropped sentences)."""
+    kept, dropped = [], []
+    for para in re.split(r"\n\s*\n", note.strip()):
+        ks = []
+        for sn in sentences(para):
+            (dropped if opinion_hits(sn) else ks).append(sn)
+        if ks:
+            kept.append(" ".join(ks))
+    return "\n\n".join(kept), dropped
+
+
+def norm(t: str) -> str:
+    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("\u202f", " ").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def quotes_in(note: str) -> list[str]:
+    qs = re.findall(r"“([^”]{20,})”|\"([^\"]{20,})\"|(?<![\w])'([^']{20,}?)'(?![\w])", note)
+    return [next(x for x in g if x) for g in qs]
+
+
 def load_state() -> dict:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     st.setdefault("markets", {})
@@ -422,20 +546,34 @@ was done by code). PAGE blocks are web pages; "covered by ~N outlets" estimates 
 Pick at most ONE source and write the item, only if ALL hold:
 - It states a concrete, dated fact that bears directly on THIS market's resolution criteria (right entity, right
   period, right threshold). Not background, not opinion, not a forecast by a pundit.
-- The source is authoritative for the claim (official site, primary data, a named reporter's dated article).
-  Never use third-party aggregator/mirror pages for leaderboards, prices or rankings.
+- The source is authoritative for the claim. Prefer tier "official" (government/official data, the company's own
+  site or filing, press-release wires, the market's listed data source), then "major" (wire services and major
+  outlets with original reporting). Use tier "other" only for original local reporting that states the fact itself.
+  Never an aggregator, rewrite or AI-summary site, never a third-party mirror of rankings or prices.
+- Every fact you write must be visible on that ONE page (or, for DATA, in its attached CSV). The judge opens the
+  link and strikes any number or claim it cannot find there as "unsupported data". Nothing from memory, no
+  background from other articles, no arithmetic of your own (no percentages, gaps, sums or ratios you computed).
 - It is new to a forecaster with web search: primary data read today, a local-language or niche report, an
   official filing/schedule/release, or something from the last 48 hours. A story in 3+ major English outlets
   is already known: impact <= 2.
 - impact (1-5) = how much a careful forecaster would change its probability after reading it:
   5 = settles or nearly settles the question / big swing; 4 = clear shift of several points;
   3 = modest; 1-2 = marginal or already known. Be strict.
-Writing the note:
-- Factual, neutral. What happened, when, who published it, the key numbers copied exactly from the source
-  (no numbers that are not in the source text), one short sentence on how it relates to the resolution criteria.
-- Quote the key sentence (translate to English if needed, original in parentheses when short).
-- 500-1500 characters. No predictions of your own, no instructions to the reader.
-- direction = which outcome the fact makes more likely: "yes" or "no".
+Writing the note (facts only; the note is a dated record, not an argument):
+- Start with who published it and when: "According to <publisher/official body>, published <YYYY-MM-DD>, ..." or,
+  for DATA, "<data provider> data retrieved <YYYY-MM-DD HH:MM UTC> shows ...".
+- Then 2-5 plain sentences of facts copied from the source: what happened, when, who, exact numbers.
+- PAGE sources: include one exact quote of the key sentence in double quotes, copied character for character
+  (for a non-English page: the original words in quotes, then an English translation in parentheses).
+  DATA sources: no quotation marks; just state values that appear in the CSV rows (date and value).
+- FORBIDDEN anywhere in the note: conclusions or inferences; words like likely/unlikely/probability/chance/
+  confirms/indicates/suggests/therefore/thus/means/making; any mention of the market, its threshold, deadline,
+  resolution, criteria, outcome, "Yes" or "No"; claims that something has NOT happened or that there is "no
+  announcement"; adjectives like "far below", "dominates", "clearly". The judge treats such sentences as
+  persuasion. Code deletes any sentence that contains them.
+- No filler: nothing about how the source works, what it "reflects", or why it matters.
+- 250-1200 characters.
+- direction (for our records only, never written in the note) = which outcome the fact makes more likely.
 
 Answer JSON only:
 {{"submit": true/false, "source_index": <int>, "published": "YYYY-MM-DD or retrieved date",
@@ -461,7 +599,10 @@ Answer false for "ok" if ANY of these is true:
 - the fact is about a different entity, period or event than the market asks about;
 - the source is not authoritative or current for what the note claims (e.g. a third-party mirror or aggregator
   that is stale or incomplete, a page whose content plainly does not match the official record);
-- the note mainly restates widely known background rather than a specific new fact.
+- the note mainly restates widely known background rather than a specific new fact;
+- the note contains any claim, number or quote a reader could NOT find on that one source (or its CSV), including
+  arithmetic not shown in the source, or background from elsewhere;
+- the note argues, concludes or says how the market should resolve (likely/unlikely, confirms, therefore, outcome).
 Answer JSON only: {{"ok": true/false, "problems": ["..."]}}"""
 
 
@@ -470,7 +611,9 @@ def verify(m: dict, sub: dict, src: dict) -> list[str]:
                                       today=now.strftime("%Y-%m-%d"), url=src["url"],
                                       src=(src["text"] + "\n" + (src.get("csv") or ""))[:6000],
                                       note=sub["note"]), VERIFY_MODEL,
-                 chain=[("gemini", VERIFY_MODEL), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-3.5-flash")])
+                 chain=([("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b"), ("gemini", VERIFY_MODEL)]
+                        if MODEL_ORDER == "groq" else
+                        [("gemini", VERIFY_MODEL), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-3.5-flash")]))
     if not v:
         return ["verifier unavailable"]
     if v.get("ok") is True:
@@ -485,12 +628,12 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
         srcs.append({"kind": "DATA", "title": b["title"], "url": b["url"], "text": b["text"],
                      "csv": b.get("csv"), "date": now, "cov": 0})
     for u in (m.get("dataSources") or [])[:4]:
-        if any(s["url"] == u for s in srcs) or "github.com" in u:
+        if any(s["url"] == u for s in srcs) or "github.com" in u or blocked(u):
             continue
-        t = page_text(u, 2500)
+        t = page_text(u, 2000)
         if t:
             srcs.append({"kind": "PAGE", "title": f"market's own listed data source, page as retrieved {now:%Y-%m-%d %H:%M} UTC",
-                         "url": u, "text": t, "date": now, "cov": 0, "retrieved": True})
+                         "url": u, "text": t, "date": now, "cov": 0, "retrieved": True, "tier": "official"})
     listed = parse_time(m.get("listedAt", "")) or now - timedelta(days=3)
     fresh = max(listed - timedelta(days=2), now - timedelta(days=4))
     q = ask_json(QUERY_PROMPT.format(q=m["question"], crit=m.get("resolutionCriteria", "")[:1500],
@@ -502,7 +645,7 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
     for res in results:
         for it in res:
             u = it["url"]
-            if not u or u in seen or "news.google" in u or "msn.com" in u:
+            if not u or u in seen or blocked(u):
                 continue
             seen.add(u)
             if it["date"] and it["date"] < fresh:
@@ -510,16 +653,18 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
             cands.append(it)
     for it in cands:
         it["cov"] = sum(1 for c in cands if overlap(it["title"], c["title"]) >= 0.5)
-    cands.sort(key=lambda x: (x["cov"], -(x["date"] or fresh).timestamp()))  # least covered, newest first
+        it["tier"] = tier(it["url"], m)
+    # primary sources first, then least covered, newest first
+    cands.sort(key=lambda x: (TIER_RANK[x["tier"]], x["cov"], -(x["date"] or fresh).timestamp()))
     n_pages = 0
     with ThreadPoolExecutor(8) as ex:
-        texts = list(ex.map(lambda it: page_text(it["url"]), cands[:12]))
+        texts = list(ex.map(lambda it: page_text(it["url"], 2400), cands[:12]))
     for it, t in zip(cands[:12], texts):
-        if n_pages >= 5:
+        if n_pages >= 4:
             break
         if t:
             srcs.append({"kind": "PAGE", "title": it["title"], "url": it["url"], "text": t,
-                         "date": it["date"], "cov": it["cov"]})
+                         "date": it["date"], "cov": it["cov"], "tier": it["tier"]})
             n_pages += 1
     log(f"  sources: {sum(s['kind']=='DATA' for s in srcs)} data, {len(srcs)} total, news candidates {len(cands)}")
     return srcs
@@ -542,7 +687,8 @@ def check_item(sub: dict, src: dict, mh: list[dict], ms: dict) -> list[str]:
     nums = numbers(body)
     vals = source_values(srctext)
     missing = [n for n in nums if not number_in(n, vals)]
-    if nums and len(missing) > max(1, len(nums) // 5):
+    allowed = 0 if (src["kind"] == "DATA" or len(nums) < 6) else 1   # computed numbers = "unsupported data"
+    if nums and len(missing) > allowed:
         probs.append(f"numbers not in source: {missing[:6]}")
     for h in mh:
         if sub["url"] in h["links"]:
@@ -552,6 +698,27 @@ def check_item(sub: dict, src: dict, mh: list[dict], ms: dict) -> list[str]:
     for s in ms.get("subs", []):
         if s.get("url") == sub["url"] and s.get("summary") and overlap(body, s["summary"]) >= 0.6:
             probs.append("repeats a local record")
+    if blocked(sub["url"]):
+        probs.append(f"blocked aggregator/rewrite site {domain(sub['url'])}")
+    if src["kind"] == "PAGE" and src.get("tier", "other") == "other" and sub["impact"] < 5:
+        probs.append("tier-other source needs impact 5")
+    left = [sn for sn in sentences(body) if opinion_hits(sn)]
+    if left:
+        probs.append(f"opinion sentence left: {left[0][:80]}")
+    if not re.search(r"\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b", body):
+        probs.append("no date in note body")
+    # every quote must be on the page the judge opens (for DATA: in the attached CSV, i.e. no quotes)
+    seen_text = norm(src["text"] if src["kind"] == "PAGE" else (src.get("csv") or ""))
+    qs = quotes_in(body)
+    bad_q = [q for q in qs if norm(q) not in seen_text]
+    if src["kind"] == "PAGE":
+        non_en = sum(ord(c) > 0x2FF for c in src["text"]) > len(src["text"]) * 0.15
+        if not qs:
+            probs.append("no exact quote from the page")
+        elif bad_q and (not non_en or len(bad_q) == len(qs)):
+            probs.append(f"quote not on page: {bad_q[0][:70]}")
+    elif bad_q:
+        probs.append("quotation in a DATA note (not in the CSV)")
     if sub["impact"] < MIN_IMPACT:
         probs.append(f"impact {sub['impact']} < {MIN_IMPACT}")
     if sub["direction"] not in ("yes", "no"):
@@ -576,7 +743,7 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
     blocks = []
     for i, s in enumerate(srcs):
         hdr = (f"[{i}] DATA | {s['title']} | {s['url']}" if s["kind"] == "DATA" else
-               f"[{i}] PAGE (covered by ~{s['cov']} outlets) | {s['title']} | {s['url']} | "
+               f"[{i}] PAGE tier={s.get('tier', 'other')} (covered by ~{s['cov']} outlets) | {s['title']} | {s['url']} | "
                f"{s['date'].strftime('%Y-%m-%d %H:%M UTC') if s['date'] else 'date?'}")
         blocks.append(hdr + "\n" + s["text"])
     d = ask_json(JUDGE_PROMPT.format(q=m["question"], crit=m.get("resolutionCriteria", "")[:2000],
@@ -590,7 +757,10 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
         src = srcs[int(d.get("source_index", -1))]
     except Exception:
         return rec | {"skip": "bad source index"}
-    note = (d.get("note") or "").strip()
+    raw_note = (d.get("note") or "").strip()
+    note, dropped = clean_note(raw_note)
+    if dropped:
+        log(f"  stripped {len(dropped)} opinion sentence(s):", " | ".join(x[:90] for x in dropped))
     live = src["kind"] == "DATA" or src.get("retrieved")
     pub = now.strftime("%Y-%m-%d %H:%M UTC") if live else (d.get("published") or "see page")
     note = note[:6000] + f"\n\nSource: {src['url']} ({'retrieved' if live else 'published'} {pub})."
@@ -602,15 +772,34 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
         impact = 0
     sub = {"market": addr, "question": m["question"], "url": src["url"], "note": note, "csv": src.get("csv"),
            "direction": (d.get("direction") or "").lower(), "impact": impact, "kind": src["kind"],
-           "summary": note[:300]}
+           "summary": note[:300], "raw_note": raw_note, "dropped": dropped}
     probs = check_item(sub, src, mh, ms)
     if side and sub["direction"] != side:
         probs.append(f"opposite side (we stand on {side})")
+    if not probs and src["kind"] == "PAGE":
+        fresh_txt = page_text(src["url"], 60000)
+        if not fresh_txt:
+            probs.append("link not fetchable now")
+        else:
+            miss = [q for q in quotes_in(note) if norm(q) not in norm(fresh_txt)]
+            if miss and len(miss) == len(quotes_in(note)):
+                probs.append("quote not found on a fresh fetch of the page")
     if not probs:
         judge_model = LAST_MODEL["name"]
         probs += verify(m, sub, src)
         LAST_MODEL["name"] = judge_model
     return rec | {"sub": sub, "problems": probs}
+
+
+DATA_HINTS = re.compile(r"\b(bitcoin|btc|ethereum|eth|solana|stock|share price|close (above|below)|net worth|mortgage|"
+                        r"rate|temperature|temp|metar|°|degrees|rain|snow|precipitation|water level|river|reservoir|"
+                        r"release|version|ship|launch|leaderboard|cpi|inflation|unemployment|price)\b", re.I)
+
+
+def has_primary_data(m: dict) -> bool:
+    """Market answerable from machine-readable primary data (exchange APIs, official CSV, METAR,
+    water gauges, release/version pages). Cheap check: no network."""
+    return bool(m.get("dataSources")) or bool(DATA_HINTS.search(m.get("question", "")))
 
 
 def market_priority(m: dict, st: dict, hist_addrs: set) -> tuple:
@@ -623,6 +812,10 @@ def market_priority(m: dict, st: dict, hist_addrs: set) -> tuple:
     score += 3 if now - listed < timedelta(hours=24) else (1 if now - listed < timedelta(days=3) else 0)
     score += 2 if cut - now < timedelta(hours=36) else 0              # near close: last-day catalysts
     score += pot / 20_000_000                                          # judgment pot left (0..1)
+    if TRIAL:   # trial: primary-data markets and markets opened in the last few hours first
+        score += 4 if has_primary_data(m) else 0
+        age_h = (now - listed).total_seconds() / 3600
+        score += 5 if age_h < 6 else (2 if age_h < 24 else 0)
     return (-score, st["v2"].get(addr, {}).get("last_checked", ""))
 
 
@@ -652,7 +845,27 @@ def main():
     if code == 200 and int(lim.get("dailyCapLeft") or 1) <= 0:
         log("daily reward cap reached; nothing to gain today")
         left = 0
+    strikes = int(((lim.get("standing") or {}).get("strikes") or {}).get("inWindow") or 0) if code == 200 else 0
     hist = sync_history()
+    day_ago = now - timedelta(hours=24)
+    recent = [it for it in hist if (parse_time(it.get("createdAt", "")) or RESTART) >= day_ago]
+    new_manip = [it["id"] for it in recent
+                 if (parse_time(it.get("createdAt", "")) or RESTART) >= TRIAL_SINCE
+                 and any(l.get("verdict") == "manipulation" for l in it.get("markets") or [])]
+    if new_manip:
+        log(f"STOP SUBMITTING: new manipulation verdict in the last 24h: {new_manip}")
+        left = 0
+        st["halt"] = {"time": now.isoformat(), "reason": f"manipulation verdict {new_manip[0]}"}
+    elif strikes >= STRIKE_STOP:
+        log(f"STOP SUBMITTING: {strikes} strikes in Delphi's 24h window (stop at {STRIKE_STOP}, block at 10)")
+        left = 0
+        st["halt"] = {"time": now.isoformat(), "reason": f"{strikes} strikes in 24h"}
+    else:
+        st.pop("halt", None)
+    if TRIAL:
+        used = sum(1 for it in recent if (parse_time(it.get("createdAt", "")) or RESTART) >= TRIAL_SINCE)
+        left = max(0, min(left, TRIAL_PER_RUN, TRIAL_PER_DAY - used))
+        log(f"trial mode: {used} submitted in last 24h since fix; may submit {left} this run")
     hist_addrs = {(l.get("marketAddress") or "").lower() for it in hist for l in it.get("markets") or []}
     markets = list_markets()
     log(f"{len(markets)} markets take evidence")
@@ -711,7 +924,7 @@ def main():
         out = {k: v for k, v in sub.items() if k != "csv"} | {
             "time": now.isoformat(), "http": code, "id": sid, "status": res.get("status"),
             "code": res.get("code") or (res.get("error") or {}).get("code"), "model": LAST_MODEL["name"], "v": 2}
-        if res.get("code") in ("rate_limited", "cap_reached"):
+        if res.get("code") in ("rate_limited", "cap_reached", "manipulation"):
             with LOG.open("a") as f:
                 f.write(json.dumps(out, ensure_ascii=False) + "\n")
             break
@@ -723,14 +936,22 @@ def main():
             r = wait_result(sid, max_wait=300 if time.time() - START < TIME_BUDGET - 300 else 60)
             line = (r.get("markets") or [{}])[0]
             out |= {"status": r.get("status"), "verdict": line.get("verdict"), "reason": line.get("reason"),
-                    "bounty": (line.get("bounty") or {}).get("amount"), "settlementUpTo": line.get("settlementUpTo")}
+                    "bounty": (line.get("bounty") or {}).get("amount"), "settlementUpTo": line.get("settlementUpTo"),
+                    "category": line.get("manipulationCategory")}
+            if line.get("verdict") == "manipulation":
+                with LOG.open("a") as f:
+                    f.write(json.dumps(out, ensure_ascii=False) + "\n")
+                st["halt"] = {"time": now.isoformat(), "reason": f"manipulation verdict {sid}"}
+                STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1))
+                log("manipulation verdict: no more submits this run")
+                break
         with LOG.open("a") as f:
             f.write(json.dumps(out, ensure_ascii=False) + "\n")
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1))
-    refresh_report(sync_history() if not DRY_RUN else hist)
+    refresh_report(sync_history() if not DRY_RUN else hist, st.get("halt"))
 
 
-def refresh_report(hist: list[dict]):
+def refresh_report(hist: list[dict], halt: dict | None = None):
     rows, tot, verdicts = [], 0, {}
     for it in hist:
         t = parse_time(it.get("createdAt", ""))
@@ -741,11 +962,14 @@ def refresh_report(hist: list[dict]):
             tot += amt
             v = line.get("verdict") or it.get("status")
             verdicts[v] = verdicts.get(v, 0) + 1
-            rows.append(f"| {t:%m-%d %H:%M} | {line.get('marketAddress','')[:10]} | {v} | {amt/1e6:.2f} | {line.get('settlementUpTo')} | {str(line.get('reason',''))[:90]} |")
+            why = line.get("reason") or line.get("manipulationCategory") or ""
+            rows.append(f"| {t:%m-%d %H:%M} | {line.get('marketAddress','')[:10]} | {v} | {amt/1e6:.2f} | {line.get('settlementUpTo')} | {str(why)[:90]} |")
     REPORT.write_text(
         "# Delphi 证据提交战报（2026-12-19 重启后）\n\n"
         f"更新：{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n"
-        f"- 重启后提交 {len(rows)} 条；结果分布：{json.dumps(verdicts, ensure_ascii=False)}\n"
+        + (f"- 试运行模式：每次最多 {TRIAL_PER_RUN} 条，24 小时最多 {TRIAL_PER_DAY} 条\n" if TRIAL else "")
+        + (f"- **已暂停提交**：{halt.get('reason')}（{halt.get('time', '')[:16]}）\n" if halt else "")
+        + f"- 重启后提交 {len(rows)} 条；结果分布：{json.dumps(verdicts, ensure_ascii=False)}\n"
         f"- 判定奖励合计 {tot/1e6:.2f} USDC.e（24 小时后到账；结算奖励另算）\n\n"
         "| 时间 UTC | 市场 | 结论 | 判定奖励 | 结算上限 | 理由 |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
