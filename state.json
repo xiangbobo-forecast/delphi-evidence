@@ -1539,9 +1539,9 @@
  },
  "v2": {
   "0x1b5fb07e8953e6a4f3fb29cede478920527fd9ec": {
-   "checks": 5,
+   "checks": 6,
    "subs": [],
-   "last_checked": "2026-12-20T08:11:29.926303+00:00"
+   "last_checked": "2026-12-20T12:45:00.931479+00:00"
   },
   "0x42ed018a39ea62c8227bee86e8013431c3ab8d08": {
    "checks": 4,
@@ -1562,7 +1562,7 @@
    "last_checked": "2026-12-20T09:07:44.022588+00:00"
   },
   "0x44cf6d128e086961b7c0844de6285c75046d7b7c": {
-   "checks": 5,
+   "checks": 6,
    "subs": [
     {
      "id": "77c5204c-61b6-459a-8818-80459aeff229",
@@ -1572,7 +1572,7 @@
      "time": "2026-12-20T08:11:29.926303+00:00"
     }
    ],
-   "last_checked": "2026-12-20T08:11:29.926303+00:00"
+   "last_checked": "2026-12-20T12:45:00.931479+00:00"
   },
   "0x4103933484d7e0e8b57dc2990794e02a74882215": {
    "checks": 5,
@@ -1669,14 +1669,22 @@
    "last_checked": "2026-12-20T09:07:44.022588+00:00"
   },
   "0xd8aea125276f27ceb868962e55df6cedf83d36ac": {
-   "checks": 4,
+   "checks": 5,
    "subs": [],
-   "last_checked": "2026-12-20T08:11:29.926303+00:00"
+   "last_checked": "2026-12-20T12:45:00.931479+00:00"
   },
   "0x53c78c827762163112307511d7fb9ffc1f6ce9ab": {
-   "checks": 4,
-   "subs": [],
-   "last_checked": "2026-12-20T08:11:29.926303+00:00"
+   "checks": 5,
+   "subs": [
+    {
+     "id": "fbcc5a87-8d56-4805-aae9-88a1bd94d225",
+     "url": "https://www.wonderwall.com/news/donald-trump-xi-jinping-fourth-meeting-of-2026-amid-ongoing-trade-tensions/",
+     "direction": "no",
+     "summary": "According to a report by Wonderwall published on December 17, 2026, regarding the diplomatic activities of U.S. President Donald Trump and Chinese President Xi Jinping, the two leaders held their fourth and final meeting of the year on December 15, 2026, in Doral, Florida. The article explicitly sta",
+     "time": "2026-12-20T12:45:00.931479+00:00"
+    }
+   ],
+   "last_checked": "2026-12-20T12:45:00.931479+00:00"
   },
   "0x6b6f309e38613d820c407a666dbbfb35c506cdcd": {
    "checks": 3,
