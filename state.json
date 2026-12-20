@@ -1539,9 +1539,9 @@
  },
  "v2": {
   "0x1b5fb07e8953e6a4f3fb29cede478920527fd9ec": {
-   "checks": 4,
+   "checks": 5,
    "subs": [],
-   "last_checked": "2026-12-20T03:35:08.135233+00:00"
+   "last_checked": "2026-12-20T08:11:29.926303+00:00"
   },
   "0x42ed018a39ea62c8227bee86e8013431c3ab8d08": {
    "checks": 3,
@@ -1562,9 +1562,17 @@
    "last_checked": "2026-12-20T04:34:20.573460+00:00"
   },
   "0x44cf6d128e086961b7c0844de6285c75046d7b7c": {
-   "checks": 4,
-   "subs": [],
-   "last_checked": "2026-12-20T03:35:08.135233+00:00"
+   "checks": 5,
+   "subs": [
+    {
+     "id": "77c5204c-61b6-459a-8818-80459aeff229",
+     "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+     "direction": "no",
+     "summary": "On December 20, 2026 at 08:11 UTC, primary exchange data from Coinbase for BTC-USD recorded a last trade price of 46,547.68 USD, with a 24-hour high of 47,433.30 USD and low of 46,112.28 USD. Across the observation window that opened on September 29, 2026, the highest daily high recorded on Coinbase",
+     "time": "2026-12-20T08:11:29.926303+00:00"
+    }
+   ],
+   "last_checked": "2026-12-20T08:11:29.926303+00:00"
   },
   "0x4103933484d7e0e8b57dc2990794e02a74882215": {
    "checks": 4,
@@ -1661,14 +1669,14 @@
    "last_checked": "2026-12-19T21:25:24.210409+00:00"
   },
   "0xd8aea125276f27ceb868962e55df6cedf83d36ac": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-20T03:35:08.135233+00:00"
+   "last_checked": "2026-12-20T08:11:29.926303+00:00"
   },
   "0x53c78c827762163112307511d7fb9ffc1f6ce9ab": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-20T03:35:08.135233+00:00"
+   "last_checked": "2026-12-20T08:11:29.926303+00:00"
   },
   "0x6b6f309e38613d820c407a666dbbfb35c506cdcd": {
    "checks": 2,
