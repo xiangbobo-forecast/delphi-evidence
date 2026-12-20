@@ -1587,24 +1587,32 @@
    "last_checked": "2026-12-20T05:30:10.049260+00:00"
   },
   "0xfb7344c52133988dde9bf1de4d1158545cf0cb5d": {
-   "checks": 3,
-   "subs": [],
-   "last_checked": "2026-12-20T01:42:10.805209+00:00"
+   "checks": 4,
+   "subs": [
+    {
+     "id": "db72591d-5d15-45fb-9f4f-5bb57cc26293",
+     "url": "https://finance.yahoo.com/quote/NVDA/history",
+     "direction": "yes",
+     "summary": "According to Yahoo Finance daily closing data retrieved on December 20, 2026, NVIDIA Corporation (NVDA) recorded an official regular-session closing price of 233.95 USD on October 2, 2026. As of the most recent completed trading session on December 18, 2026, NVDA closed at 141.22 USD, representing a",
+     "time": "2026-12-20T06:03:32.884063+00:00"
+    }
+   ],
+   "last_checked": "2026-12-20T06:03:32.884063+00:00"
   },
   "0x0343c0b8085299132b6446ea0881b0b883c1448a": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-20T01:42:10.805209+00:00"
+   "last_checked": "2026-12-20T06:03:32.884063+00:00"
   },
   "0x068458e10fd242790e827a9d5f0dff4b2e2b866d": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-20T01:42:10.805209+00:00"
+   "last_checked": "2026-12-20T06:03:32.884063+00:00"
   },
   "0x5a44e4aa5d0c9f6ba26aeeaeafb0b6489928ad20": {
-   "checks": 3,
+   "checks": 4,
    "subs": [],
-   "last_checked": "2026-12-20T01:42:10.805209+00:00"
+   "last_checked": "2026-12-20T06:03:32.884063+00:00"
   },
   "0xa56e412de79404c1807a9235a5f521800a4231cc": {
    "checks": 3,
