@@ -1575,19 +1575,27 @@
    "last_checked": "2026-12-20T23:16:35.860740+00:00"
   },
   "0x4103933484d7e0e8b57dc2990794e02a74882215": {
-   "checks": 9,
+   "checks": 10,
    "subs": [],
-   "last_checked": "2026-12-21T04:58:55.370051+00:00"
+   "last_checked": "2026-12-21T09:57:55.410888+00:00"
   },
   "0x535fe2eb534fb87217c3bfbe099b27e84d219a51": {
-   "checks": 9,
+   "checks": 10,
    "subs": [],
-   "last_checked": "2026-12-21T04:58:55.370051+00:00"
+   "last_checked": "2026-12-21T09:57:55.410888+00:00"
   },
   "0x71f4d3e2f253267ff24fdf50c295adcafd18d4bf": {
-   "checks": 9,
-   "subs": [],
-   "last_checked": "2026-12-21T04:58:55.370051+00:00"
+   "checks": 10,
+   "subs": [
+    {
+     "id": "6b4e8e5e-9337-44b3-80b0-61a2d1d796f2",
+     "url": "https://www.forbes.com/real-time-billionaires/",
+     "direction": "no",
+     "summary": "Forbes Real-Time Billionaires data retrieved 2026-12-21 10:04 UTC shows Elon Musk net worth 964.6 billion USD.\n\nSource: https://www.forbes.com/real-time-billionaires/ (retrieved 2026-12-21 09:57 UTC).",
+     "time": "2026-12-21T09:57:55.410888+00:00"
+    }
+   ],
+   "last_checked": "2026-12-21T09:57:55.410888+00:00"
   },
   "0x2ce6982150f0a9a3431b427c191d6eefec3dd118": {
    "checks": 8,
@@ -1739,9 +1747,17 @@
    "last_checked": "2026-12-21T07:21:37.399370+00:00"
   },
   "0x867515cdb63a4ee327156ebfeac3ac05f5738f68": {
-   "checks": 1,
-   "subs": [],
-   "last_checked": "2026-12-21T08:40:52.994509+00:00"
+   "checks": 2,
+   "subs": [
+    {
+     "id": "bca3255d-b6bd-4fa0-a82f-e25ffd4233fd",
+     "url": "https://www.coinbase.com/price/ethereum",
+     "direction": "no",
+     "summary": "Coinbase data retrieved 2026-12-21 09:57 UTC shows the ETH-USD price at $1,496.62. The page states, \"ETH slipped ↘3% on Monday morning, underperforming both BTC and SOL while the broader market fell ↘2%, although volume surged ↗32% well above the market's ↗22% average.\" The buyer ratio is 68% with 1",
+     "time": "2026-12-21T09:57:55.410888+00:00"
+    }
+   ],
+   "last_checked": "2026-12-21T09:57:55.410888+00:00"
   }
  }
 }
