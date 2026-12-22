@@ -1,6 +1,6 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-22 15:57 UTC
+更新：2026-12-22 16:59 UTC
 
 - 试运行模式：每次最多 2 条，24 小时最多 4 条
 - 重启后提交 15 条；结果分布：{"accepted": 8, "unverifiable": 1, "manipulation": 4, "duplicate": 1, "failed": 1}
