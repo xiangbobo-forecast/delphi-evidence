@@ -1783,9 +1783,17 @@
    "last_checked": "2026-12-22T10:22:29.111708+00:00"
   },
   "0xa49f76932349eb16192c2d38e76d7d9be7a50cc3": {
-   "checks": 20,
-   "subs": [],
-   "last_checked": "2026-12-22T11:15:59.884059+00:00"
+   "checks": 21,
+   "subs": [
+    {
+     "id": "c094cf3f-4c5a-4922-9827-eebe59d478b5",
+     "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+     "direction": "yes",
+     "summary": "According to Meta's official newsroom, published 2026-12-16, Meta introduced Muse Image 2 and Muse Video 2. The announcement states: \"Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.\" T",
+     "time": "2026-12-22T12:16:14.196128+00:00"
+    }
+   ],
+   "last_checked": "2026-12-22T12:16:14.196128+00:00"
   },
   "0xba0b954c1dd9488ab24e0930607697ed4426ec15": {
    "checks": 18,
@@ -1803,14 +1811,22 @@
    "last_checked": "2026-12-22T09:21:16.665528+00:00"
   },
   "0x8b74581285a6b4190c513230081d7a2ae1ad1d56": {
-   "checks": 3,
-   "subs": [],
-   "last_checked": "2026-12-22T11:15:59.884059+00:00"
+   "checks": 4,
+   "subs": [
+    {
+     "id": "4627f5c4-b88a-487d-a70c-1a665995a2bc",
+     "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?granularity=86400",
+     "direction": "no",
+     "summary": "Coinbase Exchange data retrieved 2026-12-22 12:17 UTC shows the ETH-USD daily candle for 2026-12-22 is currently open. The recorded values for this day are: open 1,485.32, high 1,512.89, low 1,444.47, and close 1,470.88 USD. The day's high reached 1,512.89 USD and the low reached 1,444.47 USD.\n\nSour",
+     "time": "2026-12-22T12:16:14.196128+00:00"
+    }
+   ],
+   "last_checked": "2026-12-22T12:16:14.196128+00:00"
   },
   "0x4ba3228bb762bdd60bd0fdbb746b03e3037afef9": {
-   "checks": 1,
+   "checks": 2,
    "subs": [],
-   "last_checked": "2026-12-22T11:15:59.884059+00:00"
+   "last_checked": "2026-12-22T12:16:14.196128+00:00"
   }
  }
 }
