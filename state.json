@@ -1770,19 +1770,27 @@
    "last_checked": "2026-12-21T17:42:31.735293+00:00"
   },
   "0x662bba4819098f000d33d1e09dff5dc3c3a5aa87": {
-   "checks": 18,
-   "subs": [],
-   "last_checked": "2026-12-22T09:21:16.665528+00:00"
+   "checks": 19,
+   "subs": [
+    {
+     "id": "04e3f869-431e-4ed9-8d64-67c2a35bbef8",
+     "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+     "direction": "no",
+     "summary": "Coinbase data retrieved 2026-12-22 10:25 UTC shows that on 2026-12-22, the Coinbase BTC-USD daily candle open was 44,995.98 USD, the high was 45,865.82 USD, the low was 44,586.90 USD, and the close was 45,280.16 USD. The highest daily high recorded between 2026-11-11 and 2026-12-22 was 74,737.15 USD",
+     "time": "2026-12-22T10:22:29.111708+00:00"
+    }
+   ],
+   "last_checked": "2026-12-22T10:22:29.111708+00:00"
   },
   "0xa49f76932349eb16192c2d38e76d7d9be7a50cc3": {
-   "checks": 18,
+   "checks": 19,
    "subs": [],
-   "last_checked": "2026-12-22T09:21:16.665528+00:00"
+   "last_checked": "2026-12-22T10:22:29.111708+00:00"
   },
   "0xba0b954c1dd9488ab24e0930607697ed4426ec15": {
-   "checks": 16,
+   "checks": 17,
    "subs": [],
-   "last_checked": "2026-12-22T08:09:52.260009+00:00"
+   "last_checked": "2026-12-22T10:22:29.111708+00:00"
   },
   "0xfdc2ff134d86395c2f2d14839269b79ff5608202": {
    "checks": 4,
@@ -1795,9 +1803,9 @@
    "last_checked": "2026-12-22T09:21:16.665528+00:00"
   },
   "0x8b74581285a6b4190c513230081d7a2ae1ad1d56": {
-   "checks": 1,
+   "checks": 2,
    "subs": [],
-   "last_checked": "2026-12-22T09:21:16.665528+00:00"
+   "last_checked": "2026-12-22T10:22:29.111708+00:00"
   }
  }
 }

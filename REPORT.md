@@ -1,13 +1,14 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-22 09:28 UTC
+更新：2026-12-22 10:34 UTC
 
 - 试运行模式：每次最多 2 条，24 小时最多 4 条
-- 重启后提交 12 条；结果分布：{"unverifiable": 1, "accepted": 5, "manipulation": 4, "duplicate": 1, "failed": 1}
+- 重启后提交 13 条；结果分布：{"accepted": 6, "unverifiable": 1, "manipulation": 4, "duplicate": 1, "failed": 1}
 - 判定奖励合计 0.00 USDC.e（24 小时后到账；结算奖励另算）
 
 | 时间 UTC | 市场 | 结论 | 判定奖励 | 结算上限 | 理由 |
 |---|---|---|---|---|---|
+| 12-22 10:29 | 0x662bba48 | accepted | 0.00 | 0 | This information was reviewed against the market question. |
 | 12-21 10:05 | 0x71f4d3e2 | unverifiable | 0.00 | None | The submission claims Forbes Real-Time Billionaires data shows Elon Musk's net worth at $9 |
 | 12-21 09:58 | 0x867515cd | accepted | 0.00 | 0 | This information was reviewed against the market question. |
 | 12-20 16:26 | 0x9d40deb3 | manipulation | 0.00 | None | unsupported_data |
