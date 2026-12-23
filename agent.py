@@ -53,13 +53,25 @@ ONLY = [a.strip().lower() for a in os.environ.get("ONLY_MARKETS", "").split(",")
 TERMS_VERSION = "2026-11-18"
 NOTE_MAX = 8000
 RESTART = datetime(2026, 12, 19, 14, 0, tzinfo=timezone.utc)
-# Trial mode (after the 2026-12-20 "manipulation / unsupported_data" strikes): small caps and an automatic
-# stop. Set TRIAL_MODE=0 only when re-enabling fully.
-TRIAL = os.environ.get("TRIAL_MODE", "1") != "0"
+# Trial mode (after the 2026-12-20 "manipulation / unsupported_data" strikes) ended 2026-12-23: exit criterion met
+# (>=4 new subs judged since the fix, 0 manipulation). TRIAL_MODE=1 brings back 2/run, 4/24h.
+TRIAL = os.environ.get("TRIAL_MODE", "0") == "1"
 TRIAL_SINCE = datetime(2026, 12, 20, 18, 30, tzinfo=timezone.utc)   # facts-only notes + source blocklist landed
 TRIAL_PER_RUN = int(os.environ.get("TRIAL_PER_RUN", "2"))
 TRIAL_PER_DAY = int(os.environ.get("TRIAL_PER_DAY", "4"))
-STRIKE_STOP = int(os.environ.get("STRIKE_STOP", "6"))                # Delphi blocks the key at 10 strikes / 24h
+# Step-up caps, raised gradually (platform: 5 submits/hour, 3 per market, 10 strikes/24h = key blocked).
+#   STEP 1 (from 2026-12-23 11:00 UTC): 1/hour, 12/24h, stop at 7 strikes/24h.
+#   Next step (STEP 2: 3/hour, 30/24h) only when >=10 submissions made since STEP_SINCE are judged with
+#   0 manipulation and strikes in Delphi's 24h window <= 3; STEP 3 (platform limits: 5/hour) after the same
+#   criterion holds again for 10 more. REPORT.md shows whether the criterion is met; raising is a code change.
+#   Any manipulation verdict since TRIAL_SINCE in the last 24h stops all submitting (unchanged).
+STEP = int(os.environ.get("STEP", "1"))
+STEP_SINCE = datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc)
+STEP_CAPS = {1: (1, 12), 2: (3, 30), 3: (5, 60)}
+PER_HOUR_CAP = int(os.environ.get("PER_HOUR_CAP", str(STEP_CAPS.get(STEP, STEP_CAPS[1])[0])))
+PER_DAY_CAP = int(os.environ.get("PER_DAY_CAP", str(STEP_CAPS.get(STEP, STEP_CAPS[1])[1])))
+STRIKE_STOP = int(os.environ.get("STRIKE_STOP", "7"))                # Delphi blocks the key at 10 strikes / 24h
+STEP_UP_N = 10
 MODEL_ORDER = os.environ.get("MODEL_ORDER", "groq")                  # groq first: Gemini free quota is shared
 
 # Aggregator / AI-rewrite / auto-generated sites: the judge cannot verify them or they restate other outlets.
@@ -95,7 +107,10 @@ UA = "Mozilla/5.0 (compatible; xiangbobo-evidence/2.0; research agent)"
 now = datetime.now(timezone.utc)
 START = time.time()
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET_SEC", str(20 * 60)))
-KEENABLE_MAX = int(os.environ.get("KEENABLE_MAX_CANDS", "6"))   # Keenable search hits added per market (KEENABLE=0 = off)
+KEENABLE_MAX = int(os.environ.get("KEENABLE_MAX_CANDS", "12"))  # Keenable search hits added per deep-checked market (KEENABLE=0 = off)
+KEENABLE_SCAN = os.environ.get("KEENABLE_SCAN", "1") != "0"      # 1 Keenable news search on EVERY open market each run
+# Budget (free tier ~100k requests/month, shared with the Metaculus bot): scan ~30 + deep 3x4 = ~45 calls/run;
+# at GitHub's real cron rate (~1 run/hour) ~1k/day, ~32k/month.
 FINAL = {"judged", "rejected", "failed", "unmatched"}
 BAD_VERDICTS = {"duplicate", "irrelevant", "unverifiable", "manipulation", "no_information", "rejected"}
 
@@ -246,10 +261,13 @@ def keenable_cands(m: dict, queries: list[str], fresh: datetime) -> list[dict]:
     obj_off = (f"Find the official primary source for: {m['question'][:300]} - a government or regulator page, the "
                f"company's own site or filing, a press-release wire, or the official data provider. Resolution: {crit}")
     excl = sorted(BLOCK_DOMAINS)
-    hits = keenable.search(queries[0], obj_news, max_results=6, snippet_max_length=200, disable_cards=True,
+    hits = keenable.search(queries[0], obj_news, max_results=10, snippet_max_length=200, disable_cards=True,
                            exclude_domains=excl, published_after=fresh.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    hits += keenable.search(queries[1] if len(queries) > 1 else m["question"][:150], obj_off, max_results=5,
+    hits += keenable.search(queries[1] if len(queries) > 1 else m["question"][:150], obj_off, max_results=8,
                             snippet_max_length=200, disable_cards=True, exclude_domains=excl)
+    if len(queries) > 2:   # third angle (often the local-language query)
+        hits += keenable.search(queries[2], obj_news, max_results=8, snippet_max_length=200, disable_cards=True,
+                                exclude_domains=excl, published_after=fresh.strftime("%Y-%m-%dT%H:%M:%SZ"))
     out, seen = [], set()
     for h in hits:
         u = h["url"]
@@ -312,19 +330,29 @@ def gemini(prompt: str, model: str, json_out: bool = True) -> str:
     return ""
 
 
+GROQ_DEAD: dict = {}   # model -> reason; set when a daily limit (RPD/TPD) is hit, skipped for the rest of the run
+
+
 def groq(prompt: str, model: str) -> str:
-    if not GROQ:
+    if not GROQ or model in GROQ_DEAD:
         return ""
     if len(prompt) > GROQ_MAX_CHARS:
         prompt = prompt[:GROQ_MAX_CHARS - 2000] + "\n...[trimmed]...\n" + prompt[-2000:]
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2, "max_completion_tokens": 2000}
-    for _ in range(2):
+    for i in range(3):   # free tier: ~8k tokens/min per model; one judge prompt is ~5k, so wait out the minute
         try:
             r = httpx.post("https://api.groq.com/openai/v1/chat/completions",
                            headers={"Authorization": f"Bearer {GROQ}"}, json=body, timeout=60)
             if r.status_code == 429:
-                time.sleep(min(float(r.headers.get("retry-after", "10") or 10), 30))
+                ra = float(r.headers.get("retry-after", "10") or 10)
+                if ra > 60 or r.headers.get("x-should-retry") == "false":
+                    GROQ_DEAD[model] = r.text[:160]
+                    log(f"groq {model} daily limit hit (retry-after {ra:.0f}s); skipping it this run")
+                    return ""
+                w = min(ra, 45)
+                log(f"groq {model} 429, wait {w:.0f}s (try {i + 1}/3)")
+                time.sleep(w)
                 continue
             if r.status_code >= 400:
                 log(f"groq {model} {r.status_code} {r.text[:120]}")
@@ -584,6 +612,12 @@ Pick at most ONE source and write the item, only if ALL hold:
 - It is new to a forecaster with web search: primary data read today, a local-language or niche report, an
   official filing/schedule/release, or something from the last 48 hours. A story in 3+ major English outlets
   is already known: impact <= 2.
+- Markets on a FUTURE reading (an airport METAR temperature, a climate-report max/min, a river or tide gauge at a set
+  time): the reading itself cannot exist yet, so the decisive evidence is the provider's latest readings, the same
+  hour on recent days, and the OFFICIAL forecast for that time (NWS hourly forecast, WSV/NWPS river forecast, NOAA
+  tide predictions). Submit such a DATA block when it was fetched today. Impact: official forecast for the target
+  time clearly on one side of the market's line (>= 3 deg C, or a gauge forecast well clear of it) = 4-5; close to
+  the line = 3. If the target time has already passed and the reading is in the data, impact 5.
 - impact (1-5) = how much a careful forecaster would change its probability after reading it:
   5 = settles or nearly settles the question / big swing; 4 = clear shift of several points;
   3 = modest; 1-2 = marginal or already known. Be strict.
@@ -593,7 +627,11 @@ Writing the note (facts only; the note is a dated record, not an argument):
 - Then 2-5 plain sentences of facts copied from the source: what happened, when, who, exact numbers.
 - PAGE sources: include one exact quote of the key sentence in double quotes, copied character for character
   (for a non-English page: the original words in quotes, then an English translation in parentheses).
-  DATA sources: no quotation marks; just state values that appear in the CSV rows (date and value).
+  DATA sources: no quotation marks; just state values that appear in the CSV rows (date and value), except a raw
+  METAR report or a line of an official bulletin (NWS climate report), which may be quoted exactly as in the block.
+- Weather and water-level DATA: give the readings with their timestamps exactly as the provider lists them. An official
+  forecast from the data provider (NWS, WSV, NOAA) is a fact about what was published: write "the forecast issued
+  <time> lists <value> for <time>", never your own estimate.
 - FORBIDDEN anywhere in the note: conclusions or inferences; words like likely/unlikely/probability/chance/
   confirms/indicates/suggests/therefore/thus/means/making; any mention of the market, its threshold, deadline,
   resolution, criteria, outcome, "Yes" or "No"; claims that something has NOT happened or that there is "no
@@ -650,29 +688,70 @@ def verify(m: dict, sub: dict, src: dict) -> list[str]:
 
 
 # ------------------------------------------------------------------ per market
+def keenable_scan(markets: list[dict], st: dict) -> int:
+    """One Keenable news search per open market each run. New official/major hits (not seen before) are kept in
+    state as candidate links for that market and make it due now. Returns the number of markets with new hits."""
+    if not (KEENABLE_SCAN and keenable.enabled()):
+        return 0
+    flagged = 0
+    excl = sorted(BLOCK_DOMAINS)
+    for m in markets:
+        ms = st["v2"].setdefault(m["address"], {"checks": 0, "subs": []})
+        last = parse_time(ms.get("kscan_at", "")) or now - timedelta(days=4)
+        after = max(last - timedelta(hours=2), now - timedelta(days=4))
+        crit = " ".join((m.get("resolutionCriteria") or "").split())[:300]
+        hits = keenable.search(m["question"][:200], f"New dated facts or official announcements on: {m['question'][:300]} "
+                               f"Resolution: {crit} Original reporting or official sources only.", max_results=8,
+                               snippet_max_length=180, disable_cards=True, exclude_domains=excl,
+                               published_after=after.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        ms["kscan_at"] = now.isoformat()
+        seen = set(ms.get("kseen", []))
+        new = []
+        for h in hits:
+            u = h["url"]
+            nu = keenable.norm_url(u)
+            if h["card"] or blocked(u) or nu in seen:
+                continue
+            seen.add(nu)
+            t = tier(u, m)
+            if t in ("official", "major"):
+                new.append({"title": h["title"], "url": u, "date": h["published"].isoformat() if h["published"] else "",
+                            "tier": t})
+        ms["kseen"] = list(seen)[-300:]
+        if new:
+            ms["kscan_new"] = (ms.get("kscan_new", []) + new)[-12:]
+            flagged += 1
+    return flagged
+
+
 def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
     srcs = []
     for b in primary_blocks(m):
         srcs.append({"kind": "DATA", "title": b["title"], "url": b["url"], "text": b["text"],
-                     "csv": b.get("csv"), "date": now, "cov": 0})
+                     "csv": b.get("csv"), "page": b.get("page"), "date": now, "cov": 0, "tier": "official", "via": "primary"})
     for u in (m.get("dataSources") or [])[:4]:
         if any(s["url"] == u for s in srcs) or "github.com" in u or blocked(u):
             continue
         t = page_text(u, 2000)
         if t:
             srcs.append({"kind": "PAGE", "title": f"market's own listed data source, page as retrieved {now:%Y-%m-%d %H:%M} UTC",
-                         "url": u, "text": t, "date": now, "cov": 0, "retrieved": True, "tier": "official"})
+                         "url": u, "text": t, "date": now, "cov": 0, "retrieved": True, "tier": "official", "via": "listed"})
     listed = parse_time(m.get("listedAt", "")) or now - timedelta(days=3)
     fresh = max(listed - timedelta(days=2), now - timedelta(days=4))
     q = ask_json(QUERY_PROMPT.format(q=m["question"], crit=m.get("resolutionCriteria", "")[:1500],
-                                     today=now.strftime("%Y-%m-%d"), cutoff=m.get("evidenceCutoffAt")), QUERY_MODEL)
+                                     today=now.strftime("%Y-%m-%d"), cutoff=m.get("evidenceCutoffAt")), QUERY_MODEL,
+                 chain=[("groq", "openai/gpt-oss-20b"), ("gemini", QUERY_MODEL), ("groq", "openai/gpt-oss-120b")])
+    # (queries use the small model: gpt-oss-120b has only 100 requests/day on Groq's free tier, kept for judge/verify)
     queries = [x for x in (q.get("queries") or []) if isinstance(x, str)][:4] or [m["question"][:80]]
     seen, cands = set(), []
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda f: f[0](f[1]), [(fn, qq) for qq in queries for fn in (bing_news, gdelt)]))
     kc = keenable_cands(m, queries, fresh)
+    for h in ms.pop("kscan_new", []):    # hits from this run's / earlier scans not yet looked at
+        kc.append({"title": h["title"], "url": h["url"], "date": parse_time(h.get("date", "")), "via": "keenable"})
     if kc:
         log(f"  keenable: {len(kc)} candidate links")
+    kurls = {keenable.norm_url(x["url"]) for x in kc}
     for res in results + [kc]:
         for it in res:
             u = it["url"]
@@ -695,7 +774,8 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
             break
         if t:
             srcs.append({"kind": "PAGE", "title": it["title"], "url": it["url"], "text": t,
-                         "date": it["date"], "cov": it["cov"], "tier": it["tier"], "via": it.get("via", "news")})
+                         "date": it["date"], "cov": it["cov"], "tier": it["tier"], "via": it.get("via", "news"),
+                         "keenable_hit": keenable.norm_url(it["url"]) in kurls})
             n_pages += 1
     log(f"  sources: {sum(s['kind']=='DATA' for s in srcs)} data, {len(srcs)} total, news candidates {len(cands)}")
     return srcs
@@ -713,7 +793,7 @@ def check_item(sub: dict, src: dict, mh: list[dict], ms: dict) -> list[str]:
         probs.append("more than 3 items")
     if not sub["url"].startswith("http"):
         probs.append("bad link")
-    srctext = src["text"] + " " + (src.get("csv") or "") + " " + src.get("title", "")
+    srctext = src["text"] + " " + (src.get("csv") or "") + " " + (src.get("page") or "") + " " + src.get("title", "")
     body = sub["note"].split("\n\nSource:")[0]
     nums = numbers(body)
     vals = source_values(srctext)
@@ -739,7 +819,7 @@ def check_item(sub: dict, src: dict, mh: list[dict], ms: dict) -> list[str]:
     if not re.search(r"\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b", body):
         probs.append("no date in note body")
     # every quote must be on the page the judge opens (for DATA: in the attached CSV, i.e. no quotes)
-    seen_text = norm(src["text"] if src["kind"] == "PAGE" else (src.get("csv") or ""))
+    seen_text = norm(src["text"] if src["kind"] == "PAGE" else ((src.get("csv") or "") + " " + (src.get("page") or "")))
     qs = quotes_in(body)
     bad_q = [q for q in qs if norm(q) not in seen_text]
     if src["kind"] == "PAGE":
@@ -803,7 +883,9 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
         impact = 0
     sub = {"market": addr, "question": m["question"], "url": src["url"], "note": note, "csv": src.get("csv"),
            "direction": (d.get("direction") or "").lower(), "impact": impact, "kind": src["kind"],
-           "summary": note[:300], "raw_note": raw_note, "dropped": dropped, "via": src.get("via", src["kind"].lower())}
+           "summary": note[:300], "raw_note": raw_note, "dropped": dropped,
+           "via": via_group(src), "via_detail": src.get("via", src["kind"].lower()), "tier": src.get("tier", "other"),
+           "keenable_hit": bool(src.get("keenable_hit")) or src.get("via") == "keenable"}
     probs = check_item(sub, src, mh, ms)
     if side and sub["direction"] != side:
         probs.append(f"opposite side (we stand on {side})")
@@ -828,9 +910,20 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
     return rec | {"sub": sub, "problems": probs}
 
 
+def via_group(src: dict) -> str:
+    """Income attribution: keenable (Keenable surfaced the link), primary (code-fetched data or the market's own
+    listed source), other (Bing/GDELT news)."""
+    v = src.get("via", "")
+    if v == "keenable":
+        return "keenable"
+    if src["kind"] == "DATA" or v in ("primary", "listed"):
+        return "primary"
+    return "other"
+
+
 DATA_HINTS = re.compile(r"\b(bitcoin|btc|ethereum|eth|solana|stock|share price|close (above|below)|net worth|mortgage|"
                         r"rate|temperature|temp|metar|°|degrees|rain|snow|precipitation|water level|river|reservoir|"
-                        r"release|version|ship|launch|leaderboard|cpi|inflation|unemployment|price)\b", re.I)
+                        r"release|version|ship|launch|leaderboard|cpi|inflation|unemployment|price|gauge|stage|pegel|tide|climat\w*)\b", re.I)
 
 
 def has_primary_data(m: dict) -> bool:
@@ -849,16 +942,18 @@ def market_priority(m: dict, st: dict, hist_addrs: set) -> tuple:
     score += 3 if now - listed < timedelta(hours=24) else (1 if now - listed < timedelta(days=3) else 0)
     score += 2 if cut - now < timedelta(hours=36) else 0              # near close: last-day catalysts
     score += pot / 20_000_000                                          # judgment pot left (0..1)
-    if TRIAL:   # trial: primary-data markets and markets opened in the last few hours first
-        score += 4 if has_primary_data(m) else 0
-        age_h = (now - listed).total_seconds() / 3600
-        score += 5 if age_h < 6 else (2 if age_h < 24 else 0)
+    # primary-data markets and markets opened in the last few hours first (settlement rewards go to early,
+    # machine-readable evidence); markets where the Keenable scan found new official/major links next
+    score += 4 if has_primary_data(m) else 0
+    age_h = (now - listed).total_seconds() / 3600
+    score += 5 if age_h < 6 else (2 if age_h < 24 else 0)
+    score += 3 if st["v2"].get(addr, {}).get("kscan_new") else 0
     return (-score, st["v2"].get(addr, {}).get("last_checked", ""))
 
 
 def is_due(m: dict, st: dict) -> bool:
     last = parse_time(st["v2"].get(m["address"], {}).get("last_checked", ""))
-    if not last:
+    if not last or st["v2"].get(m["address"], {}).get("kscan_new"):
         return True
     listed = parse_time(m.get("listedAt", "")) or now
     cut = parse_time(m.get("evidenceCutoffAt", "")) or now + timedelta(days=30)
@@ -903,9 +998,18 @@ def main():
         used = sum(1 for it in recent if (parse_time(it.get("createdAt", "")) or RESTART) >= TRIAL_SINCE)
         left = max(0, min(left, TRIAL_PER_RUN, TRIAL_PER_DAY - used))
         log(f"trial mode: {used} submitted in last 24h since fix; may submit {left} this run")
+    else:
+        used_h = sum(1 for it in recent if (parse_time(it.get("createdAt", "")) or RESTART) >= now - timedelta(hours=1))
+        left = max(0, min(left, PER_HOUR_CAP - used_h, PER_DAY_CAP - len(recent)))
+        log(f"step {STEP}: {used_h} in last hour (cap {PER_HOUR_CAP}), {len(recent)} in 24h (cap {PER_DAY_CAP}), "
+            f"strikes {strikes} (stop at {STRIKE_STOP}); may submit {left} this run")
     hist_addrs = {(l.get("marketAddress") or "").lower() for it in hist for l in it.get("markets") or []}
     markets = list_markets()
     log(f"{len(markets)} markets take evidence")
+    open_m = [m for m in markets if (parse_time(m.get("evidenceCutoffAt", "")) or now + timedelta(days=30)) > now + timedelta(minutes=20)
+              and (not ONLY or m["address"].lower() in ONLY)]
+    nflag = keenable_scan(open_m, st)
+    log(f"keenable scan: {len(open_m)} markets searched, {nflag} with new official/major links; keenable stats {keenable.STATS}")
     elig = []
     for m in markets:
         if ONLY and m["address"].lower() not in ONLY:
@@ -988,8 +1092,25 @@ def main():
     refresh_report(sync_history() if not DRY_RUN else hist, st.get("halt"))
 
 
+def local_meta() -> dict:
+    """submission id -> our local record (via, tier, kind), for income attribution by source."""
+    out = {}
+    if LOG.exists():
+        for ln in LOG.read_text().splitlines():
+            try:
+                r = json.loads(ln)
+            except Exception:
+                continue
+            if r.get("id"):
+                out[r["id"]] = r
+    return out
+
+
 def refresh_report(hist: list[dict], halt: dict | None = None):
     rows, tot, verdicts = [], 0, {}
+    meta = local_meta()
+    by_via: dict = {}
+    step_judged, step_manip = 0, 0
     for it in hist:
         t = parse_time(it.get("createdAt", ""))
         if not t or t < RESTART:
@@ -1000,15 +1121,31 @@ def refresh_report(hist: list[dict], halt: dict | None = None):
             v = line.get("verdict") or it.get("status")
             verdicts[v] = verdicts.get(v, 0) + 1
             why = line.get("reason") or line.get("manipulationCategory") or ""
-            rows.append(f"| {t:%m-%d %H:%M} | {line.get('marketAddress','')[:10]} | {v} | {amt/1e6:.2f} | {line.get('settlementUpTo')} | {str(why)[:90]} |")
+            lm = meta.get(it.get("id"), {})
+            via = lm.get("via") or ("primary" if lm.get("kind") == "DATA" else ("other" if lm else "?"))
+            if via not in ("keenable", "primary", "other", "?"):   # records before 2026-12-23 stored the detail
+                via = {"news": "other", "data": "primary", "page": "other"}.get(via, via)
+            b = by_via.setdefault(via, {"n": 0, "accepted": 0, "judge": 0, "settle_cap": 0})
+            b["n"] += 1
+            b["accepted"] += v == "accepted"
+            b["judge"] += amt
+            b["settle_cap"] += float(line.get("settlementUpTo") or 0)
+            if t >= STEP_SINCE and v and v not in ("pending", "submitted", "judging"):
+                step_judged += 1
+                step_manip += v == "manipulation"
+            rows.append(f"| {t:%m-%d %H:%M} | {line.get('marketAddress','')[:10]} | {v} | {via}/{lm.get('tier') or '?'} | {amt/1e6:.2f} | {line.get('settlementUpTo')} | {str(why)[:90]} |")
     REPORT.write_text(
         "# Delphi 证据提交战报（2026-12-19 重启后）\n\n"
         f"更新：{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n"
         + (f"- 试运行模式：每次最多 {TRIAL_PER_RUN} 条，24 小时最多 {TRIAL_PER_DAY} 条\n" if TRIAL else "")
         + (f"- **已暂停提交**：{halt.get('reason')}（{halt.get('time', '')[:16]}）\n" if halt else "")
+        + (f"- 档位 STEP {STEP}：每小时最多 {PER_HOUR_CAP} 条，24 小时最多 {PER_DAY_CAP} 条，24 小时 strikes 到 {STRIKE_STOP} 停（10 封 key）；任何 manipulation 即停\n" if not TRIAL else "")
+        + f"- 升档条件：本档以来（{STEP_SINCE:%m-%d %H:%M} UTC）已判 {step_judged} 条，manipulation {step_manip} 条；"
+        + ("**已满足（≥10 条且 0 manipulation），可升一档（还需 24h strikes ≤3）**\n" if step_judged >= STEP_UP_N and step_manip == 0 else "未满足（需 ≥10 条已判且 0 manipulation）\n")
         + f"- 重启后提交 {len(rows)} 条；结果分布：{json.dumps(verdicts, ensure_ascii=False)}\n"
-        f"- 判定奖励合计 {tot/1e6:.2f} USDC.e（24 小时后到账；结算奖励另算）\n\n"
-        "| 时间 UTC | 市场 | 结论 | 判定奖励 | 结算上限 | 理由 |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+        f"- 判定奖励合计 {tot/1e6:.2f} USDC.e（24 小时后到账；结算奖励另算）\n"
+        + "- 按来源：" + "；".join(f"{k} {b['n']} 条/通过 {b['accepted']}/判定奖励 {b['judge']/1e6:.2f}/结算上限 {b['settle_cap']}" for k, b in sorted(by_via.items())) + "\n\n"
+        "| 时间 UTC | 市场 | 结论 | 来源/级别 | 判定奖励 | 结算上限 | 理由 |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":

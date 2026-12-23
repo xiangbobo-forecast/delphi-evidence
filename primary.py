@@ -232,6 +232,11 @@ def github_sources(m: dict) -> list[dict]:
 
 
 FETCHERS = [coinbase, stocks, forbes, pmms, huggingface, github_sources]
+try:   # weather + water-level primary data (METAR, NWS forecast/CLI, PEGELONLINE, NWPS, USGS, CO-OPS), 2026-12-23
+    from primary_wx import FETCHERS as WX_FETCHERS
+    FETCHERS += WX_FETCHERS
+except Exception:
+    pass
 
 
 def primary_blocks(m: dict) -> list[dict]:
