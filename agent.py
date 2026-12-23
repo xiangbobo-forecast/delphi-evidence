@@ -29,6 +29,7 @@ import httpx
 from concurrent.futures import ThreadPoolExecutor
 
 from primary import primary_blocks
+import keenable
 
 API = "https://delphi.fyi/v1"
 KEY = os.environ.get("DELPHI_API_ACCESS_KEY", "")
@@ -70,7 +71,7 @@ BLOCK_DOMAINS = {
     "binance.com", "bitget.com", "gate.io", "gate.com", "mexc.com", "kucoin.com", "coinpedia.org", "coingape.com",
     "cryptopolitan.com", "thecoinrepublic.com", "blockchain.news", "u.today", "coinmarketcap.com", "coingecko.com",
     "medium.com", "substack.com", "blogspot.com", "wordpress.com", "quora.com", "reddit.com", "x.com",
-    "twitter.com", "facebook.com", "youtube.com", "tiktok.com", "wonderwall.com", "newsonjapan.com",
+    "twitter.com", "weex.com", "facebook.com", "youtube.com", "tiktok.com", "wonderwall.com", "newsonjapan.com",
     "dailyhunt.in", "latestly.com", "economictimes.indiatimes.com", "timesofindia.indiatimes.com",
     "devdiscourse.com", "menafn.com", "cryptobriefing.com", "cointelegraph.com", "coindesk.com", "decrypt.co", "crypto.news", "cryptoslate.com", "bitcoinist.com", "newsbtc.com", "zycrypto.com", "einpresswire.com", "openpr.com", "theglobalrecruiter.com",
 }
@@ -94,6 +95,7 @@ UA = "Mozilla/5.0 (compatible; xiangbobo-evidence/2.0; research agent)"
 now = datetime.now(timezone.utc)
 START = time.time()
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET_SEC", str(20 * 60)))
+KEENABLE_MAX = int(os.environ.get("KEENABLE_MAX_CANDS", "6"))   # Keenable search hits added per market (KEENABLE=0 = off)
 FINAL = {"judged", "rejected", "failed", "unmatched"}
 BAD_VERDICTS = {"duplicate", "irrelevant", "unverifiable", "manipulation", "no_information", "rejected"}
 
@@ -230,6 +232,32 @@ def gdelt(q: str, n: int = 8) -> list[dict]:
             pass
         out.append({"title": a.get("title", ""), "url": a.get("url", ""), "date": dt})
     return out
+
+
+def keenable_cands(m: dict, queries: list[str], fresh: datetime) -> list[dict]:
+    """Candidate links from Keenable search (keyless by default). Only the URL/title/date are used:
+    page text always comes from page_text() on the original URL, and the pre-submit check re-fetches it
+    live, because the judge reads the live page, not Keenable's cached copy. Empty on error/429."""
+    if not keenable.enabled():
+        return []
+    crit = " ".join((m.get("resolutionCriteria") or "").split())[:350]
+    obj_news = (f"Find news reports from the last few days with new, dated facts on: {m['question'][:300]} "
+                f"Resolution: {crit} Original reporting only; no aggregators, rewrites or opinion.")
+    obj_off = (f"Find the official primary source for: {m['question'][:300]} - a government or regulator page, the "
+               f"company's own site or filing, a press-release wire, or the official data provider. Resolution: {crit}")
+    excl = sorted(BLOCK_DOMAINS)
+    hits = keenable.search(queries[0], obj_news, max_results=6, snippet_max_length=200, disable_cards=True,
+                           exclude_domains=excl, published_after=fresh.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    hits += keenable.search(queries[1] if len(queries) > 1 else m["question"][:150], obj_off, max_results=5,
+                            snippet_max_length=200, disable_cards=True, exclude_domains=excl)
+    out, seen = [], set()
+    for h in hits:
+        u = h["url"]
+        if h["card"] or blocked(u) or keenable.norm_url(u) in seen:
+            continue
+        seen.add(keenable.norm_url(u))
+        out.append({"title": h["title"], "url": u, "date": h["published"], "via": "keenable"})
+    return out[:KEENABLE_MAX]
 
 
 def page_text(url: str, max_chars: int = 4000) -> str:
@@ -642,7 +670,10 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
     seen, cands = set(), []
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda f: f[0](f[1]), [(fn, qq) for qq in queries for fn in (bing_news, gdelt)]))
-    for res in results:
+    kc = keenable_cands(m, queries, fresh)
+    if kc:
+        log(f"  keenable: {len(kc)} candidate links")
+    for res in results + [kc]:
         for it in res:
             u = it["url"]
             if not u or u in seen or blocked(u):
@@ -664,7 +695,7 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
             break
         if t:
             srcs.append({"kind": "PAGE", "title": it["title"], "url": it["url"], "text": t,
-                         "date": it["date"], "cov": it["cov"], "tier": it["tier"]})
+                         "date": it["date"], "cov": it["cov"], "tier": it["tier"], "via": it.get("via", "news")})
             n_pages += 1
     log(f"  sources: {sum(s['kind']=='DATA' for s in srcs)} data, {len(srcs)} total, news candidates {len(cands)}")
     return srcs
@@ -772,7 +803,7 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
         impact = 0
     sub = {"market": addr, "question": m["question"], "url": src["url"], "note": note, "csv": src.get("csv"),
            "direction": (d.get("direction") or "").lower(), "impact": impact, "kind": src["kind"],
-           "summary": note[:300], "raw_note": raw_note, "dropped": dropped}
+           "summary": note[:300], "raw_note": raw_note, "dropped": dropped, "via": src.get("via", src["kind"].lower())}
     probs = check_item(sub, src, mh, ms)
     if side and sub["direction"] != side:
         probs.append(f"opposite side (we stand on {side})")
@@ -782,8 +813,14 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
             probs.append("link not fetchable now")
         else:
             miss = [q for q in quotes_in(note) if norm(q) not in norm(fresh_txt)]
-            if miss and len(miss) == len(quotes_in(note)):
+            if miss and (len(miss) == len(quotes_in(note)) or src.get("via") == "keenable"):
                 probs.append("quote not found on a fresh fetch of the page")
+            # numbers too must be on the live page the judge opens (same allowance as check_item)
+            body_nums = numbers(note.split("\n\nSource:")[0])
+            fresh_vals = source_values(fresh_txt + " " + src.get("title", ""))
+            fmiss = [n for n in body_nums if not number_in(n, fresh_vals)]
+            if body_nums and len(fmiss) > (0 if len(body_nums) < 6 else 1):
+                probs.append(f"numbers not on a fresh fetch of the page: {fmiss[:6]}")
     if not probs:
         judge_model = LAST_MODEL["name"]
         probs += verify(m, sub, src)
