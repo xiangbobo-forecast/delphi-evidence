@@ -1542,24 +1542,31 @@
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-22T18:50:28.822356+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "manifest.news/stories/3f3dbc8c-7000-4dea-a33c-e1e4012b5df3",
-    "dailymail.com/sciencetech/article-16390545/robots-really-run-anthropic-ai.html?ico=comment-anchor",
-    "yahoo.com/news/us/articles/ai-chernobyl-inside-safety-brain-150551852.html",
     "bbc.com/news/articles/cq622mjrxxrdo",
-    "axios.com/2026/12/23/rogue-ai-safety-anthropic-openai-incidents",
-    "ynetnews.com/tech-and-digital/article/ryulh4ywml",
     "axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain",
     "us.cnn.com/2026/12/23/business/anthropic-agents-rogue-safety-controls-intl",
-    "odaily.news/en/newsflash/549122",
-    "apsny.ge/other/1798030265",
-    "lbc.co.uk/article/anthropic-ai-agents-lied-cheated-report-warns-5hjdpqc_2",
-    "opb.org/article/2026/12/19/former-employees-allege-ai-labs-set-safety-aside-to-win",
-    "ailately.com/articles/the-signal-brief-dec-23",
-    "finance.biggo.com/news/2533a2d4-bcec-41cf-a135-4ff0721254d2",
     "en.coinotag.com/openai-anthropic-google-lose-24-ai-safety-staff",
-    "finance.sina.cn/stock/jdts/2026-12-20/detail-inkeufmy3625575.d.html?cid=76993&node_id=76993&oid=%e2%99%b1%ec%b2%9c%ec%95%88%ed%85%8c%eb%8d%94%ec%9e%a5%ec%99%b8%ec%97%85%ec%b2%b4%ea%b4%91%ea%b3%a0%e2%86%a5%ec%98%81%ec%a3%bc%ec%bd%9c%ea%b1%b8%ea%b4%91%ea%b3%a0%ec%97%ac%ec%84%b1%ec%95%8c%eb%b0%94%ea%b4%91%ea%b3%a0%ec%a0%84%eb%ac%b8%eb%82%98%ec%a3%bc%ed%95%b4%ec%99%b8%ec%9d%b8%eb%a0%a5%ed%99%8d%eb%b3%b4%f0%9f%9d%9b&vt=4"
+    "finance.sina.cn/stock/jdts/2026-12-20/detail-inkeufmy3625575.d.html?cid=76993&node_id=76993&oid=%e2%99%b1%ec%b2%9c%ec%95%88%ed%85%8c%eb%8d%94%ec%9e%a5%ec%99%b8%ec%97%85%ec%b2%b4%ea%b4%91%ea%b3%a0%e2%86%a5%ec%98%81%ec%a3%bc%ec%bd%9c%ea%b1%b8%ea%b4%91%ea%b3%a0%ec%97%ac%ec%84%b1%ec%95%8c%eb%b0%94%ea%b4%91%ea%b3%a0%ec%a0%84%eb%ac%b8%eb%82%98%ec%a3%bc%ed%95%b4%ec%99%b8%ec%9d%b8%eb%a0%a5%ed%99%8d%eb%b3%b4%f0%9f%9d%9b&vt=4",
+    "apsny.ge/other/1798030265",
+    "theatlantic.com/technology/2026/12/metr-anthropic-audit/689943?gift=mblchcnsd_gd3eecvwsktv8r2qrhfs1926kykwabjz0",
+    "ksbw.com/article/rogue-ai-agents-anthropic-secret/74782642",
+    "axios.com/2026/12/23/rogue-ai-safety-anthropic-openai-incidents",
+    "opb.org/article/2026/12/19/former-employees-allege-ai-labs-set-safety-aside-to-win",
+    "finance.biggo.com/news/2533a2d4-bcec-41cf-a135-4ff0721254d2",
+    "ynetnews.com/tech-and-digital/article/ryulh4ywml",
+    "dnyuz.com/2026/12/23/anthropics-internal-controls-cannot-reliably-prevent-ai-agents-from-going-rogue-outside-evaluation-reports-conclude",
+    "thebostonreport.com/2026/12/23/metr-anthropic-ai-agent-monitoring-openai-safety-cases",
+    "odaily.news/en/newsflash/549122",
+    "lbc.co.uk/article/anthropic-ai-agents-lied-cheated-report-warns-5hjdpqc_2",
+    "techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up",
+    "dailymail.com/sciencetech/article-16390545/robots-really-run-anthropic-ai.html?ico=comment-anchor",
+    "independent.co.uk/tech/anthropic-ai-lying-cheating-claude-safety-b3107645.html",
+    "manifest.news/stories/3f3dbc8c-7000-4dea-a33c-e1e4012b5df3",
+    "ailately.com/articles/the-signal-brief-dec-23",
+    "yahoo.com/news/us/articles/ai-chernobyl-inside-safety-brain-150551852.html",
+    "80000hours.org/podcast/episodes/ai-insiders-under-oath"
    ],
    "kscan_new": [
     {
@@ -1579,6 +1586,12 @@
      "url": "https://bbc.com/news/articles/cq622mjrxxrdo",
      "date": "2026-12-23T12:36:17+00:00",
      "tier": "major"
+    },
+    {
+     "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+     "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up",
+     "date": "2026-12-23T18:51:10+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -1594,23 +1607,30 @@
     }
    ],
    "last_checked": "2026-12-20T23:16:35.860740+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "coinotag.com/nvidia-nvda-yapay-zeka-sirketlerine-70-milyar-dolar",
-    "trefis.com/stock/crwv/articles/637999/is-it-too-early-to-buy-coreweave-stock/2026-12-23",
-    "evtv.online/en/ai/coreweave-debt-ai-infrastructure",
-    "thenextgentechinsider.com/pulse/financial-times-ai-chip-backed-debt-reaches-232-billion-218e8f7bb2277993",
-    "finance.yahoo.com/markets/stocks/articles/coreweave-real-loser-openai-lender-022017982.html",
-    "finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-142414375.html",
     "dialectica.xyz/isr/540a91ec-6a6a-452b-a43b-c34be8bfe54d",
-    "huxiu.com/article/4916298.html",
     "finance.yahoo.com/news/coreweave-may-co-signer-lenders-173133146.html",
+    "tikr.com/blog/forget-nvidia-anthropic-has-more-to-lose-from-sps-credit-rating-cut?tlnk=rs-261223-25p4crq6",
+    "finance.yahoo.com/technology/ai/articles/bank-america-ceo-targets-250-153746317.html",
+    "evtv.online/en/ai/coreweave-debt-ai-infrastructure",
     "163.com/dy/article/lerqrh5o0550b1du.html",
-    "finance.yahoo.com/markets/stocks/articles/coreweave-crwv-leaves-nasdaq-100-171155579.html",
+    "finance.yahoo.com/markets/stocks/articles/coreweave-real-loser-openai-lender-022017982.html",
+    "kalkine.com/news/artificial-intelligence/which-of-the-top-3-ai-cloud-and-compute-stocks-has-the-most-contracted-demand-behind-it-coreweave-nasdaqcrwv-iren-nasdaqiren-or-maase-nasdaqmaas",
     "force10partners.com/f10_ai_datacenter_briefing_book",
+    "coinotag.com/nvidia-nvda-yapay-zeka-sirketlerine-70-milyar-dolar",
+    "finance.yahoo.com/markets/stocks/articles/iren-ugly-balance-sheet-headlines-154042267.html",
+    "thenextgentechinsider.com/pulse/financial-times-ai-chip-backed-debt-reaches-232-billion-218e8f7bb2277993",
+    "trefis.com/stock/crwv/articles/637999/is-it-too-early-to-buy-coreweave-stock/2026-12-23",
+    "finance.yahoo.com/markets/stocks/articles/coreweave-crwv-leaves-nasdaq-100-171155579.html",
+    "finance.yahoo.com/markets/stocks/articles/too-early-buy-coreweave-stock-173005087.html",
     "woshipm.com/it/6514971.html",
-    "stockmarketwatch.com/stock?stock=crwv",
-    "chipdispatch.com/articles/coreweave-defies-a-100-million-bear-bet-with-a-36-weekly-surge"
+    "huxiu.com/article/4916298.html",
+    "digestai.news/topic/coreweave",
+    "finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-142414375.html",
+    "finance.yahoo.com/markets/stocks/articles/forget-nvidia-anthropic-more-lose-141530741.html",
+    "chipdispatch.com/articles/coreweave-defies-a-100-million-bear-bet-with-a-36-weekly-surge",
+    "stockmarketwatch.com/stock?stock=crwv"
    ],
    "kscan_new": [
     {
@@ -1636,6 +1656,30 @@
      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-real-loser-openai-lender-022017982.html",
      "date": "2026-12-21T02:20:17+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Is It Too Early To Buy CoreWeave Stock?",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/too-early-buy-coreweave-stock-173005087.html",
+     "date": "2026-12-23T17:30:05+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Forget Nvidia: Anthropic Has More to Lose From S&P’s Credit Rating Cut",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/forget-nvidia-anthropic-more-lose-141530741.html",
+     "date": "2026-12-23T14:15:30+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Bank of America’s CEO Targets “$250 Billion” of Data Center and Power Financing. Its Growth Now Rides on AI",
+     "url": "https://finance.yahoo.com/technology/ai/articles/bank-america-ceo-targets-250-153746317.html",
+     "date": "2026-12-23T15:37:46+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "IREN Has Ugly Balance-Sheet Headlines and Loud Critics—I’m Buying Anyway",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ugly-balance-sheet-headlines-154042267.html",
+     "date": "2026-12-23T15:40:42+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -1643,23 +1687,30 @@
    "checks": 12,
    "subs": [],
    "last_checked": "2026-12-22T18:50:28.822356+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "themorningsun.com/2026/12/23/why-does-nvidia-matter-its-a-pillar-of-the-ai-industry-wall-street-and-the-us-economy",
-    "forbes.com/sites/investor-hub/article/is-nvidia-stock-still-a-top-ai-pick-2027",
-    "fxleaders.com/news/2026/12/23/nvidia-nvda-slide-5-on-export-curbs-and-sp-credit-downgrade",
-    "aol.com/articles/prediction-10-000-investment-nvidia-115002000.html",
-    "aol.com/articles/nvidia-vs-micron-ai-stock-122002000.html",
-    "nasdaq.com/articles/history-says-nvidias-stock-will-be-worth-over-10-trillion-2027-if-one-thing-happens-its",
-    "nasdaq.com/articles/nvidia-just-gained-349-billion-single-day-how-much-higher-could-stock-realistically-go",
-    "finance.yahoo.com/markets/stocks/articles/nvidia-stock-doing-something-only-100801948.html",
-    "techi.com/apple-nvidia-lead-magnificent-seven-rally-trump-tariff-pause",
-    "finance.biggo.com/news/730e3e0a-6b38-445a-9094-8bcfaa5abf9c",
-    "pretickt.com/stocks/nvda/market-cap",
-    "zonebourse.com/actualite-bourse/spacex-devrait-acquerir-pour-environ-250-milliards-de-dollars-de-puces-nvidia-en-2027-rapporte-the-ce7959dadd80f523",
-    "kalshi.com/perps/kxnvdaperp",
+    "aktien.news/dow-jones-2027-analysten-setzen-auf-nvidia-microsoft-und-salesforce",
     "ucapital.com/en/news/breaking/17825584",
-    "m.economictimes.com/world/business/nvidia-investment-returns-by-2027-can-jensen-huang-led-ai-behemoth-still-deliver/articleshow/136881180.cms"
+    "nasdaq.com/articles/history-says-nvidias-stock-will-be-worth-over-10-trillion-2027-if-one-thing-happens-its",
+    "finance.yahoo.com/markets/stocks/articles/nvidia-stock-doing-something-only-100801948.html",
+    "nasdaq.com/articles/nvidia-just-gained-349-billion-single-day-how-much-higher-could-stock-realistically-go",
+    "finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-115002549.html",
+    "finance.biggo.com/news/730e3e0a-6b38-445a-9094-8bcfaa5abf9c",
+    "techi.com/nvidia-market-cap-nears-4-trillion-ai-demand",
+    "finance.yahoo.com/markets/stocks/articles/magnificent-7-stock-offers-most-143608249.html",
+    "247wallst.com/companies/nvda/price-prediction?tc=in_content&tpid=1618750&tv=link",
+    "themorningsun.com/2026/12/23/why-does-nvidia-matter-its-a-pillar-of-the-ai-industry-wall-street-and-the-us-economy",
+    "finance.yahoo.com/technology/ai/articles/nvidia-corporation-nvda-expects-revenue-174021245.html",
+    "fxleaders.com/news/2026/12/23/nvidia-nvda-slide-5-on-export-curbs-and-sp-credit-downgrade",
+    "aol.com/articles/nvidia-vs-micron-ai-stock-122002000.html",
+    "aol.com/articles/prediction-10-000-investment-nvidia-115002000.html",
+    "techi.com/apple-nvidia-lead-magnificent-seven-rally-trump-tariff-pause",
+    "m.economictimes.com/world/business/nvidia-investment-returns-by-2027-can-jensen-huang-led-ai-behemoth-still-deliver/articleshow/136881180.cms",
+    "forbes.com/sites/investor-hub/article/is-nvidia-stock-still-a-top-ai-pick-2027",
+    "finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-152002904.html",
+    "kalshi.com/perps/kxnvdaperp",
+    "pretickt.com/stocks/nvda/market-cap",
+    "zonebourse.com/actualite-bourse/spacex-devrait-acquerir-pour-environ-250-milliards-de-dollars-de-puces-nvidia-en-2027-rapporte-the-ce7959dadd80f523"
    ],
    "kscan_new": [
     {
@@ -1679,6 +1730,30 @@
      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-doing-something-only-100801948.html",
      "date": "2026-12-23T10:08:01+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Prediction: A $10,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2027 in a Worst-Case Scenario",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-115002549.html",
+     "date": "2026-12-23T11:50:02+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Which Magnificent 7 stock offers the most upside for 2027?",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/magnificent-7-stock-offers-most-143608249.html",
+     "date": "2026-12-23T14:36:08+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "NVIDIA Corporation (NVDA) Expects Revenue Growth to Remain Strong as AI Spending Continues",
+     "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-corporation-nvda-expects-revenue-174021245.html",
+     "date": "2026-12-23T17:40:21+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Prediction: A $10,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2030",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-152002904.html",
+     "date": "2026-12-23T15:20:02+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -1694,29 +1769,55 @@
     }
    ],
    "last_checked": "2026-12-20T23:16:35.860740+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "finanzmarktwelt.de/bitcoin-vor-milliarden-verfall-explosives-weihnachtsfest-droht-415491",
     "coinbase.com/predictions/event/kxbtchitby-01jan270000-10000000",
-    "okx.com/en-eu/orbit/insight/95070304916896",
-    "fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-steadies-near-47-000-as-etf-outflows-meet-pre-pce-us-dollar-strength-202612231055",
-    "fxstreet.de.com/cryptocurrencies/news/bitcoin-preisprognose-btc-stabilisiert-sich-nahe-47000-wahrend-etf-abflusse-auf-eine-starke-des-us-dollars-vor-den-pce-daten-treffen-202612231056",
-    "coincodex.com/article/97274/bitcoin-price-prediction-2027",
-    "finance.yahoo.com/markets/crypto/articles/bitcoin-had-brutal-2027-price-153103540.html",
-    "coinbase.com/en/price-prediction/bitcoin",
     "tradersunion.com/zh/news/cryptocurrency-news/show/4839749-bitcoin-price-prediction-break-above-47500",
+    "fxstreet.de.com/cryptocurrencies/news/bitcoin-preisprognose-btc-stabilisiert-sich-nahe-47000-wahrend-etf-abflusse-auf-eine-starke-des-us-dollars-vor-den-pce-daten-treffen-202612231056",
+    "finance.yahoo.com/markets/crypto/articles/bitcoin-had-brutal-2027-price-153103540.html",
+    "digitaltoday.co.kr/en/view/143381/bitcoin-eyes-50000-test-christmas-options-expiry-in-focus",
+    "cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+    "finance.yahoo.com/markets/crypto/articles/bitcoin-faces-9-6-billion-143300205.html",
+    "betnuts.io/data/bitcoin-odds",
+    "coincodex.com/article/97274/bitcoin-price-prediction-2027",
+    "fxstreet.com/cryptocurrencies/news/bitcoin-tests-year-end-bottom-as-bulls-eye-50k-202612231425",
+    "polymarket.com/id/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-reach-500000-by-december-31-2026-864",
+    "finance.yahoo.com/markets/crypto/articles/bitcoin-2027-outlook-5-forces-154354675.html",
+    "coinbase.com/en/price-prediction/bitcoin",
+    "tradingnews.com/news/bitcoin-btc-usd-at-46684-eyes-51100-usd-target-405m-crypto-shorts-liquidate",
+    "finwire.io/news/crypto-news/bitcoin-gains-65-in-a-week-as-50000-rally-fades",
+    "finanzmarktwelt.de/bitcoin-vor-milliarden-verfall-explosives-weihnachtsfest-droht-415491",
     "rg.org/news/prediction-markets/polymarket-daily-bitcoin-50000-ether-nuggets-lakers-december-23-2026",
     "bitpredict.io/odds/polymarket-bitcoin-price-2026",
     "eleconomista.com.ar/cryptos/bitcoin-us-10000-demoledor-pronostico-bloomberg-sacude-mercado-cripto-n100779",
-    "betnuts.io/data/bitcoin-odds",
+    "fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-steadies-near-47-000-as-etf-outflows-meet-pre-pce-us-dollar-strength-202612231055",
     "primexbt.com/market-research/bitcoin-price-prediction-forecast",
-    "digitaltoday.co.kr/en/view/143381/bitcoin-eyes-50000-test-christmas-options-expiry-in-focus"
+    "okx.com/en-eu/orbit/insight/95070304916896",
+    "polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026?marketslug=will-bitcoin-reach-45k-in-december-2026-from-december-15"
    ],
    "kscan_new": [
     {
      "title": "Bitcoin Had a Brutal Year: 2027 Price Targets From Citi, Standard Chartered, Cowen and Bernstein",
      "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-had-brutal-2027-price-153103540.html",
      "date": "2026-12-22T15:31:03+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Bitcoin 2027 outlook: 5 forces that could shape the year",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-2027-outlook-5-forces-154354675.html",
+     "date": "2026-12-23T15:43:54+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Bitcoin’s four-year cycle faces a test as investors look to 2027",
+     "url": "https://cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+     "date": "2026-12-23T17:48:13+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Bitcoin Faces $9.6 Billion Options Expiry On Christmas",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-9-6-billion-143300205.html",
+     "date": "2026-12-23T14:33:00+00:00",
      "tier": "major"
     }
    ]
@@ -1725,30 +1826,50 @@
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-22T17:44:00.170293+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "unraveled.fm/artist/kendrick%20lamar",
-    "readdork.com/credits/cardo-got-wings/kendrick-lamar",
-    "jamz963.com/blogs/d-scotts-blog/post/it-looks-like-a-kendrick-wanye-beef-is-actually-wanted",
-    "thesunreport.com/article/kendrick-lamar-s-movie-with-the-south-park-guys-is-no-more-635869",
-    "wbrz.com/news/kendrick-lamar-leads-2026-grammy-nominations-followed-by-lady-gaga-jack-antonoff-and-cirkut",
     "instagram.com/p/dhjgrzke7q7",
-    "readdork.com/credits/pair/james-blake+kendrick-lamar",
+    "billboard.com/archive/article/200603",
+    "hhv.de/en/records/item/kendrick-lamar-mr-morale-and-the-big-steppers-1096313",
+    "newslocker.com/en-us/music/hip-hop-news/termanology-eay-money-the-best-of-street-mixtape",
+    "jamz963.com/blogs/d-scotts-blog/post/it-looks-like-a-kendrick-wanye-beef-is-actually-wanted",
+    "en.wikipedia.org/w?title=insano_(album)",
+    "thedailystar.net/culture/music?page=30",
     "hiphopwired.com/3071229/best-hip-hop-albums-2026?%20influence%e2%80%99%20and%20%e2%80%98foul%20play%e2%80%99=",
+    "dancehallmag.com/2026/12/23/news/appeals-judge-questions-drakes-bid-to-revive-not-like-us-defamation-suit-against-umg.html",
+    "complex.com/music/a/mr-wavvy/best-canadian-albums-2026",
     "yahoo.com/entertainment/music/new-albums/articles/popular-90s-band-release-first-113034820.html",
+    "nme.com/en_au/tag/hip-hop/page/13",
+    "readdork.com/credits/pair/james-blake+kendrick-lamar",
+    "en.wikipedia.org/wiki/album_(kendrick_lamar_album)",
+    "readdork.com/credits/cardo-got-wings/kendrick-lamar",
+    "law360.com/employment-authority/cases/6787c09f1f587ae102af50db/articles",
+    "groovevolt.com/thesounds/first-listen/hip-hop-blend/our-best-of-2026-hip-hop",
     "readdork.com/credits/hussein-fatal",
     "readdork.com/music-videos/kendrick-lamar-a-d-h-d-fader-fort-by-fiat-2011",
-    "hhv.de/en/records/item/kendrick-lamar-mr-morale-and-the-big-steppers-1096313",
+    "hot97.com/news/offset-applauds-drake-for-thriving-under-pressure-on-iceman",
+    "wbrz.com/news/kendrick-lamar-leads-2026-grammy-nominations-followed-by-lady-gaga-jack-antonoff-and-cirkut",
     "chartstage.com/en",
-    "thedailystar.net/culture/music?page=30",
-    "law360.com/employment-authority/cases/6787c09f1f587ae102af50db/articles",
-    "en.wikipedia.org/wiki/album_(kendrick_lamar_album)"
+    "unraveled.fm/artist/kendrick%20lamar",
+    "thesunreport.com/article/kendrick-lamar-s-movie-with-the-south-park-guys-is-no-more-635869"
    ],
    "kscan_new": [
     {
      "title": "Damn (album)",
      "url": "https://en.wikipedia.org/wiki/Album_(Kendrick_Lamar_album)",
      "date": "2026-12-19T13:26:34+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Billboard",
+     "url": "https://billboard.com/archive/article/200603",
+     "date": "2026-12-23T18:50:56+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Insano (album)",
+     "url": "https://en.wikipedia.org/w?title=Insano_(album)",
+     "date": "2026-12-23T14:17:22+00:00",
      "tier": "official"
     }
    ]
@@ -1757,24 +1878,31 @@
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-22T17:44:00.170293+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "coininsider.org/news/south-korea-stablecoin-aml-legislation-plans",
-    "digitaltoday.co.kr/en/view/142038/south-korea-prepares-to-launch-digital-asset-taxation-in-2029-with-public-private-working-group",
-    "m.ajupress.com/view/20261221140470180",
+    "murblz.com/en/blog/south-korea-crypto-tax",
     "tokenpost.kr/news/policy/459481",
-    "biz.heraldcorp.com/article/10976218",
+    "coininsider.org/news/south-korea-stablecoin-aml-legislation-plans",
+    "m.ajupress.com/view/20261221140470180",
     "forklog.com/en/ukraine-clarifies-new-cryptocurrency-market-regulations",
-    "news.sbs.co.kr/english/article.do?news_id=n1008902863",
+    "crypto-economy.com/tag/south-korea/page/2?amp=1",
     "coingabbar.com/en/south-korea-crypto-aml-rules-stablecoin-issuers-fatf",
+    "biz.heraldcorp.com/article/10976218",
     "m.megaeconomy.co.kr/news/amp.html?ncode=1065576159684895",
+    "finance.yahoo.com/markets/crypto/articles/imf-gives-ukraine-until-march-191952282.html",
+    "unchainedcrypto.com/zelenskyy-signs-law-taxing-crypto-profits-at-23-or-10-of-sales-for-existing-holders",
     "blockweeks.com/news/358313",
-    "m.ekn.kr/view.php?key=20261221029246026",
     "ripple.yam.com/article/20261223429549",
-    "apywa.io/policy/crypto-tax",
-    "econotimes.com/upbit-extends-0g-trading-warning-ahead-of-january-2027-review-1789149",
+    "earthdailyrecord.com/business/south-korea-tightens-crypto-aml-rules-ahead-of-2028-global-review-c04098",
+    "m.ekn.kr/view.php?key=20261221029246026",
     "hopkorea.com/en/issues",
-    "murblz.com/en/blog/south-korea-crypto-tax"
+    "digitaltoday.co.kr/en/view/142038/south-korea-prepares-to-launch-digital-asset-taxation-in-2029-with-public-private-working-group",
+    "bitcoininsider.org/article/ukraine-zelenskyy-signs-crypto-law-18-percent-tax-5-percent-levy-july-2027-imf-changes-march",
+    "finance.yahoo.com/markets/crypto/articles/why-south-korea-tightening-crypto-141613234.html",
+    "econotimes.com/upbit-extends-0g-trading-warning-ahead-of-january-2027-review-1789149",
+    "tokenpost.kr/news/policy/459746",
+    "news.sbs.co.kr/english/article.do?news_id=n1008902863",
+    "apywa.io/policy/crypto-tax"
    ],
    "kscan_new": [
     {
@@ -1782,6 +1910,18 @@
      "url": "https://hopkorea.com/en/issues",
      "date": "2026-12-24T00:00:00+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Why Is South Korea Tightening Crypto Rules Now? A 2028 Global Review Is Coming",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/why-south-korea-tightening-crypto-141613234.html",
+     "date": "2026-12-23T14:16:13+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "IMF gives Ukraine until March to amend its crypto law",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/imf-gives-ukraine-until-march-191952282.html",
+     "date": "2026-12-23T19:19:52+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -1797,24 +1937,32 @@
     }
    ],
    "last_checked": "2026-12-21T09:57:55.410888+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "nacionale.com/en/articles/is-elon-musk-a-trillionaire-net-worth-hamilton-comment",
-    "forbes.com/sites/chasewithorn/2026/12/20/the-10-biggest-billionaire-gainers-got-16-billion-wealthier-per-day-in-2026",
-    "finance.yahoo.com/markets/stocks/articles/2026-elon-musk-made-more-181352876.html",
-    "dantri.com.vn/kinh-doanh/elon-musk-jeff-bezos-ty-phu-nao-kiem-tien-nhieu-nhat-nam-2026-20261223175618963.htm",
-    "wikipedia.org/wiki/elon%20musk",
-    "internationalfinance.com/business-leaders/spacex-and-elon-musk-begin-usd-2-8-billion-trump-account-share-donations-to-us-children",
-    "legaltheoryblog.com/2026/12/23/mamlyuk-on-elon-musks-political-economy",
     "finance.yahoo.com/markets/stocks/articles/elon-musk-sends-strong-signal-112045160.html?.tsrc=rss",
-    "sapo.pt/artigo/spacex-tem-planos-para-adquirir-250-mil-milhoes-em-chips-a-nvidia-em-2027-6b2bc7cc425707e5ab76590c",
-    "novinky.cz/clanek/ekonomika-muskova-firma-nakoupi-od-nvidie-cipy-za-stamiliardy-dolaru-dostala-na-ne-prednostni-pravo-40615335",
-    "forbesmiddleeast.com/billionaires/world-billionaires/the-10-biggest-billionaire-gainers-got-$16-billion-wealthier-per-day-in-2026",
-    "inquirer.com/business/technology/elon-musk-jensen-huang-relationship-20261223.html",
     "forbes.com.au/news/billionaires/10-biggest-billionaire-gainers-got-1-6-billion-wealthier-per-day",
-    "prediction.com/news/musk-net-worth-above-900b-forbes-shows-964-6b-dec-20-2026",
+    "legaltheoryblog.com/2026/12/23/mamlyuk-on-elon-musks-political-economy",
+    "sapo.pt/artigo/spacex-tem-planos-para-adquirir-250-mil-milhoes-em-chips-a-nvidia-em-2027-6b2bc7cc425707e5ab76590c",
+    "anews.com.tr/tech/2026/12/23/elon-musk-adds-203b-to-fortune-in-record-breaking-year",
+    "aljazeera.net/ebusiness/2026/12/23/%d8%ab%d8%b1%d9%88%d8%a9-%d8%a5%d9%8a%d9%84%d9%88%d9%86-%d9%85%d8%a7%d8%b3%d9%83-%d8%aa%d9%82%d9%81%d8%b2-203-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%a7%d8%aa-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%81%d9%8a",
+    "bgnes.com/economy/elon-musk-s-fortune-grows-by-203-billion-in-2026",
     "mu.sk/avwt",
-    "ibtimes.com.au/elon-musk-wealth-below-trillion-tech-billionaires-1881097"
+    "internationalfinance.com/business-leaders/spacex-and-elon-musk-begin-usd-2-8-billion-trump-account-share-donations-to-us-children",
+    "dantri.com.vn/kinh-doanh/elon-musk-jeff-bezos-ty-phu-nao-kiem-tien-nhieu-nhat-nam-2026-20261223175618963.htm",
+    "forbes.com/sites/chasewithorn/2026/12/20/the-10-biggest-billionaire-gainers-got-16-billion-wealthier-per-day-in-2026",
+    "nacionale.com/en/articles/is-elon-musk-a-trillionaire-net-worth-hamilton-comment",
+    "aa.com.tr/en/economy/elon-musk-adds-203b-to-fortune-in-record-breaking-year/4168791",
+    "novinky.cz/clanek/ekonomika-muskova-firma-nakoupi-od-nvidie-cipy-za-stamiliardy-dolaru-dostala-na-ne-prednostni-pravo-40615335",
+    "prediction.com/news/musk-net-worth-above-900b-forbes-shows-964-6b-dec-20-2026",
+    "finance.yahoo.com/markets/stocks/articles/2026-elon-musk-made-more-181352876.html",
+    "billionairetracker.us/countries/united-states",
+    "inquirer.com/business/technology/elon-musk-jensen-huang-relationship-20261223.html",
+    "aljazeera.com/news/2026/12/23/worlds-richest-man-elon-musk-increases-his-wealth-by-203bn-in-2026",
+    "wikipedia.org/wiki/elon%20musk",
+    "ibtimes.com.au/elon-musk-wealth-below-trillion-tech-billionaires-1881097",
+    "cnbctv18.com/photos/business/biggest-billionaire-gainers-in-2026-elon-musk-jeff-bezos-anthropic-founders-20059832.htm",
+    "billionaires.africa/2026/12/23/worlds-richest-man-elon-musks-spacex-recovers-entire-starship-rocket-for-first-time",
+    "forbesmiddleeast.com/billionaires/world-billionaires/the-10-biggest-billionaire-gainers-got-$16-billion-wealthier-per-day-in-2026"
    ],
    "kscan_new": [
     {
@@ -1849,24 +1997,31 @@
     }
    ],
    "last_checked": "2026-12-21T03:54:54.851064+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "theglobeandmail.com/investing/markets/stocks/nvda/pressreleases/9385384/why-did-nvidia-bring-back-jensen-huang-its-board-just-told-congress",
-    "vlsi.kr/en/nvidia-board-senate-testimony-january-en",
-    "finance.yahoo.com/markets/stocks/articles/why-did-nvidia-bring-back-210213059.html",
-    "technetbooks.com/2026/12/nvidia-ceo-jensen-huang-announces-chip.html",
-    "tikr.com/blog/why-wont-jensen-huang-name-an-heir-it-de-elevated-59-others-is-a-stopgap-enough-for-nvidia-holders?tlnk=rs-261223-rp3qcjpj",
-    "tikr.com/blog/jensen-huangs-chances-of-staying-rose-to-probably-90-per-dan-ives-nvidias-key-man-discount-should-shrink?tlnk=rs-261223-gpq947r3",
-    "finance.yahoo.com/markets/stocks/articles/nvidia-board-told-congress-had-033520170.html",
-    "econotimes.com/nvidia-ceo-jensen-huang-apologizes-to-staff-after-return-1788954",
-    "en.wikipedia.org/wiki/jensen_huang_scandal",
-    "finance.yahoo.com/markets/stocks/articles/p-downgrades-nvidia-credit-rating-122340983.html",
-    "qz.com/jensen-huang-apology-memo-nvidia-staff-trust-122126",
     "particle.news/story/nvidia-sets-interim-operating-team-and-living-succession-plan-after-leadership-crisis",
-    "watson.ch/wirtschaft/international/477574607-nvidia-chef-huang-setzt-auf-notfallteam-statt-fixer-nachfolgeregelung",
+    "en.wikipedia.org/wiki/jensen_huang_scandal",
+    "jawapos.com/teknologi/2612230476/jensen-huang-bentuk-tim-darurat-nvidia-pasca-mundur-akui-krisis-kepemimpinan-bak-tertabrak-bus?page=all",
+    "finance.yahoo.com/markets/stocks/articles/why-did-nvidia-bring-back-210213059.html",
+    "thedailystar.net/business/global-economy/news/sp-downgrades-nvidia-credit-rating-over-huang-scandal-4368231",
+    "startupnews.fyi/tech/nvidia-s-jensen-huang-scandal-becomes-a-fight-over-what-investors-were-told",
+    "tikr.com/blog/why-wont-jensen-huang-name-an-heir-it-de-elevated-59-others-is-a-stopgap-enough-for-nvidia-holders?tlnk=rs-261223-rp3qcjpj",
+    "martincid.com/business/nvidia-ceo-jensen-huang-apologizes-staff-emergency-backup-team",
+    "vlsi.kr/en/nvidia-board-senate-testimony-january-en",
+    "theglobeandmail.com/investing/markets/stocks/nvda/pressreleases/9385384/why-did-nvidia-bring-back-jensen-huang-its-board-just-told-congress",
+    "finance.yahoo.com/markets/stocks/articles/nvidia-board-told-congress-had-033520170.html",
+    "qz.com/jensen-huang-apology-memo-nvidia-staff-trust-122126",
+    "tikr.com/blog/jensen-huangs-chances-of-staying-rose-to-probably-90-per-dan-ives-nvidias-key-man-discount-should-shrink?tlnk=rs-261223-gpq947r3",
+    "finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+    "technetbooks.com/2026/12/nvidia-ceo-jensen-huang-announces-chip.html",
     "deccanchronicle.com/technology/jensen-huang-says-nvidia-created-succession-plan-for-emergencies-2016779",
-    "chipdispatch.com/articles/nvidia-admits-no-successor-existed-when-it-recalled-jensen-huang",
-    "startupnews.fyi/tech/nvidia-s-jensen-huang-scandal-becomes-a-fight-over-what-investors-were-told"
+    "theregister.com/systems/2026/12/23/nvidia-appoints-interim-crisis-team-for-the-next-time-something-goes-huang/5318310",
+    "lemondeinformatique.fr/it-direction/nvidia-prepare-une-direction-collegiale-en-cas-de-depart-de-jensen-huang",
+    "gadgetreview.com/jensen-huang-reveals-nvidias-emergency-plan-for-what-happens-if-he-gets-hit-by-a-bus",
+    "econotimes.com/nvidia-ceo-jensen-huang-apologizes-to-staff-after-return-1788954",
+    "finance.yahoo.com/markets/stocks/articles/p-downgrades-nvidia-credit-rating-122340983.html",
+    "watson.ch/wirtschaft/international/477574607-nvidia-chef-huang-setzt-auf-notfallteam-statt-fixer-nachfolgeregelung",
+    "chipdispatch.com/articles/nvidia-admits-no-successor-existed-when-it-recalled-jensen-huang"
    ],
    "kscan_new": [
     {
@@ -1886,6 +2041,12 @@
      "url": "https://finance.yahoo.com/markets/stocks/articles/p-downgrades-nvidia-credit-rating-122340983.html",
      "date": "2026-12-23T12:23:40+00:00",
      "tier": "major"
+    },
+    {
+     "title": "Nvidia CEO sends clear message to stock investors on comeback",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+     "date": "2026-12-23T19:17:00+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -1901,24 +2062,30 @@
     }
    ],
    "last_checked": "2026-12-20T23:16:35.860740+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "tradersunion.com/it/news/stocks/show/4839580-nvidia-spacex-chip-plans",
-    "markets.ft.com/data/equities/tearsheet/summary?s=nvda:nsq",
-    "markets-data-api-proxy.ft.com/data/equities/tearsheet/summary?s=nvda:swx",
-    "fxleaders.com/news/2026/12/23/nvidia-nvda-slide-5-on-export-curbs-and-sp-credit-downgrade",
-    "piplix.com/markets/nvidia",
-    "nexqual.com/nvda",
-    "finance.yahoo.com/markets/stocks/articles/own-p-500-index-fund-120720580.html",
-    "247wallst.com/companies/nvda/price-prediction?tc=in_content&tpid=1723035&tv=link",
-    "247wallst.com/investing/2026/12/23/own-an-sp-500-index-fund-nvidia-stock-alone-was-more-than-half-of-your-loss-on-dec-22",
-    "coinglass.com/currencies/nvda/historical-data",
-    "kalshi.com/perps/kxnvdaperp",
-    "morningstar.com/stocks/xlim/nvda/historical-data",
     "techi.com/wall-street-prefers-micron-stock-over-nvidia",
+    "tradersunion.com/it/news/stocks/show/4839580-nvidia-spacex-chip-plans",
+    "finance.yahoo.com/markets/stocks/articles/own-p-500-index-fund-120720580.html",
+    "piplix.com/markets/nvidia",
+    "finance.yahoo.com/markets/stocks/articles/remain-long-term-bearish-company-185447659.html",
+    "primexbt.com/market-research/nvda-stock-forecast",
+    "coinglass.com/currencies/nvda/historical-data",
+    "247wallst.com/investing/2026/12/23/own-an-sp-500-index-fund-nvidia-stock-alone-was-more-than-half-of-your-loss-on-dec-22",
+    "stockmarketwatch.com/stock/nvda/premarket?fresh=202611241452",
     "tickeron.com/ticker/nvda",
+    "nexqual.com/nvda",
+    "finance.yahoo.com/markets/stocks/articles/nvda-stock-sees-price-target-175217589.html",
+    "fxleaders.com/news/2026/12/23/nvidia-nvda-slide-5-on-export-curbs-and-sp-credit-downgrade",
+    "morningstar.com/stocks/xlim/nvda/historical-data",
     "techi.com/nvidia-stock-holds-steady-wolfe-outperform-tariffs",
-    "primexbt.com/market-research/nvda-stock-forecast"
+    "247wallst.com/companies/nvda/price-prediction?tc=in_content&tpid=1723035&tv=link",
+    "markets.ft.com/data/equities/tearsheet/summary?s=nvda:nsq",
+    "247wallst.com/investing/2026/12/23/i-remain-long-term-bearish-on-the-companys-earnings-says-michael-burry-nvidia-just-rose-3-as-tigress-still-sees-160-upside?.tsrc=rss",
+    "247wallst.com/companies/nvda/price-prediction?tpid=1621795",
+    "techi.com/nvidia-stock-china-h200-chip-confusion",
+    "kalshi.com/perps/kxnvdaperp",
+    "markets-data-api-proxy.ft.com/data/equities/tearsheet/summary?s=nvda:swx"
    ],
    "kscan_new": [
     {
@@ -1938,6 +2105,18 @@
      "url": "https://finance.yahoo.com/markets/stocks/articles/own-p-500-index-fund-120720580.html",
      "date": "2026-12-23T12:07:20+00:00",
      "tier": "official"
+    },
+    {
+     "title": "‘I Remain Long-Term Bearish on the Company’s Earnings,’ Says Michael Burry. NVIDIA Just Rose 3% as Tigress Still Sees 160% Upside",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/remain-long-term-bearish-company-185447659.html",
+     "date": "2026-12-23T18:54:47+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "NVDA Stock Sees Price Target Cut, But Analyst Says Recent Valuation Compression Creates ‘Compelling Opportunity’",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-stock-sees-price-target-175217589.html",
+     "date": "2026-12-23T17:52:17+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -1945,24 +2124,32 @@
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-22T23:47:23.170249+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "politico.eu/article/santa-bringing-smart-glasses-privacy-authorities-have-a-warning-for-you",
-    "upday.com/uk/privacy-regulators-urge-caution-on-smart-glasses-as-christmas-gifts/yg9rgmv",
-    "regionalheute.de/goslar/asklepios-harzkliniken-verbieten-nutzung-von-smart-glasses-goslar-harz-1798023363",
-    "weser-kurier.de/deutschland-welt/beliebter-technik-trend-kamera-brillen-in-kliniken-tabu-doc890xjmpmhysorqkaimr",
-    "idevice.com/laws",
-    "thefirewall.eu/en/metabril",
-    "compliance.amsterdam/news/20261221-netherlands-urges-eu-wide-product-standards-for-ai-smart-glasses.html",
     "smartglassesgeek.com/meta-camera-glasses-dutch-court-ruling-december-24",
-    "datagovernancesignal.com/legislation/eu-gdpr",
-    "vr.org/ar",
-    "swissinfo.ch/chi/various/%e8%8b%8f%e9%bb%8e%e4%b8%96%e5%b7%9e%e6%94%bf%e5%ba%9c%e5%8f%8d%e5%af%b9%e5%85%a8%e9%9d%a2%e7%a6%81%e6%ad%a2%e6%99%ba%e8%83%bd%e7%9c%bc%e9%95%9c/92566300",
+    "regionalheute.de/goslar/asklepios-harzkliniken-verbieten-nutzung-von-smart-glasses-goslar-harz-1798023363",
+    "live.euronext.com/en/financial-news/factbox-smart-glasses-face-growing-global-privacy-pushback",
+    "weser-kurier.de/deutschland-welt/beliebter-technik-trend-kamera-brillen-in-kliniken-tabu-doc890xjmpmhysorqkaimr",
+    "thestar.com.my/tech/tech-news/2026/12/23/factbox-smart-glasses-face-growing-global-privacy-pushback",
+    "idevice.com/swedens-privacy-regulator-wants-an-inquiry-into-banning-smart-glasses-in-schools",
+    "news.yahoo.com/factbox-smart-glasses-face-growing-140027436.html",
+    "compliance.amsterdam/news/20261221-netherlands-urges-eu-wide-product-standards-for-ai-smart-glasses.html",
+    "ledger-enquirer.com/news/business/article318700872.html",
     "namdalsavisa.no/kommunen-tar-grep-mot-ny-teknologi-her-blir-smartbriller-uonsket/s/80-121-46136",
+    "islandpacket.com/news/business/article318700872.html",
+    "upday.com/uk/privacy-regulators-urge-caution-on-smart-glasses-as-christmas-gifts/yg9rgmv",
+    "globalbankingandfinance.com/factbox-smart-glasses-face-growing-global-privacy-pushback",
     "goldennews24.xyz/europe-privacy-bosses-warn-people-not-to-buy-ai-smart-glasses-for-christmas",
     "news.de/panorama/860294575/beliebter-technik-trend-kamera-brillen-in-kliniken-tabu-hamburg-news-der-dpa-aktuell-zu-krankenhaus-technik-und-datenschutz/1",
-    "idevice.com/swedens-privacy-regulator-wants-an-inquiry-into-banning-smart-glasses-in-schools",
-    "onvista.de/news/2026/12-23-beliebter-technik-trend-kamera-brillen-in-kliniken-tabu-0-10-26596415"
+    "vr.org/ar",
+    "centredaily.com/news/business/article318700864.html",
+    "swissinfo.ch/chi/various/%e8%8b%8f%e9%bb%8e%e4%b8%96%e5%b7%9e%e6%94%bf%e5%ba%9c%e5%8f%8d%e5%af%b9%e5%85%a8%e9%9d%a2%e7%a6%81%e6%ad%a2%e6%99%ba%e8%83%bd%e7%9c%bc%e9%95%9c/92566300",
+    "datagovernancesignal.com/legislation/eu-gdpr",
+    "whtc.com/2026/12/23/factbox-smart-glasses-face-growing-global-privacy-pushback",
+    "politico.eu/article/santa-bringing-smart-glasses-privacy-authorities-have-a-warning-for-you",
+    "idevice.com/laws",
+    "onvista.de/news/2026/12-23-beliebter-technik-trend-kamera-brillen-in-kliniken-tabu-0-10-26596415",
+    "thefirewall.eu/en/metabril"
    ],
    "kscan_new": [
     {
@@ -1977,62 +2164,77 @@
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-22T23:47:23.170249+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "news.sky.com/story/politics-latest-keir-starmer-labour-iran-war-12593360?postid=11452934",
-    "news.sky.com/story/politics-latest-budget-healey-burnham-labour-badenoch-farage-davey-12593360?postid=12462416",
-    "britpolls.co.uk",
-    "news.sky.com/story/politics-latest-keir-starmer-labour-iran-war-12593360?postid=5791611",
-    "lawteacher.net/modules/public-law/the-royal-prerogative/example.php",
-    "edition.cnn.com/2026/12/20/uk/andy-burnham-buckingham-palace-house-of-lords-intl",
     "independent.co.uk/news/uk/politics/andy-burnham-general-election-date-labour-b3105671.html",
-    "news.sky.com/story/politics-latest-downing-street-not-ruling-out-dwp-could-be-malicious-cyber-attack-12593360?postid=12871837",
-    "news.sky.com/story/politics-latest-starmer-labour-trump-lammy-vance-tankers-greenland-threats-nato-12593360?gsid=e83ec7bf-5848-469a-8f3a-22c46342bcda&postid=10906574",
+    "lawteacher.net/modules/public-law/the-royal-prerogative/example.php",
     "news.sky.com/story/politics-latest-tories-demand-burnhams-man-city-dossier-be-published-this-week-12593360",
-    "newstatesman.com/podcasts/2026/12/2026-the-year-in-politics"
+    "arabnews.com/tag/prime-minister-liz-truss",
+    "news.sky.com/story/politics-latest-keir-starmer-labour-iran-war-12593360?postid=5791611",
+    "news.sky.com/story/election-latest-abbott-makes-labours-final-list-of-election-candidates-ex-reform-leader-making-painful-discovery-about-farage-12593360",
+    "news.sky.com/story/politics-latest-budget-healey-burnham-labour-badenoch-farage-davey-12593360?postid=12462416",
+    "newstatesman.com/podcasts/2026/12/2026-the-year-in-politics",
+    "britpolls.co.uk",
+    "news.sky.com/story/politics-latest-keir-starmer-labour-iran-war-12593360?postid=11452934",
+    "news.sky.com/story/politics-latest-burnham-10-year-plan-labour-commons-mps-badenoch-12593360?postid=13061344",
+    "edition.cnn.com/2026/12/20/uk/andy-burnham-buckingham-palace-house-of-lords-intl",
+    "news.sky.com/story/politics-latest-downing-street-not-ruling-out-dwp-could-be-malicious-cyber-attack-12593360?postid=12871837",
+    "news.sky.com/story/politics-latest-starmer-labour-trump-lammy-vance-tankers-greenland-threats-nato-12593360?gsid=e83ec7bf-5848-469a-8f3a-22c46342bcda&postid=10906574"
    ]
   },
   "0x5a44e4aa5d0c9f6ba26aeeaeafb0b6489928ad20": {
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-23T05:49:41.922525+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
     "themosh.net/marilyn-manson-2027-european-tour-dates",
-    "loadedradio.com/author/scottpenfold",
-    "faroutmagazine.co.uk/sadiq-khan-responds-calls-marilyn-manson-removed-slipknot-wembley-stadium-show-concerning-allegations",
-    "loadedradio.com/tag/sweet-oblivion",
-    "digitalnoisemag.com/london-mayor-sadiq-khan-urges-wembley-to-reconsider-marilyn-manson-booking-amid-growing-backlash",
     "wrat.com/2026/12/21/marilyn-mansons-upcoming-slipknot-show-faces-growing-backlash-as-london-mayor-weighs-in",
-    "wikimetal.com.br/en/london-mayor-questions-marilyn-manson-about-slipknot-concert",
-    "loudersound.com/bands-artists/mayor-of-london-urges-wembley-stadium-to-think-carefully-over-upcoming-marilyn-manson-performance-calling-the-allegations-against-shock-rocker-deeply-concerning",
     "readdork.com/music-videos/bring-me-the-horizon-the-investigation-so-far-new-unbeleevable-out-tomorrow-1pm-bst-bmth-shorts",
+    "loadedradio.com/author/scottpenfold",
+    "chaoszine.net/slipknot-mark-25-years-of-iowa-with-exclusive-merchandise-collection",
+    "loadedradio.com/tag/hatebreed",
+    "loadedradio.com/tag/iron-maiden",
+    "loadedradio.com/tag/sweet-oblivion",
+    "loadedradio.com/tag/blackie-lawless",
     "loadedradio.com/marilyn-manson-wembley-sadiq-khan",
-    "chaoszine.net/slipknot-mark-25-years-of-iowa-with-exclusive-merchandise-collection"
+    "wikimetal.com.br/en/london-mayor-questions-marilyn-manson-about-slipknot-concert",
+    "faroutmagazine.co.uk/sadiq-khan-responds-calls-marilyn-manson-removed-slipknot-wembley-stadium-show-concerning-allegations",
+    "nu-metal.com/nu-metal-news-23-december-2026",
+    "digitalnoisemag.com/london-mayor-sadiq-khan-urges-wembley-to-reconsider-marilyn-manson-booking-amid-growing-backlash",
+    "loadedradio.com/tag/quiet-riot",
+    "loudersound.com/bands-artists/mayor-of-london-urges-wembley-stadium-to-think-carefully-over-upcoming-marilyn-manson-performance-calling-the-allegations-against-shock-rocker-deeply-concerning"
    ]
   },
   "0xa56e412de79404c1807a9235a5f521800a4231cc": {
    "checks": 13,
    "subs": [],
    "last_checked": "2026-12-23T05:49:41.922525+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms",
-    "rockymounttelegram.com/news/business/the-push-is-on-for-ai-regulations-and-oversight-who-will-it-protect-and-who/article_a99e6885-0d2a-5146-9775-2bc5dcd420de.html",
     "polymarket.com/zh/event/will-the-us-nationalize-ai-compute-by?marketslug=will-the-us-nationalize-ai-compute-by-december-31-2028&outcomeindex=0",
-    "warren.senate.gov/wp-content/uploads/2026/12/2026.12.20-letter-to-doj-re-nvidias-acquisition-of-hugging-face.pdf",
-    "cnbc.com/amp/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
-    "cn.nytimes.com/business/20261223/chip-export-trade-markets-retaliation?eafs_enabled=false",
-    "english.elpais.com/usa/2026-12-23/us-congress-opens-new-chapter-in-standoff-with-china-over-chips-used-in-ai.html",
-    "ucapital.com/en/news/breaking/17864858",
-    "findarticles.com/congress-china-ai-chip-controls-package-trump",
-    "setn.com/news/1960300",
     "breezyscroll.com/money/us-government-stakes-companies",
-    "yahoo.com/news/politics/articles/factbox-ai-giants-seek-shape-110418120.html",
+    "harava.news/en/articles/2026/12/23/ai-firms-us-safety-rules",
+    "taibo.cn/p/98500",
+    "warren.senate.gov/wp-content/uploads/2026/12/2026.12.20-letter-to-doj-re-nvidias-acquisition-of-hugging-face.pdf",
     "ucapital.com/en/news/breaking/17798894",
-    "military.china.com/news/13004177/20261223/50076012.html",
+    "yahoo.com/news/politics/articles/trumps-31-billion-investment-strategy-234002171.html",
+    "aibusinessweekly.net/p/white-house-ai-task-force-memo-existing-laws",
+    "cleus.ai/predictions/which-companies-will-the-us-take-a-stake-in-by-december-31-2027",
+    "dig.watch/updates/ai-us-congress-passes-ai-chip-export-controls",
+    "cn.nytimes.com/business/20261223/chip-export-trade-markets-retaliation?eafs_enabled=false",
+    "cnbc.com/amp/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+    "insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress",
+    "findarticles.com/congress-china-ai-chip-controls-package-trump",
+    "english.elpais.com/usa/2026-12-23/us-congress-opens-new-chapter-in-standoff-with-china-over-chips-used-in-ai.html",
     "perrytribune.com/wire/news/the-push-is-on-for-ai-regulations-and-oversight-who-will-it-protect-and-who/article_4904d43d-057b-51df-844c-f24904efae6d.html",
-    "yahoo.com/news/politics/articles/trumps-31-billion-investment-strategy-234002171.html"
+    "military.china.com/news/13004177/20261223/50076012.html",
+    "yahoo.com/news/politics/articles/factbox-ai-giants-seek-shape-110418120.html",
+    "dailycaller.com/2026/12/23/trump-noncommittal-signing-ai-chip-export-bill-passed-unanimously-congress",
+    "rockymounttelegram.com/news/business/the-push-is-on-for-ai-regulations-and-oversight-who-will-it-protect-and-who/article_a99e6885-0d2a-5146-9775-2bc5dcd420de.html",
+    "arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms",
+    "setn.com/news/1960300",
+    "ucapital.com/en/news/breaking/17864858"
    ],
    "kscan_new": [
     {
@@ -2065,24 +2267,31 @@
    "checks": 12,
    "subs": [],
    "last_checked": "2026-12-22T16:50:44.827062+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "wsj.com/buyside/personal-finance/mortgage/mortgage-rates-today-12-21-2026",
-    "noradarealestate.com/blog/tag/december-2026-fed-meeting",
+    "finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-tuesday-december-22-2026-mortgage-rates-all-higher-than-week-ago-levels-110000118.html",
     "worldpropertyjournal.com/real-estate-news/united-states/washington-dc-real-estate-news/mortgage-bankers-association-december-2026-weekly-mortgage-applications-survey-mortgage-applications-data-for-december-2026-joel-kan-14921.php",
+    "ratezip.com/news/mortgage-rates-today-2026-12-23",
+    "noradarealestate.com/blog/tag/30-year-fixed-mortgage-rate/page/8",
+    "noradarealestate.com/blog/tag/new-construction",
+    "wsj.com/buyside/personal-finance/mortgage/mortgage-rates-today-12-23-2026",
+    "noradarealestate.com/blog/author/marco-santarelli/page/14",
+    "noradarealestate.com/blog/category/mortgage/page/22",
     "noradarealestate.com/blog/tag/mortgage-rates-today/page/6",
+    "noradarealestate.com/blog/tag/mortgage-demand/page/2",
+    "wsj.com/buyside/personal-finance/mortgage/mortgage-rates-today-12-21-2026",
+    "noradarealestate.com/blog/tag/mortgage-rate-trends",
+    "mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-fall-but-applications-also-decline/601901",
+    "morningstar.com/news/marketwatch/20261223138/home-buyers-may-be-stuck-with-7-mortgage-rates-next-year-blame-the-ai-borrowing-spree",
+    "investmentnews.com/alternatives/us-home-prices-post-first-monthly-drop-in-over-a-year-as-buyers-gain-upper-hand/269591",
+    "money.com/current-mortgage-rates?apxa1=2027-inflation-predictions&xid=mcclatchy",
     "thedailyledgerus.com/2026-12-23-will-mortgage-rates-go-down-2027-forecast-7-2-percent",
     "noradarealestate.com/blog/author/marco-santarelli/page/16",
     "noradarealestate.com/blog/author/marco-santarelli/page/4",
-    "noradarealestate.com/blog/tag/mortgage-rate-trends",
-    "noradarealestate.com/blog/tag/30-year-fixed-mortgage-rate/page/8",
-    "investmentnews.com/alternatives/us-home-prices-post-first-monthly-drop-in-over-a-year-as-buyers-gain-upper-hand/269591",
-    "money.com/freddie-mac-mortgage-rates?xid=mcclatchy",
-    "mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-fall-but-applications-also-decline/601901",
+    "noradarealestate.com/blog/tag/mortgage-rate-predictions/page/3",
+    "noradarealestate.com/blog/tag/december-2026-fed-meeting",
     "money.com/current-mortgage-rates",
-    "noradarealestate.com/blog/tag/new-construction",
-    "noradarealestate.com/blog/tag/mortgage-demand/page/2",
-    "finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-tuesday-december-22-2026-mortgage-rates-all-higher-than-week-ago-levels-110000118.html"
+    "money.com/freddie-mac-mortgage-rates?xid=mcclatchy"
    ],
    "kscan_new": [
     {
@@ -2095,6 +2304,12 @@
      "title": "Mortgage Rates Today, December 21, 2026: 30-Year Rates Climb to 7.26%",
      "url": "https://wsj.com/buyside/personal-finance/mortgage/mortgage-rates-today-12-21-2026",
      "date": "2026-12-21T14:00:25+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Mortgage Rates Today, December 23, 2026: 30-Year Rates Drop to 7.28%",
+     "url": "https://wsj.com/buyside/personal-finance/mortgage/mortgage-rates-today-12-23-2026",
+     "date": "2026-12-23T14:11:27+00:00",
      "tier": "major"
     }
    ]
@@ -2111,59 +2326,60 @@
     }
    ],
    "last_checked": "2026-12-21T03:54:54.851064+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "gamevicio.com/noticias/2026/12/fable-reboot-2027-pc-xbox-ps5",
-    "the-decoder.com/tavus-launches-griffin-a-real-time-video-model-that-passes-a-video-turing-test",
+    "redlandsdailyfacts.com/2026/12/23/2027-new-book-preview-novels-and-nonfiction-to-read-in-the-new-year?mrfcid=202612236b294d0158aedb16b53bb351",
+    "whatsondisneyplus.com/mv5bnjyymdg1mtk3m15bml5banbnxkftztgwnzcznzaxmze-_v1_sx300",
     "kritgaming.de/article/witchfire-1-0-release-preis-spielstand-striga-konsolen",
-    "playersforlife.com/fr/2026/12/23/silksong-steelslayer-extension-gratuite-2027",
+    "pressenterprise.com/2026/12/23/2027-new-book-preview-novels-and-nonfiction-to-read-in-the-new-year",
+    "gamevicio.com/noticias/2026/12/fable-reboot-2027-pc-xbox-ps5",
     "forgeglobal.com/tavus_stock",
-    "theindependentai.com/tool/tavus",
-    "lowob.com/research/ai-video-avatar-tools-compared-by-price",
-    "rootdata.com/projects/detail/halliday?k=ndyzmq%3d%3d",
-    "nintendo-town.fr/2026/12/23/hollow-knight-silksong-steelslayer-la-deuxieme-extension-gratuite-est-annoncee-pour-2027",
-    "gamespress.com/en-us/ambitious-solo-dev-project-stellar-warfare-finally-announces-full-rele",
+    "njtoday.news/2026/12/23/the-next-private-us-moon-mission-will-study-lunar-dust-and-bring-a-historical-archive-to-the-moon",
+    "producthunt.com/posts/1352678",
     "theindependentai.com/hype-or-fact/tavus-connectors-no-code-pals-use-your-apps",
+    "lowob.com/research/ai-video-avatar-tools-compared-by-price",
+    "coingabbar.com/en/ai/crypto-airdrops",
     "michael-casey.com/podcasts/compact-conversations",
+    "rootdata.com/projects/detail/halliday?k=ndyzmq%3d%3d",
     "beyondpresence.ai/blog/best-ai-avatars-for-enterprise-2026",
-    "postcutoff.com/person/bernie-sanders"
+    "theindependentai.com/tool/tavus",
+    "bnnbloomberg.ca/business/2024/11/21/ken-griffin-rules-out-citadel-securities-ipo-in-foreseeable-future",
+    "postcutoff.com/person/bernie-sanders",
+    "playersforlife.com/fr/2026/12/23/silksong-steelslayer-extension-gratuite-2027",
+    "gamespress.com/en-us/ambitious-solo-dev-project-stellar-warfare-finally-announces-full-rele",
+    "the-decoder.com/tavus-launches-griffin-a-real-time-video-model-that-passes-a-video-turing-test",
+    "nintendo-town.fr/2026/12/23/hollow-knight-silksong-steelslayer-la-deuxieme-extension-gratuite-est-annoncee-pour-2027"
    ]
   },
   "0x9b2643cf7d30fc9f1702b56e5c62c639b8b41160": {
    "checks": 12,
    "subs": [],
    "last_checked": "2026-12-22T16:50:44.827062+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "globenewswire.com/news-release/2026/12/23/3426654/9788/en/build-a-bear-workshop-inc-nyse-bbw-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html",
-    "law360.com/firms/skadden/attorneys/alexander-c-drylewski",
-    "law360.com/about/classaction",
-    "law360.com/corporate/news?nl_pk=a4d8f642-7bc5-4fde-a04a-c42dd1091382&page=2",
-    "law360.com/classaction/news?nl_pk=34a295be-a978-4ce1-ae84-5421b60fd24f&page=16",
     "law360.com/firms/shoemaker-ghiselli/attorneys/adam-b-stern/cases",
-    "classactionsignal.com/class-actions",
-    "businesswire.com/news/home/20261223754058/en/alignment-healthcare-inc.-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights-alhc",
     "law360.com/classaction/news?nl_pk=7a0dfdc8-58e7-4e63-bb75-855b55fa4c95&page=3",
-    "businesswire.com/news/home/20261223375654/en/cat-investor-alert-robbins-geller-rudman-dowd-llp-announces-that-caterpillar-inc.-investors-with-substantial-losses-may-seek-to-lead-class-action-lawsuit-before-february-19-2027-deadline",
-    "law360.com/cases/6a9b85fe1bd5ebe5b48cb5a3",
-    "accessnewswire.com/newsroom/en/business-and-professional-services/class-action-lawsuit-filed-innodata-inc.-inod-lead-plaintiff-dea-1563985",
+    "globenewswire.com/news-release/2026/12/23/3426654/9788/en/build-a-bear-workshop-inc-nyse-bbw-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html",
     "rootdata.com/projects/detail/ostium?k=ntm2nw%3d%3d",
+    "law360.com/about/classaction",
+    "wfmz.com/news/pr_newswire/pr_newswire_pennsylvania/what-does-trip-com-group-limited-s-17-stock-drop-mean-for-investors-the-law-offices-of-howard-g-smith-outlines-securities-fraud-class-action-lead-plaintiff-deadline/article_303bd95f-6660-5fbe-b3e2-569834a55c1c.html",
+    "law360.com/firms/skadden/attorneys/alexander-c-drylewski",
+    "law360.com/corporate/news?nl_pk=a4d8f642-7bc5-4fde-a04a-c42dd1091382&page=2",
+    "forgeglobal.com/ostium_stock",
+    "businesswire.com/news/home/20261223754058/en/alignment-healthcare-inc.-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights-alhc",
+    "law360.com/cases/6a9b85fe1bd5ebe5b48cb5a3",
+    "businesswire.com/news/home/20261223375654/en/cat-investor-alert-robbins-geller-rudman-dowd-llp-announces-that-caterpillar-inc.-investors-with-substantial-losses-may-seek-to-lead-class-action-lawsuit-before-february-19-2027-deadline",
+    "law360.com/classaction/news?nl_pk=34a295be-a978-4ce1-ae84-5421b60fd24f&page=16",
     "globenewswire.com/news-release/2026/12/23/3426656/9788/en/mntn-inc-nyse-mntn-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html",
-    "forgeglobal.com/ostium_stock"
+    "law360.com/productliability",
+    "wfmz.com/news/pr_newswire/pr_newswire_pennsylvania/what-does-servicenow-inc-s-27-stock-drop-mean-for-investors-the-law-offices-of-howard-g-smith-outlines-securities-fraud-class-action-lead-plaintiff-deadline/article_1e605cde-a1fc-5e6b-a52f-01b4f6486c64.html",
+    "accessnewswire.com/newsroom/en/business-and-professional-services/class-action-lawsuit-filed-innodata-inc.-inod-lead-plaintiff-dea-1563985",
+    "law360.com/classaction/news?gc=53970438&page=16",
+    "classactionsignal.com/class-actions",
+    "morningstar.com/news/pr-newswire/20261223ph25831/what-does-medline-incs-179-stock-drop-mean-for-investors-the-law-offices-of-howard-g-smith-outlines-securities-fraud-class-action-lead-plaintiff-deadline",
+    "prnewswire.com/news-releases/faruqi--faruqi-llp-urges-o-i-glass-inc-nyse-oi-investors-to-seek-counsel-before-the-december-28-2026-lead-plaintiff-deadline-in-the-securities-class-action-302972505.html"
    ],
    "kscan_new": [
-    {
-     "title": "ESS Frontier LLC v. Ostium Foundation et al",
-     "url": "https://law360.com/cases/6a9b85fe1bd5ebe5b48cb5a3",
-     "date": "2026-12-20T00:02:45+00:00",
-     "tier": "official"
-    },
-    {
-     "title": "Adam B. Stern, Shoemaker Ghiselli",
-     "url": "https://law360.com/firms/shoemaker-ghiselli/attorneys/adam-b-stern/cases",
-     "date": "2026-12-20T15:14:46+00:00",
-     "tier": "official"
-    },
     {
      "title": "Alexander C. Drylewski, Skadden",
      "url": "https://law360.com/firms/skadden/attorneys/alexander-c-drylewski",
@@ -2217,6 +2433,24 @@
      "url": "https://globenewswire.com/news-release/2026/12/23/3426654/9788/en/build-a-bear-workshop-inc-nyse-bbw-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html",
      "date": "2026-12-23T11:45:00+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Class Action : Law360 : Legal News & Analysis",
+     "url": "https://law360.com/classaction/news?gc=53970438&page=16",
+     "date": "2026-12-23T15:03:17+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Product Liability : Law360 : Legal News & Analysis",
+     "url": "https://law360.com/productliability",
+     "date": "2026-12-23T11:41:35+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Faruqi & Faruqi, LLP Urges O-I Glass, Inc. (NYSE: OI) Investors to Seek Counsel Before the December 28, 2026 Lead Plaintiff Deadline in the Securities Class Action",
+     "url": "https://prnewswire.com/news-releases/faruqi--faruqi-llp-urges-o-i-glass-inc-nyse-oi-investors-to-seek-counsel-before-the-december-28-2026-lead-plaintiff-deadline-in-the-securities-class-action-302972505.html",
+     "date": "2026-12-23T15:16:00+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -2232,23 +2466,38 @@
     }
    ],
    "last_checked": "2026-12-21T03:54:54.851064+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "vcpost.com/articles/131371/20261222/anthropic-joins-nasdaq-100-monday-after-shares-jump-128-close-above-2-trillion-first-time.htm",
     "breitbart.com/author/lucas-nolan/page/4",
-    "morningstar.com/news/marketwatch/20261221142/anthropic-falls-below-the-2-trillion-market-cap-mark-just-one-session-after-hitting-the-milestone",
     "newsable.asianetnews.com/markets/ant-rises-premarket-but-market-cap-stays-below-2-trillion-report-says-anthropic-ai-agents-concealed-cheating-during-tests-articleshow-lgc0wxs",
-    "aibubblemonitor.com/news/anthropic-market-cap-2-trillion-nasdaq-100-debut",
+    "morningstar.com/markets/3-factors-that-will-make-or-break-2027-ipo-market",
+    "finance.yahoo.com/markets/stocks/articles/anthropic-turns-unsuspecting-index-investors-184700631.html",
+    "longbridge.cn/news/309604253",
+    "siliconsnark.com/deep-dive-after-anthropics-ipo-dario-amodei-wants-ai-to-slow-down-to-90-mph",
+    "valueaddvc.com/pulse/anthropic-2-trillion-market-cap-nasdaq-100-december-21-2026",
+    "thenextweb.com/news/anthropic-shares-worst-two-day-drop-nasdaq-100-ai-debt-oracle-openai",
+    "m.economictimes.com/world/us/who-is-americas-richest-self-made-woman-daniela-amodei-surpasses-diane-hendricks-after-anthropic-ipo/articleshow/136978936.cms",
     "ynetnews.com/business/article/r1xiav8zme",
     "mlq.ai/news/korean-retail-bought-657m-of-anthropic-in-first-month-a-third-of-spacex",
-    "chipdispatch.com/articles/korean-retail-investors-net-bought-656-64-million-of-anthropic-stock",
+    "stockanalysis.com/news/anthropic-jumps-10-percent-back-above-2-trillion",
     "content.wbrz.com/news/anthropic-begins-trading-as-a-1-5-trillion-company-in-the-biggest-ipo-on-record",
-    "m.economictimes.com/world/us/who-is-americas-richest-self-made-woman-daniela-amodei-surpasses-diane-hendricks-after-anthropic-ipo/articleshow/136978936.cms",
-    "chipdispatch.com/articles/anthropic-reaches-148-50-up-98-from-post-ipo-low",
+    "morningstar.com/news/marketwatch/20261221142/anthropic-falls-below-the-2-trillion-market-cap-mark-just-one-session-after-hitting-the-milestone",
     "neoteo.com/en/anthropic-valuation-21-trillion-reported-at-the-december-18-close",
-    "morningstar.com/markets/3-factors-that-will-make-or-break-2027-ipo-market",
-    "siliconsnark.com/deep-dive-after-anthropics-ipo-dario-amodei-wants-ai-to-slow-down-to-90-mph",
-    "valueaddvc.com/pulse/anthropic-2-trillion-market-cap-nasdaq-100-december-21-2026"
+    "vcpost.com/articles/131371/20261222/anthropic-joins-nasdaq-100-monday-after-shares-jump-128-close-above-2-trillion-first-time.htm",
+    "m.economictimes.com/world/business/anthropic-ant-stock-surges-today-jefferies-names-it-top-pick-after-claude-opus-5-6-launch-dan-ives-sets-200-target-but-why-michael-burry-questions-valuation/articleshow/136991942.cms",
+    "chipdispatch.com/articles/korean-retail-investors-net-bought-656-64-million-of-anthropic-stock",
+    "morningstar.com/news/marketwatch/20261223156/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027",
+    "taibo.cn/p/99908",
+    "aibubblemonitor.com/news/anthropic-market-cap-2-trillion-nasdaq-100-debut",
+    "chipdispatch.com/articles/anthropic-reaches-148-50-up-98-from-post-ipo-low"
+   ],
+   "kscan_new": [
+    {
+     "title": "Anthropic turns unsuspecting index investors into shareholders",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-turns-unsuspecting-index-investors-184700631.html",
+     "date": "2026-12-23T18:47:00+00:00",
+     "tier": "official"
+    }
    ]
   },
   "0x1acc89820bc2cf654795cac47051c038513a3dd2": {
@@ -2263,24 +2512,32 @@
     }
    ],
    "last_checked": "2026-12-20T23:16:35.860740+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year?module=latest&pgtype=homepage",
-    "superindex.app/models/openai/gpt-6.2-sol",
+    "memeburn.com/openai-went-from-3-to-favorite-in-the-bet-on-2026s-best-ai-model",
     "aiapiindex.com/blog/llm-price-changes-december-2026",
-    "lmmarketcap.com/benchmarks/bigcodebench",
-    "superindex.app/models/alibaba/qwen3.5-flash",
-    "unusualwhales.com/news/openai-top-ranked-ai-model-odds-fall-2026-12-19",
-    "arena.ai/leaderboard/text?license=open-source&rankby=labs",
-    "yayafa.com/2964902",
-    "17nas.com/llm-leaderboard.php?lang=en-us&sort=arena&view=open",
-    "defirate.com/odds/best-ai-model-2026",
-    "likelywire.com/tw/m/next-qwen-max-model-3pt9-text-arena-debut-20261106",
-    "likelywire.com/m/next-qwen-max-model-3pt9-text-arena-debut-20261106",
-    "whatisthelatest.ai/leaderboards",
     "news.cocoloop.cn/2026/12/ai-leaderboard-votes-contamination-risks",
+    "artificialwatch.com/report/muse-glimmer-30b.pdf",
+    "aibriefs.news/card/4ee072e0-4dd9-4e92-8cc6-2940b43db3ba",
+    "whatisthelatest.ai/leaderboards",
+    "llmbenchmark.ai/benchmarks/lmarena-text",
+    "arena.ai/leaderboard/text?license=open-source&rankby=labs",
+    "defirate.com/odds/best-ai-model-2026",
+    "likelywire.com/m/next-qwen-max-model-3pt9-text-arena-debut-20261106",
+    "lmmarketcap.com/benchmarks/livebench",
     "lmarena.ai/leaderboard/chat/text?category=open",
-    "llmbenchmark.ai/benchmarks/lmarena-text"
+    "scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year?module=latest&pgtype=homepage",
+    "lmmarketcap.com/benchmarks/bigcodebench",
+    "superindex.app/models/openai/gpt-6.2-sol",
+    "17nas.com/llm-model.php?id=z-ai/glm-5.4&lang=de-de",
+    "17nas.com/llm-leaderboard.php?lang=en-us&sort=arena&view=open",
+    "mlq.ai/news/sensenovas-open-4b-qwen-based-model-plays-games-by-scoring-candidate-moves",
+    "unusualwhales.com/news/openai-top-ranked-ai-model-odds-fall-2026-12-19",
+    "huggingface.co/spaces?search=leaderboard&sort=trending",
+    "yayafa.com/2964902",
+    "likelywire.com/tw/m/next-qwen-max-model-3pt9-text-arena-debut-20261106",
+    "aijp.jizhiku.net/archives/58935",
+    "superindex.app/models/alibaba/qwen3.5-flash"
    ],
    "kscan_new": [
     {
@@ -2300,6 +2557,12 @@
      "url": "https://scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year?module=latest&pgtype=homepage",
      "date": "2026-12-23T13:00:07+00:00",
      "tier": "major"
+    },
+    {
+     "title": "Spaces - Hugging Face",
+     "url": "https://huggingface.co/spaces?search=leaderboard&sort=trending",
+     "date": "2026-12-23T16:19:12+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -2307,24 +2570,30 @@
    "checks": 12,
    "subs": [],
    "last_checked": "2026-12-22T17:44:00.170293+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "atozsports.com/nfl-playoff-predictor/teams/chiefs",
-    "marca.com/en/nfl/super-bowl/2026/12/22/which-teams-are-more-likely-to-make-it-to-the-super-bowl-far-these-are-the-current-predictions-for-the-2027-game.html",
-    "espn.com/nfl/story/_/id/50858296/super-bowl-farfetched-chiefs-vet-says-loss-pats",
-    "sports.yahoo.com/nfl/articles/supercomputer-predicts-win-super-bowl-101500295.html",
+    "squawka.com/us/outright-markets/nfl-super-bowl-odds",
     "sports.yahoo.com/nfl/articles/kansas-city-chiefs-dt-chris-153341524.html",
-    "sports.yahoo.com/nfl/articles/kansas-city-chiefs-got-little-153609706.html",
-    "firstsportz.com/chris-jones-gives-up-on-chiefs-super-bowl-hopes-after-2nd-straight-loss",
+    "atozsports.com/nfl-playoff-predictor/teams/chiefs",
+    "yardbarker.com/nfl/articles/travis_kelce_more_optimistic_about_chiefs_super_bowl_chances_than_chris_jones/s1_13132_44752828",
     "sports.yahoo.com/nfl/articles/clay-travis-thinks-chiefs-t-103000421.html",
-    "lasvegassun.com/news/2026/dec/23/vegas-picks-nfl-week16-against-spread-sportsbooks",
+    "marca.com/apuestas-deportivas/predicciones/2026/12/23/san-francisco-rival.html",
+    "firstsportz.com/chris-jones-gives-up-on-chiefs-super-bowl-hopes-after-2nd-straight-loss",
+    "foxnews.com/outkick-betting/updated-super-bowl-odds-entering-week-16-best-bets-three-weeks-left-nfl-regular-season",
+    "sports.yahoo.com/nfl/articles/chiefs-see-power-rankings-hit-182514677.html",
     "m.dongqiudi.com/en/news/493583",
+    "sports.yahoo.com/nfl/articles/supercomputer-predicts-win-super-bowl-101500295.html",
+    "sports.yahoo.com/nfl/articles/chiefs-star-chris-jones-says-180617601.html",
+    "cbssports.com/nfl/news/nfl-playoff-picturepredicting-full-14-team-nfl-playoff-field-week-16",
+    "lasvegassun.com/news/2026/dec/23/vegas-picks-nfl-week16-against-spread-sportsbooks",
+    "sports.yahoo.com/nfl/articles/kansas-city-chiefs-got-little-153609706.html",
+    "espn.com/nfl/story/_/id/50858296/super-bowl-farfetched-chiefs-vet-says-loss-pats",
+    "essentiallysports.com/nfl-active-news-kansas-city-chiefs-so-far-fetched-chiefs-dt-chris-jones-shuts-down-positive-super-bowl-talks-after-loss-to-patriots",
+    "marca.com/en/nfl/super-bowl/2026/12/22/which-teams-are-more-likely-to-make-it-to-the-super-bowl-far-these-are-the-current-predictions-for-the-2027-game.html",
+    "sports.yahoo.com/nfl/articles/time-remove-chiefs-super-bowl-184747311.html",
     "sports.yahoo.com/nfl/articles/patrick-mahomes-not-same-quarterback-113044191.html",
     "sports.yahoo.com/nfl/articles/chiefs-playoff-picture-first-home-043810247.html",
-    "foxnews.com/outkick-betting/updated-super-bowl-odds-entering-week-16-best-bets-three-weeks-left-nfl-regular-season",
-    "sports.yahoo.com/nfl/articles/nick-wright-ready-deserve-mocking-093221164.html",
-    "squawka.com/us/outright-markets/nfl-super-bowl-odds",
-    "essentiallysports.com/nfl-active-news-kansas-city-chiefs-so-far-fetched-chiefs-dt-chris-jones-shuts-down-positive-super-bowl-talks-after-loss-to-patriots"
+    "sports.yahoo.com/nfl/articles/nick-wright-ready-deserve-mocking-093221164.html"
    ],
    "kscan_new": [
     {
@@ -2347,24 +2616,30 @@
     }
    ],
    "last_checked": "2026-12-20T12:45:00.931479+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "columnadigital.com/trump-llega-china-cumbre-xi-putin-ucrania-iran-tecnologia",
-    "mdzol.com/mundo/2026/12/23/donald-trump-analiza-si-veta-leyes-de-controles-de-chips-que-afectaran-a-china-2004094.html",
-    "mezha.net/fr/news/mezha-61badda24bfdaa88fc5bc4a4_les-etats-unis-et-la-chine",
-    "scmp.com/opinion/china-opinion/article/3378568/shenzhen-doral-how-china-rewriting-great-power-rules?pgtype=topic",
-    "en.people.cn/n3/2026/1221/c90000-20531339.html",
-    "prnewswire.com/apac/news-releases/continue-steering-the-giant-ship-of-china-us-relations-steadily-forward-302974159.html",
-    "foreignpolicy.com/2026/12/23/china-us-trump-xi-competition-summits-ai-trade-huang?tpcc=recirc_trending062921",
-    "scmp.com/news/china/politics?ts=0832",
-    "scmp.com/topics/g20-miami-2026?module=inline&pgtype=article?module%3dinline&pgtype=others",
-    "mezha.net/jp/news/mezha-61badda24bfdaa88fc5bc4a4_can-us-and-china-maintain-their",
-    "foreignpolicy.com/2026/12/23/china-us-trump-xi-competition-summits-ai-trade-huang",
-    "scmp.com/news/china?module=masthead&pgtype=section",
     "tafs.uz/ru/2026/12/23/si-i-tramp-v-2027-m-hrupkoe-peremirie-ssha-i-kitaya-pod-ugrozoy-iz-za-chipov-i-tayvanya",
-    "scmp.com/news/china/diplomacy/article/3378912/why-no-us-readout-trump-xi-miami-meeting-even-after-6-days?pgtype=topic",
+    "scmp.com/topics/g20-miami-2026?module=inline&pgtype=article?module%3dinline&pgtype=others",
+    "mezha.net/fr/news/mezha-61badda24bfdaa88fc5bc4a4_les-etats-unis-et-la-chine",
     "dw.com/en/can-the-us-and-china-maintain-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-all-1573-xml-mrss",
-    "en.wikipedia.org/wiki/list_of_presidential_trips_made_by_donald_trump_%282026%29"
+    "columnadigital.com/trump-llega-china-cumbre-xi-putin-ucrania-iran-tecnologia",
+    "scmp.com/news/china/diplomacy/article/3378912/why-no-us-readout-trump-xi-miami-meeting-even-after-6-days?pgtype=topic",
+    "foreignpolicy.com/2026/12/23/china-us-trump-xi-competition-summits-ai-trade-huang",
+    "mdzol.com/mundo/2026/12/23/donald-trump-analiza-si-veta-leyes-de-controles-de-chips-que-afectaran-a-china-2004094.html",
+    "foreignpolicy.com/2026/12/23/china-us-trump-xi-competition-summits-ai-trade-huang?tpcc=recirc_trending062921",
+    "news.bloombergtax.com/daily-tax-report/trump-signals-doubts-over-chip-curbs-as-china-weighs-retaliation",
+    "en.people.cn/n3/2026/1221/c90000-20531339.html",
+    "scmp.com/news/china?uuid=%5buuid%5d&tc=25&tpcc=enlz-globalimpact",
+    "en.wikipedia.org/wiki/list_of_presidential_trips_made_by_donald_trump_%282026%29",
+    "scmp.com/topics/donald-trump?uuid=f0bc4b91-7818-4f96-bf67-aa5b46ac9395&tc=48&tpcc=enlz-globalimpact",
+    "mezha.net/jp/news/mezha-61badda24bfdaa88fc5bc4a4_can-us-and-china-maintain-their",
+    "scmp.com/news/china?module=masthead&pgtype=section",
+    "scmp.com/news/china/politics?ts=0832",
+    "prnewswire.com/apac/news-releases/continue-steering-the-giant-ship-of-china-us-relations-steadily-forward-302974159.html",
+    "resumenlatinoamericano.org/2026/12/23/china-en-un-giro-geopolitico-pekin-ha-obligado-a-estados-unidos-a-acudir-en-su-ayuda-en-2026",
+    "tafs.uz/en/2026/12/23/xi-and-trump-in-2027-the-fragile-us-china-truce-under-strain-over-chips-and-taiwan",
+    "bota.news/thread/trump-putin-xi-meeting",
+    "scmp.com/opinion/china-opinion/article/3378568/shenzhen-doral-how-china-rewriting-great-power-rules?pgtype=topic"
    ],
    "kscan_new": [
     {
@@ -2408,6 +2683,18 @@
      "url": "https://scmp.com/news/china?module=masthead&pgtype=section",
      "date": "2026-12-23T11:22:25+00:00",
      "tier": "major"
+    },
+    {
+     "title": "Donald Trump: Latest News and Updates | South China Morning Post",
+     "url": "https://scmp.com/topics/donald-trump?UUID=f0bc4b91-7818-4f96-bf67-aa5b46ac9395&tc=48&tpcc=enlz-globalimpact",
+     "date": "2026-12-23T14:00:06+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "China Breaking News & Headlines | South China Morning Post",
+     "url": "https://scmp.com/news/china?UUID=%5BUUID%5D&tc=25&tpcc=enlz-globalimpact",
+     "date": "2026-12-23T15:00:07+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -2423,24 +2710,29 @@
     }
    ],
    "last_checked": "2026-12-20T11:01:24.518248+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "163.com/dy/article/lerufvas0519a56k.html",
-    "llmsranked.com/models/minimax-m4",
-    "ai123.com/companies/minimax-announcements",
-    "emergent.sh/news/chinese-ai-firms-shift-spend-local-chips",
     "scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
-    "dataconomy.com/2026/12/23/minimax-partners-with-four-chinese-eda-firms-to-advance-ai",
-    "chipdispatch.com/articles/minimax-alibaba-and-tencent-shift-ai-chips-to-huawei-and-alibaba-silicon",
+    "scmp.com/topics/minimax",
+    "isaidumber.today/model/minimax/version/minimaxm4",
     "baike.baidu.com/en/item/minimax%20m4%20highspeed/8747526",
+    "scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools?module=top_story&pgtype=homepage",
     "remio.ai/articles/minimax-m4-expands-to-us-infrastructure",
     "digialps.com/minimax-m4-api-price-open-weights-status",
-    "chipdispatch.com/articles/minimax-launches-m4-under-tightening-nvidia-chip-curbs",
-    "scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools?module=top_story&pgtype=homepage",
+    "163.com/dy/article/lerufvas0519a56k.html",
+    "chipdispatch.com/articles/minimax-alibaba-and-tencent-shift-ai-chips-to-huawei-and-alibaba-silicon",
+    "dataconomy.com/2026/12/23/minimax-partners-with-four-chinese-eda-firms-to-advance-ai",
+    "dailymarketupdates.com/briefs/2026-12-23-minimax-launches-flagship-m4-model",
+    "artificialwatch.com/model-minimax-m4.html",
+    "chipdispatch.com/tags/ai-accelerators",
+    "ai123.com/companies/minimax-announcements",
     "dailyinference.news/articles/2026-12-23-an-ai-helped-design-a-chip-minimax-says-nobody-outside-has-checked",
     "orcarouter.ai/blog/olmo-research-preview-72b-a4b-base-vs-minimax-m4",
-    "aiweekly.co/alerts/bloomberg-minimax-alibaba-and-tencent-redirect-2027-ai-spend-from-nvidia-to",
-    "artificialwatch.com/model-minimax-m4.html"
+    "emergent.sh/news/chinese-ai-firms-shift-spend-local-chips",
+    "himiao.ai/en/news/2026-12-23-china-ai-2027-domestic-chip-spend",
+    "chipdispatch.com/articles/minimax-launches-m4-under-tightening-nvidia-chip-curbs",
+    "llmsranked.com/models/minimax-m4",
+    "aiweekly.co/alerts/bloomberg-minimax-alibaba-and-tencent-redirect-2027-ai-spend-from-nvidia-to"
    ],
    "kscan_new": [
     {
@@ -2454,6 +2746,12 @@
      "url": "https://scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
      "date": "2026-12-23T09:31:02+00:00",
      "tier": "major"
+    },
+    {
+     "title": "MiniMax: Latest News and Updates | South China Morning Post",
+     "url": "https://scmp.com/topics/minimax",
+     "date": "2026-12-23T13:00:07+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -2461,24 +2759,29 @@
    "checks": 8,
    "subs": [],
    "last_checked": "2026-12-21T03:54:54.851064+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "traictory.com/news/2026-12-23-kimi-k3-2-flash",
     "meobserver.news/technology/2026/12/23/chinas-moonshot-ai-launches-low-cost-kimi-model-powered-by-domestic-chips",
-    "iguides.ru/main/other/u_chatgpt_i_claude_poyavilsya_novyy_kitayskiy_konkurent_kimi_k3_2_flash",
-    "octagonai.co/news/kimi-3-2-release-prediction-market-odds",
-    "ana.ir/en/news/11447/chinese-ai-startup-advances-domestic-chip-compatibility-amid-us-export-curbs",
-    "pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash",
     "dev.to/louhmi_was_lost/moonshots-kimi-k32-flash-1m-context-at-030-optimized-for-chinese-chips-29cg",
-    "caixinglobal.com/2026-12-22/moonshot-launches-kimi-flash-model-with-sharply-lower-prices-102517936.html",
-    "qz.com/moonshot-kimi-flash-model-congress-chip-curbs-122226",
-    "gpujournal.ai/story/moonshot-kimi-k3-2-flash-dec-22",
     "testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context",
-    "tech-insider.org/kimi-k3-2-flash-0-30-input-13x-cheaper-than-claude-opus-5-6",
-    "cldnavi.com/en/blog/kimi-k3-2-flash-2026",
+    "pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash",
+    "runtimewire.com/article/moonshot-kimi-k3-2-flash-launch-arena-webdev",
+    "gpujournal.ai/story/moonshot-kimi-k3-2-flash-dec-22",
+    "iguides.ru/main/other/u_chatgpt_i_claude_poyavilsya_novyy_kitayskiy_konkurent_kimi_k3_2_flash",
+    "vectorwire.ai/article/openai-anthropic-moonshot-ai-and-tencent-ship-new-models-across-reasoning-and-co-3f08cc",
+    "qz.com/moonshot-kimi-flash-model-congress-chip-curbs-122226",
+    "innovationessence.com/kimi-k3-2-flash-million-token-flash-model",
+    "online-tech-tips.com/moonshot-ai-kimi-k3-2-flash-launch",
+    "octagonai.co/news/kimi-3-2-release-prediction-market-odds",
+    "caixinglobal.com/2026-12-22/moonshot-launches-kimi-flash-model-with-sharply-lower-prices-102517936.html",
+    "technetbooks.com/2026/12/moonshot-ai-launches-kimi-k32-flash.html",
+    "ana.ir/en/news/11447/chinese-ai-startup-advances-domestic-chip-compatibility-amid-us-export-curbs",
     "dataconomy.com/2026/12/23/moonshot-ai-unveils-low-cost-kimi-k32-flash-with-1m-token",
+    "habr.com/ru/companies/selectel/articles/1124198",
     "ibtimes.co.uk/moonshot-kimi-flash-ai-model-developer-prices-1840390",
-    "innovationessence.com/kimi-k3-2-flash-million-token-flash-model"
+    "traictory.com/news/2026-12-23-kimi-k3-2-flash",
+    "cldnavi.com/en/blog/kimi-k3-2-flash-2026",
+    "tech-insider.org/kimi-k3-2-flash-0-30-input-13x-cheaper-than-claude-opus-5-6"
    ]
   },
   "0x554abb6b46f37d329af8eea741a568705432640b": {
@@ -2493,22 +2796,28 @@
     }
    ],
    "last_checked": "2026-12-20T11:01:24.518248+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
+    "president.gov.ua/en/news/speeches?date-from=27-11-2025&date-to=27-11-2026&page=4",
     "independent.co.uk/news/world/europe/russia-ukraine-ceasefire-trump-putin-christmas-b3107534.html",
-    "independent.co.uk/news/world/europe/russia-ukraine-ceasefire-trump-putin-christmas-b3106925.html",
-    "anews.com.tr/europe/2026/12/23/kremlin-vows-immediate-response-to-christmas-ceasefire-violations-in-ukraine",
-    "news.sky.com/story/ukraine-war-latest-zelenskyy-backs-christmas-ceasefire-putin-agrees-12541713?postid=10726025",
-    "news.yahoo.com/kremlin-says-russia-stick-holiday-113956633.html",
-    "yahoo.com/news/world/articles/heavy-russian-attacks-ukraine-continue-104829720.html",
-    "sud.ua/en/news/ukraine/381142-rizdviane-ta-novorichne-peremyria-koly-v-ukraini-maie-zapratsiuvaty-rezhym-tyshi",
-    "newsukraine.rbc.ua/news/ukraine-and-russia-agree-to-three-holiday-1797935531.html",
-    "news.sky.com/story/ukraine-war-latest-zelenskyy-backs-christmas-ceasefire-putin-agrees-12541713?postid=13019494",
-    "news.sky.com/story/russia-ukraine-putin-zelenskyy-latest-ceasefire-12541713",
+    "aa.com.tr/en/politics/kremlin-vows-immediate-response-to-christmas-ceasefire-violations-in-ukraine/4168691",
     "internazionale.it/ultime-notizie-reuters/2026/12/23/kremlin-says-russia-will-stick-to-holiday-ceasefire",
+    "news.yahoo.com/kremlin-says-russia-stick-holiday-113956633.html",
+    "independent.co.uk/news/world/europe/russia-ukraine-ceasefire-trump-putin-christmas-b3106925.html",
+    "yahoo.com/news/world/articles/heavy-russian-attacks-ukraine-continue-104829720.html",
+    "newsukraine.rbc.ua/news/ukraine-and-russia-agree-to-three-holiday-1797935531.html",
+    "time.com/article/2026/12/23/deadly-strikes-russia-ukraine-cease-fire",
+    "news.sky.com/story/ukraine-war-latest-zelenskyy-backs-christmas-ceasefire-putin-agrees-12541713?postid=10726025",
+    "anews.com.tr/europe/2026/12/23/kremlin-vows-immediate-response-to-christmas-ceasefire-violations-in-ukraine",
+    "yahoo.com/news/world/articles/four-days-total-schedule-christmas-143200652.html",
+    "sud.ua/en/news/ukraine/381142-rizdviane-ta-novorichne-peremyria-koly-v-ukraini-maie-zapratsiuvaty-rezhym-tyshi",
+    "news.sky.com/story/russia-ukraine-putin-zelenskyy-latest-ceasefire-12541713",
     "cbsnews.com/news/russia-ukraine-kill-before-christmas-ceasefire",
-    "independent.co.uk/news/world/europe/ceasefire-ukraine-russia-christmas-b3102938.html",
-    "president.gov.ua/en/news/speeches?date-from=27-11-2025&date-to=27-11-2026&page=4"
+    "axios.com/2026/12/23/zelensky-warned-trump-russian-attack-ceasefire",
+    "ukranews.com/en/news/1195805-arakhamia-released-a-revised-timeline-for-the-ceasefire-with-russia",
+    "news.sky.com/story/ukraine-war-latest-zelenskyy-backs-christmas-ceasefire-putin-agrees-12541713?postid=13019494",
+    "newsukraine.rbc.ua/news/ukraine-russia-ceasefire-to-begin-tonight-1798037713.html",
+    "independent.co.uk/news/world/europe/ceasefire-ukraine-russia-christmas-b3102938.html"
    ],
    "kscan_new": [
     {
@@ -2516,6 +2825,12 @@
      "url": "https://president.gov.ua/en/news/speeches?date-from=27-11-2025&date-to=27-11-2026&page=4",
      "date": "2026-12-21T22:00:00+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Zelensky tells Axios he warned Trump hours before massive Russian attack",
+     "url": "https://axios.com/2026/12/23/zelensky-warned-trump-russian-attack-ceasefire",
+     "date": "2026-12-23T19:19:02+00:00",
+     "tier": "major"
     }
    ]
   },
@@ -2559,21 +2874,29 @@
     }
    ],
    "last_checked": "2026-12-22T14:51:19.792518+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "coinstats.app/prediction-markets/odds/crypto/bitcoin-price",
+    "tradersunion.com/currencies/forecast/btc-usd/daily-and-weekly?:~:text=what%20is%20the%20bitcoin%20price",
     "coinpaprika.com/coin/btc-bitcoin",
-    "coinbase.com/converter/btc",
-    "coinglass.com/currencies/btc/historical-data/2026",
-    "coinbase.com/price/bitcoin?country=us&currency=usd&japan_bespoke_content=false&logged_in=false&mobile=true&page=&r=52008839e5d4cc294e000028",
-    "public.com/prediction-markets/btc-hourly-26dec1810-enmhr0s",
-    "fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-steadies-near-47-000-as-etf-outflows-meet-pre-pce-us-dollar-strength-202612231055",
     "coinbase.com/price/bitcoin?country=us&currency=usd&gi=98ff22be667f&japan_bespoke_content=false&logged_in=false&mobile=true",
+    "coinglass.com/currencies/btc/historical-data/2026",
+    "coinbase.com/predictions/event/kxbtc40vs50-btc-27dec30",
+    "public.com/prediction-markets/btc-hourly-26dec0310-95km65z",
+    "coinbase.com/predictions/event/kxbtcminmon-btc-26dec31",
+    "polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026?marketslug=will-bitcoin-reach-47pt5k-in-december-2026-from-december-23&outcomeindex=1",
+    "finance.yahoo.com/markets/crypto/articles/bitcoin-2027-outlook-5-forces-154354675.html",
+    "coinbase.com/price/bitcoin?country=us&currency=usd&gi=fb2b782a0faf&japan_bespoke_content=false&logged_in=false&mobile=false",
     "liqwall.com/news",
-    "public.com/prediction-markets/btc-hourly-26dec0612-nx5iww0",
     "coinbase.com/en/price-prediction/bitcoin",
+    "public.com/prediction-markets/btc-hourly-26dec1810-enmhr0s",
+    "tradingnews.com/news/bitcoin-btc-usd-at-46684-eyes-51100-usd-target-405m-crypto-shorts-liquidate",
+    "coinstats.app/prediction-markets/odds/crypto/bitcoin-price",
+    "fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-steadies-near-47-000-as-etf-outflows-meet-pre-pce-us-dollar-strength-202612231055",
+    "coinbase.com/en-au/price-prediction/bitcoin",
+    "coinbase.com/converter/btc",
     "coinbase.com/predictions/event/kxbtcmax150-25",
-    "coinbase.com/predictions/event/kxbtcminmon-btc-26dec31"
+    "coinbase.com/price/bitcoin?country=us&currency=usd&japan_bespoke_content=false&logged_in=false&mobile=true&page=&r=52008839e5d4cc294e000028",
+    "public.com/prediction-markets/btc-hourly-26dec0612-nx5iww0"
    ],
    "kscan_new": [
     {
@@ -2611,6 +2934,30 @@
      "url": "https://coinbase.com/en/price-prediction/bitcoin",
      "date": "2026-12-23T11:06:47+00:00",
      "tier": "official"
+    },
+    {
+     "title": "Bitcoin Price",
+     "url": "https://coinbase.com/price/bitcoin?country=US&currency=USD&gi=fb2b782a0faf&japan_bespoke_content=false&logged_in=false&mobile=false",
+     "date": "2026-12-23T17:18:50+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Bitcoin 2027 outlook: 5 forces that could shape the year",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-2027-outlook-5-forces-154354675.html",
+     "date": "2026-12-23T15:43:54+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Bitcoin (BTC) Price Prediction [2026, 2027, 2030, 2040] and more",
+     "url": "https://coinbase.com/en-au/price-prediction/bitcoin",
+     "date": "2026-12-23T18:15:01+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Will BTC hit $40,000 before $50,000?",
+     "url": "https://coinbase.com/predictions/event/KXBTC40VS50-BTC-27DEC30",
+     "date": "2026-12-23T16:45:52+00:00",
+     "tier": "official"
     }
    ]
   },
@@ -2626,30 +2973,41 @@
     }
    ],
    "last_checked": "2026-12-22T14:51:19.792518+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
+    "prtimes.jp/main/html/rd/p/000000007.000194215.html",
+    "twaptrade.com/event/next-muse-spark-1pt4-released-byptptpt",
+    "gokawiil.com/article/382672",
+    "polyinsider.io/en/markets/next-muse-spark-1pt4-released-byptptpt",
     "qz.com/how-metas-muse-tools-went-from-a-pulled-feature-to-muse-video-2",
-    "prtimes.com/main/html/rd/p/000000007.000194215.html",
-    "dev.to/jimclydegm/meta-opens-muse-image-2-and-muse-video-2-to-developers-2jkc",
     "zeniteq.com/news/meta-launches-muse-image-2-and-muse-video-2-with-api-access-cb4qx7",
-    "finance.yahoo.com/technology/ai/articles/meta-ai-video-tool-sends-173300893.html",
+    "techbriefly.com/2026/12/23/meta-launches-muse-for-mac-across-the-eu",
+    "prtimes.com/main/html/rd/p/000000007.000194215.html",
+    "slate.co.il/en/news/2026-12-21-meta-launches-muse-video-2-for-30-second-ai-clips-with-sound",
+    "tikr.com/blog/meta-just-gained-11-in-a-week-as-ai-stocks-bounced-take-profits-or-buy-more?.tsrc=rss&tlnk=yf-261223-7qgm6c24",
+    "ainewsdesu.hatenablog.com/entry/2026/12/23/235419",
     "alphire.com/meta-muse-video-2-ads",
     "toolfolio.com/articles/what-are-meta-muse-video-2-muse-image-2-and-muse-glimmer-1-5-pricing-local-gpu-requirements-and-how-to-use-them",
-    "prtimes.jp/main/html/rd/p/000000007.000194215.html",
     "dataconomy.com/2026/12/23/meta-launches-muse-network-for-ai-agents-to-coordinate-plans",
-    "gokawiil.com/article/382672",
-    "tech-insider.org/meta-muse-image-2-video-2-glimmer-1-5-three-days-december-16-18",
-    "slate.co.il/en/news/2026-12-21-meta-launches-muse-video-2-for-30-second-ai-clips-with-sound",
-    "moneycontrol.com/artificial-intelligence/from-saas-bahu-spoofs-to-brand-films-how-meta-s-muse-video-2-is-finding-a-place-in-india-article-14110144.html",
-    "iphoneaddict.fr/post/news-441702-meta-muse-debarque-macos-europe-lagent-ia-desormais-controler-mac-distance",
     "miamiherald.com/news/business/article318638680.html",
-    "twaptrade.com/event/next-muse-spark-1pt4-released-byptptpt"
+    "iphoneaddict.fr/post/news-441702-meta-muse-debarque-macos-europe-lagent-ia-desormais-controler-mac-distance",
+    "moneycontrol.com/artificial-intelligence/from-saas-bahu-spoofs-to-brand-films-how-meta-s-muse-video-2-is-finding-a-place-in-india-article-14110144.html",
+    "finance.yahoo.com/technology/ai/articles/meta-ai-video-tool-sends-173300893.html",
+    "tech-insider.org/meta-muse-image-2-video-2-glimmer-1-5-three-days-december-16-18",
+    "dev.to/jimclydegm/meta-opens-muse-image-2-and-muse-video-2-to-developers-2jkc",
+    "finance.yahoo.com/markets/stocks/articles/meta-just-gained-11-week-132600490.html"
    ],
    "kscan_new": [
     {
      "title": "Meta’s new AI video tool sends a signal to Meta stock investors",
      "url": "https://finance.yahoo.com/technology/ai/articles/meta-ai-video-tool-sends-173300893.html",
      "date": "2026-12-19T17:33:00+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Meta Just Gained 11% in a Week as AI Stocks Bounced: Take Profits, or Buy More?",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/meta-just-gained-11-week-132600490.html",
+     "date": "2026-12-23T13:26:00+00:00",
      "tier": "major"
     }
    ]
@@ -2658,24 +3016,30 @@
    "checks": 22,
    "subs": [],
    "last_checked": "2026-12-23T05:49:41.922525+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
+    "aol.com/articles/research-chief-says-jensen-huang-204530000.html",
+    "bloomberg.com/news/audio/2026-12-22/bloomberg-businessweek-daily-nvidia-s-succession-plan-podcast",
+    "particle.news/story/nvidia-sets-interim-operating-team-and-living-succession-plan-after-leadership-crisis",
+    "jawapos.com/teknologi/2612230476/jensen-huang-bentuk-tim-darurat-nvidia-pasca-mundur-akui-krisis-kepemimpinan-bak-tertabrak-bus?page=all",
+    "finance.yahoo.com/markets/stocks/articles/why-did-nvidia-bring-back-210213059.html",
+    "coinstats.app/prediction-markets/odds/economy/next-ceo-of-nvidia",
+    "tikr.com/blog/why-wont-jensen-huang-name-an-heir-it-de-elevated-59-others-is-a-stopgap-enough-for-nvidia-holders?tlnk=rs-261223-rp3qcjpj",
+    "chinatimes.com/realtimenews/20261224000041-260410",
+    "ynetnews.com/business/article/b1xytgb11xl",
+    "finance.yahoo.com/markets/stocks/articles/nvidia-board-told-congress-had-033520170.html",
+    "tikr.com/blog/jensen-huangs-chances-of-staying-rose-to-probably-90-per-dan-ives-nvidias-key-man-discount-should-shrink?tlnk=rs-261223-gpq947r3",
+    "finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+    "aol.com/articles/nvidia-ceo-sends-clear-message-161700000.html",
+    "aol.com/articles/nvidia-vs-micron-ai-stock-122002000.html",
+    "technetbooks.com/2026/12/nvidia-ceo-jensen-huang-announces-chip.html",
+    "deccanchronicle.com/technology/jensen-huang-says-nvidia-created-succession-plan-for-emergencies-2016779",
     "forbes.com/sites/investor-hub/article/is-nvidia-stock-still-a-top-ai-pick-2027",
     "businessinsider.com/research-chief-jensen-huang-nvidia-ceo-replacement-nvda-tech-2026-12",
-    "finance.yahoo.com/markets/stocks/articles/why-did-nvidia-bring-back-210213059.html",
-    "aol.com/articles/nvidia-vs-micron-ai-stock-122002000.html",
-    "bloomberg.com/news/audio/2026-12-22/bloomberg-businessweek-daily-nvidia-s-succession-plan-podcast",
-    "tikr.com/blog/why-wont-jensen-huang-name-an-heir-it-de-elevated-59-others-is-a-stopgap-enough-for-nvidia-holders?tlnk=rs-261223-rp3qcjpj",
-    "tikr.com/blog/jensen-huangs-chances-of-staying-rose-to-probably-90-per-dan-ives-nvidias-key-man-discount-should-shrink?tlnk=rs-261223-gpq947r3",
-    "finance.yahoo.com/markets/stocks/articles/nvidia-board-told-congress-had-033520170.html",
-    "coinstats.app/prediction-markets/odds/economy/next-ceo-of-nvidia",
+    "gadgetreview.com/jensen-huang-reveals-nvidias-emergency-plan-for-what-happens-if-he-gets-hit-by-a-bus",
+    "finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-152002904.html",
     "finance.yahoo.com/markets/stocks/articles/p-downgrades-nvidia-credit-rating-122340983.html",
-    "particle.news/story/nvidia-sets-interim-operating-team-and-living-succession-plan-after-leadership-crisis",
-    "aol.com/articles/research-chief-says-jensen-huang-204530000.html",
-    "watson.ch/wirtschaft/international/477574607-nvidia-chef-huang-setzt-auf-notfallteam-statt-fixer-nachfolgeregelung",
-    "deccanchronicle.com/technology/jensen-huang-says-nvidia-created-succession-plan-for-emergencies-2016779",
-    "ynetnews.com/business/article/b1xytgb11xl",
-    "technetbooks.com/2026/12/nvidia-ceo-jensen-huang-announces-chip.html"
+    "watson.ch/wirtschaft/international/477574607-nvidia-chef-huang-setzt-auf-notfallteam-statt-fixer-nachfolgeregelung"
    ],
    "kscan_new": [
     {
@@ -2700,6 +3064,18 @@
      "title": "S&P Downgrades Nvidia Credit Rating as Jensen Huang Reveals Emergency Succession Plan",
      "url": "https://finance.yahoo.com/markets/stocks/articles/p-downgrades-nvidia-credit-rating-122340983.html",
      "date": "2026-12-23T12:23:40+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Nvidia CEO sends clear message to stock investors on comeback",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+     "date": "2026-12-23T19:17:00+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "Prediction: A $10,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2030",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-nvidia-152002904.html",
+     "date": "2026-12-23T15:20:02+00:00",
      "tier": "major"
     }
    ]
@@ -2754,24 +3130,46 @@
     }
    ],
    "last_checked": "2026-12-23T13:35:08.614491+00:00",
-   "kscan_at": "2026-12-23T13:35:08.614491+00:00",
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
    "kseen": [
-    "techflowpost.com/en-us/newsletter/150965/coingecko-stock-perpetual-contracts-4-23-trillion-binance-bitget-okx-top-3",
-    "cryptopanic.com/news/33909341/stock-perps-hit-423t-in-2026-37x-tokenized-stock-trading",
-    "markets.ft.com/data/equities/tearsheet/directors?s=delphifx:nsi",
-    "markets.ft.com/data/equities/tearsheet/financials?s=delphifx:nsi",
     "markets.ft.com/data/equities/tearsheet/historical?s=delphifx:nsi",
-    "morningstar.com/stocks/xnse/delphifx/historical-data",
-    "panewslab.com/en/articles/01a2a26c-3ceb-749b-a741-61ff66b2ecd0",
-    "markets.ft.com/data/equities/tearsheet/charts?s=delphifx:nsi",
+    "tickerreport.com/banking-finance/13701241/partners-group-otcmktspgphf-sees-strong-trading-volume-time-to-buy.html",
+    "watchlistnews.com/bollore-otcmktsboivf-sees-strong-trading-volume-heres-what-happened/11349546.html",
     "rootdata.com/projects/detail/delphi?k=mjqzodm%3d",
     "hdfcsky.com/news/most-active-stocks-december-23-2026-at-330-pm-ist",
-    "stockmarketwatch.com/stock/dcth/premarket",
-    "chaincatcher.com/en/article/2315022",
+    "markets.ft.com/data/equities/tearsheet/charts?s=delphifx:nsi",
+    "markets.ft.com/data/equities/tearsheet/directors?s=delphifx:nsi",
+    "cryptopanic.com/news/33909341/stock-perps-hit-423t-in-2026-37x-tokenized-stock-trading",
+    "markets.ft.com/data/equities/tearsheet/forecasts?s=delphifx:nsi",
+    "markets.ft.com/data/indices/tearsheet/summary?s=208300:hkg",
     "rootdata.com/projects/detail/jupiter?k=mtawmda%3d",
+    "stockmarketwatch.com/stock/dcth/premarket",
+    "techflowpost.com/en-us/newsletter/150965/coingecko-stock-perpetual-contracts-4-23-trillion-binance-bitget-okx-top-3",
+    "watchlistnews.com/wilmar-international-otcmktswlmiy-sees-strong-trading-volume-still-a-buy/11349456.html",
     "watchlistnews.com/teamviewer-otcmktstmvwy-sees-strong-trading-volume-should-you-buy/11349287.html",
+    "markets.ft.com/data/indices/tearsheet/summary?s=xcmp:nas",
+    "markets.ft.com/data/equities/tearsheet/financials?s=delphifx:nsi",
+    "panewslab.com/en/articles/01a2a26c-3ceb-749b-a741-61ff66b2ecd0",
+    "watchlistnews.com/chugai-pharmaceutical-otcmktschgcy-sees-strong-trading-volume-whats-next/11349453.html",
+    "tickerreport.com/banking-finance/13701234/novozymes-a-s-otcmktsnvzmy-sees-unusually-high-trading-volume-heres-what-happened.html",
+    "public.com/prediction-markets/inxu-hourly-26dec02h1000-o48gjan?sourcescreen=markets",
+    "morningstar.com/stocks/xnse/delphifx/historical-data",
     "defirate.com/prediction-markets/volume/snapshot/2026-10-23t0030",
-    "markets.ft.com/data/equities/tearsheet/forecasts?s=delphifx:nsi"
+    "chaincatcher.com/en/article/2315022"
+   ],
+   "kscan_new": [
+    {
+     "title": "NASDAQ Composite Total Return Index, XCMP:NAS Summary",
+     "url": "https://markets.ft.com/data/indices/tearsheet/summary?s=XCMP:NAS",
+     "date": "2026-12-23T12:01:01+00:00",
+     "tier": "major"
+    },
+    {
+     "title": "HANG SENG TECH INDEX, 208300:HKG Summary",
+     "url": "https://markets.ft.com/data/indices/tearsheet/summary?s=208300:HKG",
+     "date": "2026-12-23T12:01:01+00:00",
+     "tier": "major"
+    }
    ]
   },
   "0x3087770ba6d666012dad1344c4b2c23e25b11384": {
@@ -2821,10 +3219,68 @@
     "coinbase.com/price/ethereum?country=us&currency=usd&gi=da0c67ea666b&japan_bespoke_content=false&logged_in=false&mobile=true"
    ],
    "last_checked": "2026-12-23T13:35:08.614491+00:00"
+  },
+  "0xf3a35d65310cdcfec895fc382f29be7356cbb76e": {
+   "checks": 0,
+   "subs": [],
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
+   "kseen": [
+    "satoshinakamoto.tv/article/bitcoin-rallies-to-49500-before-easing-to-47300-23dec",
+    "finance.yahoo.com/markets/crypto/articles/bitcoin-faces-9-6-billion-143300205.html",
+    "public.com/prediction-markets/btc-hourly-26dec2214-3mdxnkw?sourcescreen=prediction_markets_event_page",
+    "tradingnews.com/news/bitcoin-btc-usd-at-46684-eyes-51100-usd-target-405m-crypto-shorts-liquidate",
+    "web.crypto.com/explore/predict/markets/bitcoin-price-on-23-dec-at-300-pm-et-ew8c77",
+    "polymarket.com/event/what-price-will-bitcoin-hit-on-december-23-2026/will-bitcoin-dip-to-46k-on-december-23-2026",
+    "coinpaprika.com/coin/btc-bitcoin",
+    "coinbase.com/price/bitcoin?country=us&currency=usd&japan_bespoke_content=false&locale=en-us&logged_in=false&mobile=true&page="
+   ],
+   "kscan_new": [
+    {
+     "title": "Bitcoin Price",
+     "url": "https://coinbase.com/price/bitcoin?country=US&currency=USD&japan_bespoke_content=false&locale=en-US&logged_in=false&mobile=true&page=",
+     "date": "2026-12-22T23:34:05+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Bitcoin Faces $9.6 Billion Options Expiry On Christmas",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-9-6-billion-143300205.html",
+     "date": "2026-12-23T14:33:00+00:00",
+     "tier": "major"
+    }
+   ]
+  },
+  "0x8e643cb30a505ad27e924abb4e6fd6ae612cc3d5": {
+   "checks": 0,
+   "subs": [],
+   "kscan_at": "2026-12-23T19:53:31.993357+00:00",
+   "kseen": [
+    "polymarket.com/event/eth-updown-15m-1798135200",
+    "tradingnews.com/news/ethereum-price-forecast-eth-slips-3-9-to-1490-as-bitmine-hits-5-of-supply-1707-usd-target",
+    "tradersunion.com/currencies/forecast/eth-usd/daily-and-weekly",
+    "web.crypto.com/explore/predict/markets/ethereum-price-on-23-dec-at-915-am-et-nc3630",
+    "cryptoticker.io/en/ether-options-expiry-ethereum-price-below-1500",
+    "cryptotimes.io/2026/12/23/ethereum-price-reclaims-1500-after-claude-quantum-notes-pce-data-next",
+    "coinbase.com/price-prediction/ethereum",
+    "coinbase.com/price/ethereum?clickid=vsmuf9rlaxyiwqesvkywdsktukgwgtrtmzcl100&country=us&currency=usd&japan_bespoke_content=false&logged_in=false&mobile=true&page="
+   ],
+   "kscan_new": [
+    {
+     "title": "Ethereum Price",
+     "url": "https://coinbase.com/price/ethereum?clickId=VsMUF9RLAxyIWQeSVkyWdSktUkGWGtRtmzCL100&country=US&currency=USD&japan_bespoke_content=false&logged_in=false&mobile=true&page=",
+     "date": "2026-12-23T06:10:17+00:00",
+     "tier": "official"
+    },
+    {
+     "title": "Ethereum (ETH) Price Prediction [2026, 2027, 2030, 2040] and more",
+     "url": "https://coinbase.com/price-prediction/ethereum",
+     "date": "2026-12-23T04:57:58+00:00",
+     "tier": "official"
+    }
+   ]
   }
  },
  "halt": {
-  "time": "2026-12-23T13:35:08.614491+00:00",
+  "time": "2026-12-23T19:53:31.993357+00:00",
   "reason": "manipulation verdict eacb9a6f-edad-47b7-a39a-d05318af929e"
  }
 }
