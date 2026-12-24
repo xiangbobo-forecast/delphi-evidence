@@ -1,8 +1,8 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-24 00:11 UTC
+更新：2026-12-24 06:39 UTC
 
-- **已暂停提交**：manipulation verdict eacb9a6f-edad-47b7-a39a-d05318af929e（2026-12-24T00:10）
+- **已暂停提交**：manipulation verdict eacb9a6f-edad-47b7-a39a-d05318af929e（2026-12-24T06:39）
 - 档位 STEP 1：每小时最多 1 条，24 小时最多 12 条，24 小时 strikes 到 7 停（10 封 key）；任何 manipulation 即停
 - 升档条件：本档以来（12-23 11:00 UTC）已判 2 条，manipulation 1 条；未满足（需 ≥10 条已判且 0 manipulation）
 - 重启后提交 17 条；结果分布：{"manipulation": 5, "accepted": 9, "unverifiable": 1, "duplicate": 1, "failed": 1}
