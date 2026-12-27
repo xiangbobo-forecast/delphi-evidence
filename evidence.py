@@ -4,6 +4,7 @@ import io
 import re
 import unicodedata
 import urllib.parse
+from datetime import datetime
 from decimal import Decimal
 from html.parser import HTMLParser
 
@@ -30,11 +31,11 @@ def blocked(url: str) -> bool:
     return any(h == d or h.endswith("." + d) for d in BLOCK_DOMAINS)
 
 
-SCALE = dict(thousand=3, million=6, billion=9, trillion=12, 万=4, 亿=8, 兆=12)
+SCALE = dict(k=3, m=6, b=9, t=12, thousand=3, million=6, billion=9, trillion=12, 万=4, 亿=8, 兆=12)
 TOKEN = re.compile(
     r"(?:(?P<sign>[+-])\s*)?(?:(?P<currency>[$€£¥]|\b(?:USD|EUR|GBP)(?=\s*\d))\s*(?P<inner>[+-])?)?"
     r"(?P<value>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
-    r"(?:\s*(?P<scale>thousand\b|million\b|billion\b|trillion\b|万|亿|兆))?"
+    r"(?:\s*(?P<scale>thousand\b|million\b|billion\b|trillion\b|(?-i:[KMBT])\b|万|亿|兆))?"
     r"(?:\s*(?P<unit>%|percentage points?\b|percent\b|USD\b|EUR\b|GBP\b|"
     r"°[CF]|lbs?\b|欧元|英镑|km\b|kg\b|cm\b|mm\b|m\b|ft\b|bps\b|元|美元|票|人))?", re.I)
 
@@ -127,6 +128,34 @@ def policy_errors(url, note, attachment=False, question="", source=""):
     return errors
 
 
+FACT_DATE = re.compile(
+    r"(?<!\d)20\d\d-\d\d-\d\d(?!\d)|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b",
+    re.I)
+
+
+def retrieval_date(sub, src):
+    if not (sub.get("kind") == "DATA" or src.get("retrieved") or src.get("via") == "listed"
+            or sub.get("via_detail") == "listed"):
+        return None
+    _, sep, footer = sub["note"].rpartition("\n\nSource: ")
+    if not sep:
+        return None
+    match = re.fullmatch(re.escape(sub["url"]) + r" \(retrieved (\d{4}-\d\d-\d\d \d\d:\d\d) UTC\)\."
+                         r"(?: Attached data\.csv: the raw series as fetched\.)?", footer)
+    if match:
+        try:
+            return datetime.strptime(match[1], "%Y-%m-%d %H:%M").date()
+        except ValueError:
+            return None
+    return None
+
+
+def dates_located(body, spans):
+    # Never assemble a date from unrelated numbers or across review spans.
+    dates = {d.lower() for span in spans for d in FACT_DATE.findall(span)}
+    return all(d.lower() in dates for d in FACT_DATE.findall(body))
+
+
 def material_errors(sub, text):
     body = sub["note"].rsplit("\n\nSource:", 1)[0]
     attached = bool(sub.get("csv"))
@@ -143,6 +172,8 @@ def material_errors(sub, text):
         values = csv_values(rows)
     else:
         values = source_values(text)
+    if not dates_located(body, [text]):
+        errors.append("unsupported fact date")
     missing = [n for n in numbers(body) if not number_in(n, values)]
     if missing:
         errors.append(f"unsupported numbers: {missing[:6]}")
@@ -181,6 +212,8 @@ def review_errors(review, note, text):
         if not isinstance(spans, list) or not spans or any(
                 not isinstance(s, str) or not s.strip() or s not in text for s in spans):
             return [f"missing source location {index}"]
+        if not dates_located(parts[index], spans):
+            return [f"unlocated date {index}"]
         values = source_values(" ".join(spans))
         if any(not number_in(n, values) for n in numbers(parts[index])):
             return [f"unlocated number {index}"]

@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from primary import primary_blocks
 import keenable
-from evidence import BLOCK_DOMAINS, blocked, domain, material_errors, visible_body, review_errors, claims
+from evidence import BLOCK_DOMAINS, blocked, domain, material_errors, visible_body, review_errors, claims, FACT_DATE, retrieval_date
 
 API = "https://delphi.fyi/v1"
 KEY = os.environ.get("DELPHI_API_ACCESS_KEY", "")
@@ -539,6 +539,9 @@ Pick at most ONE source and write the item, only if ALL hold:
   5 = settles or nearly settles the question / big swing; 4 = clear shift of several points;
   3 = modest; 1-2 = marginal or already known. Be strict.
 Writing the note (facts only; the note is a dated record, not an argument):
+- For undated current snapshots in DATA or listed pages marked "page as retrieved", the automatic
+  retrieval footer supplies the record date. Omit retrieval and submission dates from the body.
+  For news, include a source date. Always copy event and observation dates exactly when given.
 - Give the observation date as shown in the source or attachment. Never invent a publication date
   or include retrieval timestamps in the body. A retrieval footer is added automatically.
 - Write 2-5 sentences, one atomic fact per sentence. Copy exact values and units from the source.
@@ -594,7 +597,10 @@ Require original first-party data or firsthand reporting. Reject syndication, AI
 and unknown origin regardless of domain or impact. Cite exact attribution or dataset header.
 Reject segments combining independent facts. Check each fact and its translation against literal
 spans including surrounding headings, dates and units. No mixing rows or entities. Creator
-metrics cannot support platform totals. Mark complete false for any omission or uncertainty.
+metrics cannot support platform totals. K/M/B/T mean thousand/million/billion/trillion
+when used as magnitude suffixes. For a snapshot with a verified retrieval footer ({retrieved}),
+the body needs no date if the source is undated. Never use retrieval as evidence of a fact date.
+Mark complete false for any omission or uncertainty.
 Return JSON only, one check per segment in order, indexes from zero:
 {{"ok":true,"original":true,"origin":"exact source excerpt","problems":[],
 "checks":[{{"index":0,"subject":true,"metric":true,"date":true,"unit":true,
@@ -604,6 +610,7 @@ Return JSON only, one check per segment in order, indexes from zero:
 def verify(m: dict, sub: dict, text: str) -> list[str] | None:
     v = ask_json(VERIFY_PROMPT.format(q=m["question"], crit=m.get("resolutionCriteria", "")[:2000],
                                       today=now.strftime("%Y-%m-%d"), url=sub["url"],
+                                      retrieved=retrieval_date(sub, sub) or "none",
                                       src=text, note=json.dumps(dict(enumerate(claims(sub["note"]))))), VERIFY_MODEL,
                  chain=([("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b"), ("gemini", VERIFY_MODEL)]
                         if MODEL_ORDER == "groq" else
@@ -746,8 +753,8 @@ def check_item(sub: dict, src: dict, mh: list[dict], ms: dict) -> list[str]:
     left = [sn for sn in sentences(body) if opinion_hits(sn)]
     if left:
         probs.append(f"opinion sentence left: {left[0][:80]}")
-    if not re.search(r"\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b", body):
-        probs.append("no date in note body")
+    if not FACT_DATE.search(body) and not retrieval_date(sub, src):
+        probs.append("missing fact date or eligible retrieval footer")
     if sub["impact"] < MIN_IMPACT:
         probs.append(f"impact {sub['impact']} < {MIN_IMPACT}")
     if sub["direction"] not in ("yes", "no"):
@@ -809,6 +816,7 @@ def run_market(m: dict, es: dict, st: dict, hist: list[dict]) -> dict | None:
     sub = {"market": addr, "question": m["question"], "url": src["url"], "note": note, "csv": src.get("csv"),
            "direction": (d.get("direction") or "").lower(), "impact": impact, "kind": src["kind"],
            "summary": note[:300], "raw_note": raw_note, "dropped": dropped,
+           "retrieved": bool(src.get("retrieved")),
            "via": via_group(src), "via_detail": src.get("via", src["kind"].lower()), "tier": src.get("tier", "other"),
            "keenable_hit": bool(src.get("keenable_hit")) or src.get("via") == "keenable"}
     return assess_candidate(m, ms, mh, side, rec, sub, src)

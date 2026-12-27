@@ -37,6 +37,45 @@ def review(text):
 
 
 class Tests(unittest.TestCase):
+    def test_magnitude_suffixes(self):
+        for suffix, name in zip("TBMK", ("trillion", "billion", "million", "thousand")):
+            self.assertTrue(e.number_in("$3.404 " + name, e.source_values("3.404" + suffix)))
+        for wrong in ("3.404 billion", "3.404", "3.404 m", "-3.404 trillion"):
+            self.assertFalse(e.number_in(wrong, e.source_values("3.404T")))
+        self.assertFalse(e.number_in("5 million", e.source_values("5 m")))
+
+    def test_snapshot_footer(self):
+        env = agent_functions()
+        env.update(sentences=lambda body: [])
+        text = "League " * 30 + "Nvidia 3.404T"
+        footer = f"\n\nSource: {URL} (retrieved 2026-12-27 12:00 UTC)."
+        body = "League " * 30 + '"Nvidia 3.404T" at $3.404 trillion.'
+        sub = dict(url=URL, kind="PAGE", note=body + footer, impact=5, direction="yes")
+        src = dict(kind="PAGE", text=text, retrieved=True)
+        check = env["check_item"]
+        self.assertEqual(check(sub, src, [], {}), [])
+        self.assertEqual(e.review_errors(review(text), sub["note"], text), [])
+        self.assertTrue(check(sub, dict(src, retrieved=False), [], {}))
+        for bad in ("", footer.replace(URL, URL + "2"), footer.replace("-27", "-32")):
+            self.assertTrue(check(dict(sub, note=body + bad), src, [], {}))
+        data = "name,cap\nNvidia,3.404T"
+        self.assertEqual(check(dict(sub, kind="DATA", csv=data, note=body.replace('"', '') + footer),
+                               dict(kind="DATA"), [], {}), [])
+
+    def test_fact_date_requires_location(self):
+        note = NOTE + f"\n\nSource: {URL} (retrieved 2026-12-27 12:00 UTC)."
+        sub = dict(url=URL, kind="PAGE", note=note, retrieved=True)
+        for text in (TEXT.split("2026")[0] + "9 points", TEXT.replace("-12-", " 12 ")):
+            self.assertTrue(e.material_errors(sub, text))
+            self.assertTrue(e.review_errors(review(text), note, text + " 2026-12-27"))
+        self.assertFalse(e.material_errors(sub, TEXT))
+
+    def test_spliced_quote(self):
+        for dots in ("...", "…"):
+            note = '"League' + dots + '9 points"'
+            self.assertIn("unmatched quote", e.material_errors(dict(url=URL, kind="PAGE", note=note), TEXT))
+            self.assertTrue(e.review_errors(review(TEXT), note, TEXT))
+
     def test_numbers(self):
         for a, b in [("46547.68", "46300"), ("1", "1000"), ("-5", "+5"), ("+5", "5"),
                      ("4%", "4"), ("5 km", "5 kg"), ("$5", "€5"), ("-5", "5")]:
