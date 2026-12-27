@@ -123,6 +123,28 @@ class Tests(unittest.TestCase):
                      ("1", "1 billion"), ("4%", "0.04")]:
             self.assertFalse(e.number_in(a, e.source_values(b)), (a, b))
 
+    def test_csv_rates(self):
+        for header, cell, note, ok in [
+            ("rate30", "7.40", "7.40%", True),
+            ("rate", "7.40", "7.40", True),
+            ("比率", "7.40", "7.40%", True),
+            ("rate30", "7.40", "7.41%", False),
+            ("rate", "7.40 美元", "7.40%", False),
+            ("rate_USD", "7.40", "7.40%", False),
+            ("price", "7.40", "7.40%", False),
+        ]:
+            with self.subTest(header=header, cell=cell, note=note):
+                row = "League," + cell
+                data = "item," + header + "\n" + row
+                sub = dict(url=URL, kind="DATA", note=note, csv=data)
+                self.assertEqual(not e.material_errors(sub, data), ok)
+                self.assertEqual(not e.review_errors(review(row), note, data, attached=True), ok)
+
+    def test_csv_rate_citation(self):
+        data = "item,rate30\nLeague,7.40\nOther,7.41"
+        self.assertTrue(e.review_errors(review("League,7.40"), "7.41%", data, attached=True))
+        self.assertTrue(e.review_errors(review(data), "7.40%", data))
+
     def test_csv_currency(self):
         for header in ("price", "price_USD", "price (EUR)"):
             data = header + ",item\n47159.55,A"

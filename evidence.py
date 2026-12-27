@@ -114,11 +114,16 @@ def csv_values(rows):
         labels = re.findall(r"(?<![a-z])(?:usd|eur|gbp|kg|lbs?|percent)(?![a-z])|美元|欧元|英镑|[$€£%]",
                             unicodedata.normalize("NFKC", header).lower())
         units = {UNITS.get(x, x) for x in labels}
+        rate = re.search(r"(?<![a-z])(?:rates?\d*|pct|percentage)(?![a-z])|比率|利率|百分比",
+                         header.lower())
         scales = re.findall(r"(?<![a-z])(?:thousand|million|billion|trillion)(?![a-z])|万|亿|兆", header.lower())
         scale = scales[0] if len(scales) == 1 else ""
         for row in rows[1:]:
             for n in numbers(row[column]):
                 sign, value, unit = value_key(n, scale)
+                # PMMS rate30 stores percentage points without a percent sign.
+                if rate and not units and not scales and not unit:
+                    values.add((sign, value, "%"))
                 if not unit and units:
                     unit = next(iter(units)) if len(units) == 1 else "ambiguous"
                 values.add((sign, value, unit))
@@ -220,7 +225,30 @@ def claims(note):
     return re.split(r"(?<=[.!?。！？])\s+|\n+", note.rsplit("\n\nSource:", 1)[0].strip())
 
 
-def review_errors(review, note, text):
+def csv_rate_aliases(text, spans):
+    # Keep column context even when a citation omits the header.
+    reader = csv.reader(io.StringIO(text), strict=True)
+    lines = text.splitlines(keepends=True)
+    try:
+        header = next(reader, [])
+        start = reader.line_num
+        for row in reader:
+            record = "".join(lines[start:reader.line_num]).rstrip("\r\n")
+            start = reader.line_num
+            if len(row) != len(header):
+                continue
+            for span in spans:
+                if record and (record in span or span in record):
+                    values = csv_values([header, row])
+                    for sign, value, unit in source_values(min(span, record, key=len)):
+                        key = (sign, value, "%")
+                        if not unit and key in values:
+                            yield key
+    except csv.Error:
+        return
+
+
+def review_errors(review, note, text, attached=False):
     if (not isinstance(review, dict) or review.get("ok") is not True
             or review.get("original") is not True or review.get("problems") != []):
         return ["unverified facts or provenance"]
@@ -242,6 +270,8 @@ def review_errors(review, note, text):
         if not dates_located(parts[index], spans):
             return [f"unlocated date {index}"]
         values = set().union(*(source_values(span) for span in spans))
+        if attached:
+            values.update(csv_rate_aliases(text, spans))
         if any(not number_in(n, values) for n in numbers(parts[index])):
             return [f"unlocated number {index}"]
         if any(not any(q in s for s in spans) for q in quotes_in(parts[index])):

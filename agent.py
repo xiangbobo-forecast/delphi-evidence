@@ -627,7 +627,7 @@ def verify(m: dict, sub: dict, text: str) -> list[str] | None:
         rv.update({k: v.get(k) for k in ("ok", "original", "origin", "problems", "checks")})
     if not isinstance(v, dict) or type(v.get("ok")) is not bool:
         return None
-    return review_errors(v, sub["note"], text)
+    return review_errors(v, sub["note"], text, attached=bool(sub.get("csv")))
 
 
 def evidence_text(sub, src, fresh=False):

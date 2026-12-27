@@ -24,7 +24,7 @@ def replay(row, log):
         return "REJECT", ", ".join(errors)
     if not log.get("review"):
         return "UNKNOWN", "missing structured review"
-    errors = review_errors(log["review"], body, text)
+    errors = review_errors(log["review"], body, text, attached=bool(sub.get("csv")))
     return ("REJECT", ", ".join(errors)) if errors else ("PASS", "verified")
 
 
