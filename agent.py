@@ -618,9 +618,10 @@ def verify(m: dict, sub: dict, text: str) -> list[str] | None:
                  chain=([("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b"), ("gemini", VERIFY_MODEL)]
                         if MODEL_ORDER == "groq" else
                         [("gemini", VERIFY_MODEL), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-3.5-flash")]))
-    LAST_REVIEW.clear()
+    rv = globals().setdefault("LAST_REVIEW", {})
+    rv.clear()
     if isinstance(v, dict):
-        LAST_REVIEW.update({k: v.get(k) for k in ("ok", "original", "origin", "problems", "checks")})
+        rv.update({k: v.get(k) for k in ("ok", "original", "origin", "problems", "checks")})
     if not isinstance(v, dict) or type(v.get("ok")) is not bool:
         return None
     return review_errors(v, sub["note"], text)
@@ -847,7 +848,7 @@ def assess_candidate(m, ms, mh, side, rec, sub, src):
             return rec | {"skip": "pending review: models unavailable"}
         probs += result
         if result:
-            rec = rec | {"review": json.loads(json.dumps(LAST_REVIEW, default=str))}
+            rec = rec | {"review": json.loads(json.dumps(globals().get("LAST_REVIEW", {}), default=str))}
     ms.pop("pending_review", None)
     return rec | {"sub": sub, "problems": probs}
 
