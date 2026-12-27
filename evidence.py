@@ -6,6 +6,7 @@ import unicodedata
 import urllib.parse
 from datetime import datetime
 from decimal import Decimal
+from fractions import Fraction
 from html.parser import HTMLParser
 
 BLOCK_DOMAINS = {
@@ -40,11 +41,34 @@ TOKEN = re.compile(
     r"°[CF]|lbs?\b|欧元|英镑|km\b|kg\b|cm\b|mm\b|m\b|ft\b|bps\b|元|美元|票|人))?", re.I)
 
 
+ONE_IN = re.compile(r"1[ \t]+in[ \t]+([1-9][0-9]{0,17})", re.I)
+
+
 def numbers(text):
     text = unicodedata.normalize("NFKC", text).replace("−", "-")
     # Separate numeric date components without dropping unary signs.
     text = re.sub(r"(?<=\d)-(?=\d)", " ", text)
-    return [m[0].strip() for m in TOKEN.finditer(text)]
+    result = []
+    matches = list(TOKEN.finditer(text))
+    i = 0
+    while i < len(matches):
+        left = matches[i]
+        token = left[0].strip()
+        i += 1
+        if i < len(matches):
+            right = matches[i]
+            pair = text[left.start():right.end()]
+            gap = text[left.end():right.start()].strip()
+            if ONE_IN.fullmatch(pair):
+                # Keep the ratio atomic so neither count supports a standalone claim.
+                token = pair
+                i += 1
+            elif (gap in {"到", "至"} and not any(
+                    m[k] for m in (left, right) for k in ("currency", "scale"))
+                    and not left["unit"] and (right["unit"] or "").lower() in {"%", "percent"}):
+                token += "%"
+        result.append(token)
+    return result
 
 
 UNITS = {"percent": "%", "美元": "usd", "欧元": "eur", "英镑": "gbp",
@@ -53,6 +77,9 @@ UNITS = {"percent": "%", "美元": "usd", "欧元": "eur", "英镑": "gbp",
 
 def value_key(token, column_scale=""):
     token = unicodedata.normalize("NFKC", token).replace("−", "-").strip()
+    ratio = ONE_IN.fullmatch(token)
+    if ratio:
+        return ("", Fraction(100, int(ratio[1])), "%")
     m = TOKEN.fullmatch(token)
     if not m:
         return None
@@ -214,7 +241,7 @@ def review_errors(review, note, text):
             return [f"missing source location {index}"]
         if not dates_located(parts[index], spans):
             return [f"unlocated date {index}"]
-        values = source_values(" ".join(spans))
+        values = set().union(*(source_values(span) for span in spans))
         if any(not number_in(n, values) for n in numbers(parts[index])):
             return [f"unlocated number {index}"]
         if any(not any(q in s for s in spans) for q in quotes_in(parts[index])):

@@ -84,6 +84,35 @@ class Tests(unittest.TestCase):
         self.assertTrue(e.number_in("1亿", e.source_values("100000000")))
         self.assertEqual(e.numbers("gate 9 frame 5 top 8 top 3 −2"), ["9", "5", "8", "3", "-2"])
 
+    def test_percent_ranges(self):
+        self.assertEqual(e.numbers("2026 to 3.7%"), ["2026", "3.7%"])
+        self.assertEqual(e.numbers("31到57％"), ["31%", "57%"])
+        self.assertEqual(e.numbers("31人到57%"), ["31人", "57%"])
+        self.assertEqual(e.numbers("31和57%"), ["31", "57%"])
+        self.check_rate("31到57%", "31%到57%", True)
+        self.check_rate("31到57%", "31到57%", True)
+        self.check_rate("31到57%", "31人到57%", False)
+        self.check_rate("31", "31%到57%", False)
+
+    def check_rate(self, note, source, supported):
+        text = "League " + source
+        sub = dict(url=URL, kind="DATA", note=note)
+        self.assertEqual(not e.material_errors(sub, text), supported, (note, source))
+        self.assertEqual(not e.review_errors(review(text), note, text), supported, (note, source))
+
+    def test_probability(self):
+        for ratio, percent, supported in [
+                ("1 in 4", "25%", True), ("1 in 5", "25%", False),
+                ("1 in 5", "20%", True), ("1 in 3", "33.33%", False),
+                ("1 in 4", "25", False), ("1 in 4", "1 and 4", False)]:
+            self.check_rate(ratio, percent, supported)
+            self.check_rate(percent, ratio, supported)
+
+    def test_separate_spans(self):
+        result = review("League 1")
+        result["checks"][0]["spans"].append("in 4")
+        self.assertTrue(e.review_errors(result, "25%", "League 1 win in 4 games"))
+
     def test_formats(self):
         for a, b in [("47,159.55 USD", "47159.55"), ("$47,159.55", "47159.55"),
                      ("USD 5", "5美元"), ("5美元", "$5"), ("1,234", "1234"),

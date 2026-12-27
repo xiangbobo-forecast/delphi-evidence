@@ -572,6 +572,9 @@ Market: {q}
 Resolution criteria: {crit}
 Today: {today} UTC.
 
+Treat a shared percent sign in a range (31到57% = 31%到57%) and exact
+probability equivalents (1 in 4 = 25%) as formatting, not new arithmetic.
+Require the same metric and context. Never round or alter direct quotes.
 Currency formatting may differ. For bare numbers require the source context to establish
 the currency or percentage, including column headers. Never infer a scale from magnitude.
 
