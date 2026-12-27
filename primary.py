@@ -167,7 +167,7 @@ def forbes(m: dict) -> list[dict]:
             lines.append(t)
     if not lines:
         return []
-    return [{"title": "Forbes Real-Time Billionaires API", "url": "https://www.forbes.com/real-time-billionaires/",
+    return [{"title": "Forbes Real-Time Billionaires API", "url": str(r.request.url),
              "text": " ".join(lines), "retrieved": _now()}]
 
 
@@ -209,7 +209,7 @@ def huggingface(m: dict) -> list[dict]:
         rows = [(x.get("id"), (x.get("createdAt") or "")[:16].replace("T", " ")) for x in r.json()]
         txt = (f"Hugging Face API, organisation {org}, newest model repos (retrieved {_now()}): "
                + "; ".join(f"{i} created {c} UTC" for i, c in rows))
-        out.append({"title": f"Hugging Face newest repos of {org}", "url": f"https://huggingface.co/{org}?sort_models=created#models",
+        out.append({"title": f"Hugging Face newest repos of {org}", "url": str(r.request.url),
                     "text": txt, "retrieved": _now()})
     return out
 
@@ -225,7 +225,7 @@ def github_sources(m: dict) -> list[dict]:
         if not r:
             continue
         rows = [(x.get("tag_name"), (x.get("published_at") or "")[:16]) for x in r.json()]
-        out.append({"title": f"GitHub releases {mm.group(1)}/{mm.group(2)}", "url": f"https://github.com/{mm.group(1)}/{mm.group(2)}/releases",
+        out.append({"title": f"GitHub releases {mm.group(1)}/{mm.group(2)}", "url": str(r.request.url),
                     "text": f"GitHub releases API (retrieved {_now()}): " + "; ".join(f"{t} published {p}" for t, p in rows),
                     "retrieved": _now()})
     return out

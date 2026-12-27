@@ -1,0 +1,260 @@
+--- a/agent.py
++++ b/agent.py
+@@ -569,6 +569,9 @@
+ Resolution criteria: {crit}
+ Today: {today} UTC.
+ 
++Currency formatting may differ. For bare numbers require the source context to establish
++the currency or percentage, including column headers. Never infer a scale from magnitude.
++
+ SOURCE ({url}):
+ {src}
+ 
+@@ -598,13 +601,15 @@
+ "value":true,"complete":true,"spans":["exact excerpt","exact row"]}}]}}"""
+ 
+ 
+-def verify(m: dict, sub: dict, text: str) -> list[str]:
++def verify(m: dict, sub: dict, text: str) -> list[str] | None:
+     v = ask_json(VERIFY_PROMPT.format(q=m["question"], crit=m.get("resolutionCriteria", "")[:2000],
+                                       today=now.strftime("%Y-%m-%d"), url=sub["url"],
+                                       src=text, note=json.dumps(dict(enumerate(claims(sub["note"]))))), VERIFY_MODEL,
+                  chain=([("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b"), ("gemini", VERIFY_MODEL)]
+                         if MODEL_ORDER == "groq" else
+                         [("gemini", VERIFY_MODEL), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-3.5-flash")]))
++    if not isinstance(v, dict) or type(v.get("ok")) is not bool:
++        return None
+     return review_errors(v, sub["note"], text)
+ 
+ 
+@@ -757,6 +762,15 @@
+     ms["checks"] += 1
+     mh = market_history(addr, hist)
+     cutoff = parse_time(m.get("evidenceCutoffAt", ""))
++    pending = ms.get("pending_review")
++    if pending:
++        sub = pending["sub"]
++        LAST_MODEL["name"] = pending["model"]
++        src = dict(sub, text=evidence_text(sub, sub, fresh=True))
++        if not src["text"]:
++            return {"skip": "pending review: evidence unavailable"}
++        return assess_candidate(m, ms, mh, locked_direction(addr, ms, mh),
++                                pending["rec"], sub, src)
+     srcs = gather(m, ms, cutoff)
+     if not srcs:
+         return None
+@@ -797,16 +811,28 @@
+            "summary": note[:300], "raw_note": raw_note, "dropped": dropped,
+            "via": via_group(src), "via_detail": src.get("via", src["kind"].lower()), "tier": src.get("tier", "other"),
+            "keenable_hit": bool(src.get("keenable_hit")) or src.get("via") == "keenable"}
++    return assess_candidate(m, ms, mh, side, rec, sub, src)
++
++
++def assess_candidate(m, ms, mh, side, rec, sub, src):
+     probs = check_item(sub, src, mh, ms)
+     if side and sub["direction"] != side:
+         probs.append(f"opposite side (we stand on {side})")
+     if not probs:
+-        fresh = evidence_text(sub, src, fresh=True)
++        # A queued candidate was fetched at the start of this attempt.
++        fresh = src["text"] if ms.get("pending_review") else evidence_text(sub, src, fresh=True)
+         probs += material_errors(sub, fresh)
+     if not probs:
+         judge_model = LAST_MODEL["name"]
+-        probs += verify(m, sub, fresh)
+-        LAST_MODEL["name"] = judge_model
++        try:
++            result = verify(m, sub, fresh)
++        finally:
++            LAST_MODEL["name"] = judge_model
++        if result is None:
++            ms["pending_review"] = {"sub": sub, "rec": rec, "model": judge_model}
++            return rec | {"skip": "pending review: models unavailable"}
++        probs += result
++    ms.pop("pending_review", None)
+     return rec | {"sub": sub, "problems": probs}
+ 
+ 
+@@ -848,11 +874,14 @@
+     age_h = (now - listed).total_seconds() / 3600
+     score += 5 if age_h < 6 else (2 if age_h < 24 else 0)
+     score += 3 if st["v2"].get(addr, {}).get("kscan_new") else 0
+-    return (-score, st["v2"].get(addr, {}).get("last_checked", ""))
++    ms = st["v2"].get(addr, {})
++    return (not bool(ms.get("pending_review")), -score, ms.get("last_checked", ""))
+ 
+ 
+ def is_due(m: dict, st: dict) -> bool:
+     last = parse_time(st["v2"].get(m["address"], {}).get("last_checked", ""))
++    if last and st["v2"][m["address"]].get("pending_review"):
++        return now - last >= timedelta(minutes=15)
+     if not last or st["v2"].get(m["address"], {}).get("kscan_new"):
+         return True
+     listed = parse_time(m.get("listedAt", "")) or now
+@@ -939,7 +968,7 @@
+         checked += 1
+         log(f"market {m['address'][:10]} | {m['question'][:80]} | slots {es.get('remainingOnMarket')} pot {int(es.get('judgementPotRemainingBaseUnits') or 0)/1e6:.2f}")
+         try:
+-            rec = run_market(m, es, st, hist)
++            rec = run_market(m, es, json.loads(json.dumps(st)) if DRY_RUN else st, hist)
+         except Stop:
+             raise
+         except Exception as e:
+--- a/evidence.py
++++ b/evidence.py
+@@ -32,11 +32,11 @@
+ 
+ SCALE = dict(thousand=3, million=6, billion=9, trillion=12, 万=4, 亿=8, 兆=12)
+ TOKEN = re.compile(
+-    r"(?:(?P<sign>[+-])\s*)?(?:(?P<currency>[$€£¥])\s*(?P<inner>[+-])?)?"
++    r"(?:(?P<sign>[+-])\s*)?(?:(?P<currency>[$€£¥]|\b(?:USD|EUR|GBP)(?=\s*\d))\s*(?P<inner>[+-])?)?"
+     r"(?P<value>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
+     r"(?:\s*(?P<scale>thousand\b|million\b|billion\b|trillion\b|万|亿|兆))?"
+     r"(?:\s*(?P<unit>%|percentage points?\b|percent\b|USD\b|EUR\b|GBP\b|"
+-    r"°[CF]|km\b|kg\b|cm\b|mm\b|m\b|ft\b|bps\b|元|美元|票|人))?", re.I)
++    r"°[CF]|lbs?\b|欧元|英镑|km\b|kg\b|cm\b|mm\b|m\b|ft\b|bps\b|元|美元|票|人))?", re.I)
+ 
+ 
+ def numbers(text):
+@@ -46,18 +46,24 @@
+     return [m[0].strip() for m in TOKEN.finditer(text)]
+ 
+ 
+-def value_key(token):
++UNITS = {"percent": "%", "美元": "usd", "欧元": "eur", "英镑": "gbp",
++         "$": "usd", "€": "eur", "£": "gbp", "lbs": "lb"}
++
++
++def value_key(token, column_scale=""):
++    token = unicodedata.normalize("NFKC", token).replace("−", "-").strip()
+     m = TOKEN.fullmatch(token)
+     if not m:
+         return None
+     value = Decimal(m["value"].replace(",", ""))
+-    exponent = SCALE.get((m["scale"] or "").lower(), 0)
++    exponent = SCALE.get((m["scale"] or column_scale).lower(), 0)
+     # Construct from digits to avoid rounding through the Decimal context.
+     _, digits, power = value.as_tuple()
+     value = Decimal((0, digits, power + exponent))
+     unit = (m["unit"] or "").lower()
+-    unit = {"percent": "%", "美元": "usd"}.get(unit, unit)
+-    prefix = {"$": "usd", "€": "eur", "£": "gbp"}.get(m["currency"], m["currency"] or "")
++    unit = UNITS.get(unit, unit)
++    prefix = (m["currency"] or "").lower()
++    prefix = UNITS.get(prefix, prefix)
+     return (m["sign"] or m["inner"] or "", value, prefix if prefix == unit else prefix + unit)
+ 
+ 
+@@ -67,7 +73,28 @@
+ 
+ def number_in(token, values):
+     key = value_key(token)
+-    return key is not None and key in values
++    if not key:
++        return False
++    sign, value, unit = key
++    # Only currency labels may be implicit. Scale and sign are already exact.
++    return key in values or (unit in {"usd", "eur", "gbp"} and (sign, value, "") in values)
++
++
++def csv_values(rows):
++    values = set()
++    for column, header in enumerate(rows[0]):
++        labels = re.findall(r"(?<![a-z])(?:usd|eur|gbp|kg|lbs?|percent)(?![a-z])|美元|欧元|英镑|[$€£%]",
++                            unicodedata.normalize("NFKC", header).lower())
++        units = {UNITS.get(x, x) for x in labels}
++        scales = re.findall(r"(?<![a-z])(?:thousand|million|billion|trillion)(?![a-z])|万|亿|兆", header.lower())
++        scale = scales[0] if len(scales) == 1 else ""
++        for row in rows[1:]:
++            for n in numbers(row[column]):
++                sign, value, unit = value_key(n, scale)
++                if not unit and units:
++                    unit = next(iter(units)) if len(units) == 1 else "ambiguous"
++                values.add((sign, value, unit))
++    return values
+ 
+ 
+ def quotes_in(text):
+@@ -113,7 +140,7 @@
+             return errors + ["invalid CSV"]
+         if len(rows) < 2 or len(rows[0]) < 2 or any(len(r) != len(rows[0]) for r in rows):
+             return errors + ["missing CSV records"]
+-        values = {value_key(n) for row in rows for cell in row for n in numbers(cell)}
++        values = csv_values(rows)
+     else:
+         values = source_values(text)
+     missing = [n for n in numbers(body) if not number_in(n, values)]
+--- a/tools/test_p0.py
++++ b/tools/test_p0.py
+@@ -14,12 +14,12 @@
+ 
+ def agent_functions():
+     tree = ast.parse((ROOT / "agent.py").read_text())
+-    names = {"evidence_text", "run_market", "verify", "check_item"}
++    names = {"assess_candidate", "ask_json", "evidence_text", "run_market", "verify", "check_item"}
+     tree.body = [node for node in tree.body if
+                  (isinstance(node, ast.FunctionDef) and node.name in names) or
+                  (isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "VERIFY_PROMPT")]
+     scope = dict(vars(e), re=re, json=json, now=datetime(2026, 12, 27), NOTE_MAX=6000, MIN_IMPACT=4,
+-                 VERIFY_MODEL="offline", MODEL_ORDER="groq", JUDGE_MODEL="offline",
++                 GROQ_MODELS=[], VERIFY_MODEL="offline", MODEL_ORDER="groq", JUDGE_MODEL="offline",
+                  JUDGE_PROMPT="draft", LAST_MODEL={"name": "offline"})
+     exec(compile(tree, "agent.py", "exec"), scope)
+     return scope
+@@ -45,6 +45,56 @@
+         self.assertTrue(e.number_in("1亿", e.source_values("100000000")))
+         self.assertEqual(e.numbers("gate 9 frame 5 top 8 top 3 −2"), ["9", "5", "8", "3", "-2"])
+ 
++    def test_formats(self):
++        for a, b in [("47,159.55 USD", "47159.55"), ("$47,159.55", "47159.55"),
++                     ("USD 5", "5美元"), ("5美元", "$5"), ("1,234", "1234"),
++                     ("4％", "4 percent"), ("4 percent", "4%")]:
++            self.assertTrue(e.number_in(a, e.source_values(b)), (a, b))
++        for a, b in [("5 USD", "5 EUR"), ("$5", "EUR 5"), ("5 kg", "5 lb"),
++                     ("5 lb", "5 kg"), ("1 billion USD", "1"), ("1亿", "1万"),
++                     ("1", "1 billion"), ("4%", "0.04")]:
++            self.assertFalse(e.number_in(a, e.source_values(b)), (a, b))
++
++    def test_csv_currency(self):
++        for header in ("price", "price_USD", "price (EUR)"):
++            data = header + ",item\n47159.55,A"
++            sub = dict(url=URL, kind="DATA", note="47,159.55 USD", csv=data)
++            self.assertEqual(bool(e.material_errors(sub, data)), "EUR" in header)
++
++    def test_fallback(self):
++        env = agent_functions()
++        calls = []
++        env.update(groq=lambda *a: calls.append("groq") or "",
++                   gemini=lambda *a: calls.append("gemini") or json.dumps(review(TEXT)))
++        self.assertEqual(env["verify"](dict(question="Q"), dict(url=URL, note=NOTE), TEXT), [])
++        self.assertEqual(calls, ["groq", "groq", "gemini"])
++
++    def test_retry(self):
++        for verdict in (review(TEXT), {"ok": False}):
++            env = agent_functions()
++            answers = iter([{}, {}, verdict])
++            def ask(prompt, *args, **kwargs):
++                if prompt == "draft":
++                    return dict(submit=True, source_index=0, note="League " * 30 + NOTE,
++                                impact=5, direction="yes")
++                return next(answers)
++            src = dict(url=URL, kind="PAGE", title="draft", text=TEXT, cov=1, date=None)
++            env.update(ask_json=ask, gather=lambda *a: [src], clean_note=lambda t: (t, []),
++                       page_text=lambda *a: TEXT, via_group=lambda s: "news", parse_time=lambda t: None,
++                       locked_direction=lambda *a: None, market_history=lambda *a: [], sentences=lambda t: [])
++            state = {"v2": {}}
++            def run():
++                return env["run_market"](dict(address="m", question="Q"), {}, state, [])
++            for _ in range(2):
++                self.assertNotIn("sub", run())
++                state = json.loads(json.dumps(state))
++                queued = state["v2"]["m"]["pending_review"]["sub"]
++                env["gather"] = lambda *a: self.fail("redrafted")
++            result = run()
++            self.assertEqual(result["sub"], queued)
++            self.assertEqual(bool(result["problems"]), not verdict["ok"])
++            self.assertNotIn("pending_review", state["v2"]["m"])
++
+     def test_quotes_and_missing(self):
+         sub = dict(url=URL, kind="PAGE", note='“甲” 「乙」 "yes" 1 2 3 4 5 6')
+         for text in ["甲 yes 1 2 3 4 5 6", "甲 乙 yes 1 2 3 4 5"]:
