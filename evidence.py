@@ -200,14 +200,38 @@ def retrieval_date(sub, src):
 def dates_located(body, spans):
     # Never assemble a date from unrelated numbers or across review spans.
     dates = set()
+    dated_days = set()
     for span in spans:
         for raw in FACT_DATE.findall(span):
             key = date_key(raw)
-            if key is not None:
-                dates.add(key)
-                if isinstance(key, tuple):
-                    dates.add(key[-2:])
-    return all(date_key(raw) in dates for raw in FACT_DATE.findall(body))
+            if key is None:
+                continue
+            dates.add(key)
+            if isinstance(key, tuple) and len(key) == 3:
+                dated_days.add(key[1:])
+    for raw in FACT_DATE.findall(body):
+        key = date_key(raw)
+        if key in dates:
+            continue
+        if not isinstance(key, tuple):
+            return False
+        if len(key) == 2:
+            if key not in dated_days:
+                return False
+        elif key[1:] not in dates or key[1:] in dated_days:
+            return False
+    return True
+
+
+def claim_numbers(body):
+    # Date validation handles the year. Keep standalone years in numeric checks.
+    def omit_year(match):
+        raw = match[0]
+        key = date_key(raw)
+        if isinstance(key, tuple) and len(key) == 3:
+            return " " + raw[5:]
+        return raw
+    return numbers(FACT_DATE.sub(omit_year, body))
 
 
 def material_errors(sub, text):
@@ -228,7 +252,7 @@ def material_errors(sub, text):
         values = source_values(text)
     if not dates_located(body, [text]):
         errors.append("unsupported fact date")
-    missing = [n for n in numbers(body) if not number_in(n, values)]
+    missing = [n for n in claim_numbers(body) if not number_in(n, values)]
     if missing:
         errors.append(f"unsupported numbers: {missing[:6]}")
     if body.count('"') % 2 or any(body.count(a) != body.count(b) for a, b in
@@ -289,12 +313,13 @@ def review_errors(review, note, text, attached=False):
         if not isinstance(spans, list) or not spans or any(
                 not isinstance(s, str) or not s.strip() or s not in text for s in spans):
             return [f"missing source location {index}"]
-        if not dates_located(parts[index], spans):
+        # A review excerpt may have omitted a conflicting year.
+        if not dates_located(parts[index], spans) or not dates_located(parts[index], [text]):
             return [f"unlocated date {index}"]
         values = set().union(*(source_values(span) for span in spans))
         if attached:
             values.update(csv_rate_aliases(text, spans))
-        if any(not number_in(n, values) for n in numbers(parts[index])):
+        if any(not number_in(n, values) for n in claim_numbers(parts[index])):
             return [f"unlocated number {index}"]
         if any(not any(q in s for s in spans) for q in quotes_in(parts[index])):
             return [f"unlocated quote {index}"]

@@ -90,7 +90,21 @@ class Tests(unittest.TestCase):
                 self.assertEqual(e.review_errors(review(text), note, text), ["unlocated date 0"])
         self.assertFalse(e.dates_located("12月2日", ["12월", "2일"]))
         self.assertFalse(e.dates_located("2月30日", ["2월 30일"]))
-        self.assertFalse(e.dates_located("2026年12月2日", ["2026", "12월 2일"]))
+
+    def test_yearless_source(self):
+        note = NOTE.replace("2026-12-27", "2026-12-02")
+        for source, accepted in (("12월 2일", True), ("2025년 12월 2일", False),
+                                 ("12월 2일, 2025년 12월 2일", False), ("12월 3일", False)):
+            with self.subTest(source=source):
+                text = TEXT.replace("2026-12-27", source)
+                sub = dict(url=URL, kind="PAGE", note=note)
+                self.assertEqual(not e.material_errors(sub, text), accepted)
+                self.assertEqual(not e.review_errors(review(text), note, text), accepted)
+        self.assertEqual(e.review_errors(review("12월 2일 Team A scored 9 points"), note,
+                                         "League 2025년 12월 2일 Team A scored 9 points"),
+                         ["unlocated date 0"])
+        self.assertIn("2026", e.claim_numbers("2026 items on 2026-12-02"))
+        self.assertFalse(e.dates_located("2026-02-29", ["2월 29일"]))
 
     def test_spliced_quote(self):
         for dots in ("...", "…"):
