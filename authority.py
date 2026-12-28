@@ -112,7 +112,7 @@ def _bing(q: str, n: int = 12) -> list[dict]:
 
 
 def search(question: str, queries: list[str], since: datetime | None = None, max_out: int = 8,
-           bing=_bing) -> list[dict]:
+           bing=_bing, raw: bool = False) -> list[dict]:
     """Site-restricted news search over the question's authoritative outlets. Up to 3 Bing calls:
     local-language query on local outlets+official, English query on local+global outlets.
     Returns [{title,url,date,tier,via='authority'}], newest first, only authoritative hosts, date >= since."""
@@ -120,8 +120,23 @@ def search(question: str, queries: list[str], since: datetime | None = None, max
     local = [d for cc in countries(question) for d in COUNTRIES[cc][1][:5] + COUNTRIES[cc][2][:3]]
     qs = [q for q in queries if isinstance(q, str) and q.strip()] or [question[:120]]
     # years/numbers make site-restricted searches miss reports that do not repeat them
-    strip = lambda q: " ".join(w for w in q.split() if not re.fullmatch(r"\d+[월일年月日]?|소식|news", w)) or q
+    strip = lambda q: " ".join(w for w in q.split() if not re.fullmatch(r"\d+[년월일年月日]?|소식|news", w)) or q
     natives = [strip(q) for q in qs if re.search(r"[^\x00-\x7f]", q)][:2]   # local-language queries
+    # local press wording differs from the model's: Korean media say 가상자산 (virtual assets), not 암호화폐
+    for q in list(natives):
+        v = q
+        for a, b in SYNONYMS.items():
+            v = v.replace(a, b)
+        if v != q and v not in natives:
+            natives.insert(0, v)
+    natives = natives[:2]
+    if not natives:   # model gave none (or failed): translate the English query, no model needed
+        for cc in countries(question):
+            if cc in LANG:
+                t = translate(strip(next((q for q in qs if not re.search(r"[^\x00-\x7f]", q)), question[:120])), LANG[cc])
+                if t:
+                    natives = [t]
+                break
     english = strip(next((q for q in qs if not re.search(r"[^\x00-\x7f]", q)), question[:120]))
     plan = [(q, local) for q in natives] if local else []
     plan.append((english, (local[:4] + major[:6]) if local else major[:8]))
@@ -130,7 +145,7 @@ def search(question: str, queries: list[str], since: datetime | None = None, max
         sites = " OR ".join(f"site:{d}" for d in dict.fromkeys(g))
         for it in bing(f"{q} ({sites})"):
             t = authority_tier(it["url"])
-            if not t or it["url"] in seen:
+            if not t or it["url"] in seen or (not raw and not is_article(it["url"])):
                 continue
             if since and it["date"] and it["date"] < since:
                 continue
@@ -138,27 +153,108 @@ def search(question: str, queries: list[str], since: datetime | None = None, max
             out.append(dict(it, tier=t, via="authority", rel=_rel(it["title"], question, qs)))
     # most relevant first (title words shared with the question/queries), then newest
     out.sort(key=lambda x: (-x["rel"], -(x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp()))
-    return [x for x in out if x["rel"] >= 2][:max_out]
+    if raw:   # unfiltered (replay compares filters on identical results)
+        return out
+    return [x for x in out if on_topic(x["title"], question, qs)][:max_out]
 
 
 _STOP = {"will", "the", "be", "of", "in", "on", "by", "a", "an", "to", "or", "and", "for", "at", "its", "than",
-         "before", "after", "with", "from", "is", "this", "that", "2026", "2027", "new", "again"}
+         "before", "after", "with", "from", "is", "this", "that", "2026", "2027", "new", "again", "any", "more",
+         "least", "per", "has", "have", "are", "was", "were", "not", "who", "what", "when", "how", "into", "over",
+         "under", "above", "below", "about", "his", "her", "their", "after", "official", "officially", "says",
+         "say", "said", "report", "reports", "news", "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug",
+         "sep", "oct", "nov", "dec", "january", "february", "march", "april", "june", "july", "august",
+         "september", "october", "november", "december"}
+
+# Pages that are not a report of one event: live blogs, tables, data/graphics pages, tag/topic hubs.
+NON_ARTICLE = re.compile(r"/(live|livecoverage|live-updates|liveblog|graphics|interactive|table|tables|standings|"
+                         r"tearsheet|quote|quotes|markets/data|data|tag|tags|topic|topics|hub|video|videos|podcasts?)"
+                         r"(/|$|-)|[?&]s=", re.I)
 
 
-def _words(s):
-    return set(re.findall(r"[a-z0-9]{3,}|[\uac00-\ud7a3]{2,}|[\u3040-\u30ff\u4e00-\u9fff]{2,}", s.lower())) - _STOP
+def is_article(url: str) -> bool:
+    return not NON_ARTICLE.search(urllib.parse.urlparse(url).path + ("?" + urllib.parse.urlparse(url).query
+                                                                         if urllib.parse.urlparse(url).query else ""))
 
 
 _CJK = re.compile(r"[\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]{2,}")
+_LAT = re.compile(r"[a-z0-9]{3,}")
+
+
+def _words(s):
+    return set(_LAT.findall(s.lower()) + _CJK.findall(s)) - _STOP
+
+
+def _entities(question, qs):
+    """Proper names: capitalized words in the question/English queries (not sentence-initial 'Will')."""
+    ents = set()
+    for t in [question] + [q for q in qs if not re.search(r"[^\x00-\x7f]", q)]:
+        ents |= {re.sub(r"['’]s$|[.'’&-]+$", "", w.lower()) for w in re.findall(r"(?<!^)(?<![.?!] )\b[A-Z][A-Za-z0-9'’&.-]{2,}", t)}
+        ents |= {w.lower() for w in re.findall(r"\b[A-Z]{2,}[0-9]*\b", t)}
+    return ents - _STOP - GENERIC_CAPS
+
+
+# capitalized but not a name: acronyms/titles that appear in many unrelated stories
+GENERIC_CAPS = {"ipo", "ceo", "cfo", "gdp", "cpi", "ppi", "etf", "usd", "eur", "gbp", "utc", "est", "pst", "gmt",
+                "q1", "q2", "q3", "q4", "fy", "yoy", "mom", "pm", "mp", "ai", "llm", "api", "app", "inc", "ltd",
+                "corp", "co", "plc", "llc", "dec", "nov", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep",
+                "oct", "after", "before", "per", "nasdaq", "nyse", "game", "match", "round", "week", "house", "bank"}
+
+
+def _stem(w):
+    if _CJK.fullmatch(w):
+        return w
+    for suf, n in (("ing", 6), ("ed", 5), ("es", 5), ("s", 4)):
+        if w.endswith(suf) and len(w) >= n:
+            return w[: -len(suf)]
+    return w
+
+
+def rel_detail(title, question, qs):
+    """(latin content words shared, CJK words shared, latin non-entity words shared, entities shared, question has
+    entities). Latin words are compared stemmed (elect/elected). For Korean/Japanese/Chinese a query word counts
+    when it appears inside the title (particles and compounds stick to words there), and vice versa."""
+    keys = _words(question) | {w for q in qs for w in _words(q)}
+    skeys = {_stem(w) for w in keys if not _CJK.fullmatch(w)}
+    ents = {_stem(e) for e in _entities(question, qs)}
+    lat = {_stem(w) for w in _LAT.findall(title.lower()) if w not in _STOP} & skeys
+    cjk_keys = {w for w in keys if _CJK.fullmatch(w)}
+    cjk_title = set(_CJK.findall(title))
+    cjk = sum(1 for k in cjk_keys if k in title or any(t in k for t in cjk_title))
+    return len(lat), cjk, len(lat - ents), len(lat & ents), bool(ents)
+
+
+def on_topic(title, question, qs):
+    """English titles: when the question names someone/something (capitalized words), the title must share one of
+    those names plus at least one more content word (a name alone is not on-topic; a topic word without the name
+    is usually another story: DeepSeek IPO for an Anthropic IPO question), or 3+ shared non-name words (another
+    country banning smart glasses). Questions without names: 3+ shared words. Korean/Japanese/Chinese titles:
+    2 shared words, or 1 plus 1 Latin word such as GDP (not held to the English count)."""
+    lat, cjk, nonent, ent, has_ents = rel_detail(title, question, qs)
+    if _CJK.search(title):
+        return cjk >= 2 or (cjk >= 1 and lat >= 1)
+    if nonent >= 3:          # strong topic overlap even without the name ("another country bans smart glasses")
+        return True
+    if has_ents:
+        return ent >= 1 and lat >= 2
+    return lat >= 3
 
 
 def _rel(title, question, qs):
-    """Shared words; for Korean/Japanese/Chinese, a query word counts when it appears inside the title
-    (particles and compounds stick to words there), and vice versa."""
-    keys = _words(question) | {w for q in qs for w in _words(q)}
-    tl = title.lower()
-    n = len({w for w in _words(title) if not _CJK.fullmatch(w)} & keys)
-    cjk_keys = {w for w in keys if _CJK.fullmatch(w)}
-    cjk_title = set(_CJK.findall(title))
-    n += sum(1 for k in cjk_keys if k in tl or any(len(t) >= 2 and t in k for t in cjk_title))
-    return n
+    lat, cjk, *_ = rel_detail(title, question, qs)
+    return lat + cjk
+
+
+def translate(text: str, target: str) -> str:
+    """No-model fallback for a local-language query (Google Translate public endpoint, no key)."""
+    try:
+        r = httpx.get("https://translate.googleapis.com/translate_a/single",
+                      params={"client": "gtx", "sl": "en", "tl": target, "dt": "t", "q": text[:300]}, timeout=10)
+        return "".join(seg[0] for seg in r.json()[0] if seg and seg[0])
+    except Exception:
+        return ""
+
+
+SYNONYMS = {"암호화폐": "가상자산", "가상화폐": "가상자산", "仮想通貨": "暗号資産", "加密货币": "虚拟货币"}
+
+LANG = {"KR": "ko", "JP": "ja", "CN": "zh-CN", "DE": "de", "FR": "fr"}

@@ -502,6 +502,8 @@ QUERY_PROMPT = """You help an evidence agent for a prediction market. Write 4 sh
 NEW facts from the last few days that bear on the outcome: scheduled catalysts (votes, earnings, launches, hearings),
 official statements, filings, local reports. At least 2 queries in the local language of the country involved
 (Korean, Chinese, Japanese, German, French, Spanish, Russian, Ukrainian...) when the topic is local or non-US.
+Local-language queries use the words local newspapers put in headlines, not a literal translation (Korean press
+writes 가상자산 과세 유예 for "crypto tax delay", not 암호화폐 양도소득세 연기), and no years or dates.
 
 Market: {q}
 Resolution: {crit}

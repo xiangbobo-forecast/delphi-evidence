@@ -38,17 +38,51 @@ STOP = {"will", "the", "be", "of", "in", "on", "by", "a", "an", "to", "or", "and
         "before", "after", "with", "from", "is", "this", "that", "higher", "lower", "above", "below", "2026", "2027"}
 
 
+CACHE = Path(os.environ.get("QUERY_CACHE", "/tmp/source_replay_queries.json"))
+_cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+
+
+POOL = {}
+STATS = {"cache_hits": 0, "model_calls": 0, "stopped": ""}
+MAX_CALLS = int(os.environ.get("REPLAY_MAX_CALLS", "90"))        # hard cap per run
+MIN_REMAINING = int(os.environ.get("REPLAY_MIN_REMAINING", "10"))  # stop early when the model's daily quota gets low
+LIVE_MODELS = {"openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"}  # the live bot's models: never here
+
+
 def queries(q):
+    # cached so reruns use identical queries and spend no model quota; the replay model is NOT one the live
+    # bot uses (gpt-oss-20b has only 100 requests/day on Groq's free tier and belongs to the live bot)
+    if q in _cache:
+        STATS["cache_hits"] += 1
+        return _cache[q]
+    if STATS["stopped"] or STATS["model_calls"] >= MAX_CALLS:
+        STATS["stopped"] = STATS["stopped"] or f"hard cap {MAX_CALLS}"
+        return [q[:120]]
+    out = _queries(q)
+    if out != [q[:120]]:
+        _cache[q] = out
+        CACHE.write_text(json.dumps(_cache, ensure_ascii=False, indent=0))
+    return out
+
+
+def _queries(q):
     key = os.environ.get("GROQ_API_KEY")
+    model = os.environ.get("REPLAY_QUERY_MODEL", "openai/gpt-oss-safeguard-20b")
+    if model in LIVE_MODELS:
+        raise SystemExit(f"{model} belongs to the live bot; pick another REPLAY_QUERY_MODEL")
     if not key:
         return [q[:120]]
     for _ in range(3):
         try:
             r = httpx.post("https://api.groq.com/openai/v1/chat/completions", headers={"Authorization": f"Bearer {key}"},
-                           json={"model": "openai/gpt-oss-20b", "temperature": 0.2,
+                           json={"model": model, "temperature": 0.2,
                                  "response_format": {"type": "json_object"},
                                  "messages": [{"role": "user", "content": QUERY_PROMPT.format(q=q, today=NOW.date())}]},
                            timeout=60)
+            STATS["model_calls"] += 1
+            rem = r.headers.get("x-ratelimit-remaining-requests")
+            if rem is not None and int(rem) < MIN_REMAINING:
+                STATS["stopped"] = f"daily quota low ({rem} left)"
             if r.status_code == 429:
                 time.sleep(min(float(r.headers.get("retry-after", 10) or 10), 30))
                 continue
@@ -95,7 +129,7 @@ def on_topic(title, q, qs):
 
 
 def auth_hits(items, q, qs):
-    return [it for it in items if authority.authority_tier(it["url"]) and authority._rel(it["title"], q, qs) >= 2]
+    return [it for it in items if authority.authority_tier(it["url"]) and authority.is_article(it["url"]) and authority.on_topic(it["title"], q, qs)]
 
 
 def main():
@@ -111,6 +145,7 @@ def main():
             if m.get("question") and m["question"] not in seen:
                 seen.add(m["question"])
                 qs_all.append(("open", m["question"]))
+    qs_all.sort(key=lambda gq: gq[0] != "open")   # open markets (incl. Korea) first
     done = set(os.environ.get("SKIP_FILE") and [json.loads(l)["q"] for l in open(os.environ["SKIP_FILE"]) if l.startswith("{")] or [])
     qs_all = [(g, q) for g, q in qs_all if q[:110] not in done]
     from concurrent.futures import ThreadPoolExecutor
@@ -122,20 +157,32 @@ def main():
         old = []
         for x in qs:
             old += bing_old(x) + gdelt_old(x)
-        new_extra = authority.search(q, qs, since=NOW - timedelta(days=45))
-        ho = auth_hits(old, q, qs)
-        hn = ho + [x for x in auth_hits(new_extra, q, qs) if x["url"] not in {h["url"] for h in ho}]
-        return grp, ho, hn, q
+        raw = authority.search(q, qs, since=NOW - timedelta(days=45), raw=True)
+        pool = [dict(x) for x in old] + raw
+        seen = set()
+        pool = [x for x in pool if not (x["url"] in seen or seen.add(x["url"]))]
+        auth = [x for x in pool if authority.authority_tier(x["url"])]
+        v2 = [x for x in auth if authority._rel(x["title"], q, qs) >= 2]                      # previous filter
+        v3 = [x for x in auth if authority.is_article(x["url"]) and authority.on_topic(x["title"], q, qs)]
+        oldset = {x["url"] for x in old}
+        ho = [x for x in v3 if x["url"] in oldset]
+        hn = v3
+        POOL[q] = {"qs": qs, "auth": [(x["url"], x["title"], str(x.get("date"))[:10], x["url"] in oldset) for x in auth]}
+        return grp, ho, hn, q, v2, [x for x in v2 if x["url"] in oldset]
 
     with ThreadPoolExecutor(4) as ex:
-      for grp, ho, hn, q in ex.map(one, qs_all):
+      for grp, ho, hn, q, v2, v2o in ex.map(one, qs_all):
           tot[grp][0] += 1
           tot[grp][1] += bool(ho)
           tot[grp][2] += bool(hn)
           print(json.dumps({"grp": grp, "q": q[:110], "cc": authority.countries(q), "old_hit": bool(ho),
                             "new_hit": bool(hn), "old_n": len(ho), "new_n": len(hn),
-                            "new_links": [(x["url"][:90], str(x.get("date"))[:10]) for x in hn[:3]]}, ensure_ascii=False),
+                            "new_links": [(x["url"][:90], str(x.get("date"))[:10], x["title"][:90]) for x in hn[:3]],
+                          "v2_hit": bool(v2), "v2_old_hit": bool(v2o),
+                          "v2_links": [(x["url"][:90], str(x.get("date"))[:10], x["title"][:90]) for x in v2[:3]]}, ensure_ascii=False),
                 flush=True)
+    print("QUERY_STATS", json.dumps(STATS))
+    Path(os.environ.get("POOL_OUT", "/tmp/source_replay_pool.json")).write_text(json.dumps(POOL, ensure_ascii=False))
     for g, (n, a, b) in tot.items():
         if n:
             print(f"SUMMARY {g}: markets {n}, old major/official on-topic hit {a} ({a/n:.0%}), new {b} ({b/n:.0%})")
