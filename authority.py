@@ -206,7 +206,10 @@ def _stem(w):
         return w
     for suf, n in (("ing", 6), ("ed", 5), ("es", 5), ("s", 4)):
         if w.endswith(suf) and len(w) >= n:
-            return w[: -len(suf)]
+            w = w[: -len(suf)]
+            if suf in ("ing", "ed") and len(w) >= 3 and w[-1] == w[-2] and w[-1] not in "aeiouls":
+                w = w[:-1]          # banned -> ban, planned -> plan
+            return w
     return w
 
 
@@ -224,7 +227,33 @@ def rel_detail(title, question, qs):
     return len(lat), cjk, len(lat - ents), len(lat & ents), bool(ents)
 
 
+_FOREIGN = re.compile(r"[àâçéèêëîïôûùüÿœæäöüß]|\b(le|la|les|des|du|une|et|au|aux|der|die|das|und|ein|eine|mit|von|zum|zur|el|los|las|del|y|en)\b", re.I)
+_TCACHE: dict = {}
+
+
+def english_title(title: str) -> str:
+    """French/German/Spanish... headline -> English (no model, cached) so it can be compared with an English
+    question. CJK titles are compared directly with the local-language queries instead."""
+    if _CJK.search(title) or len(_FOREIGN.findall(title)) < 2:
+        return title
+    if title not in _TCACHE:
+        try:
+            r = httpx.get("https://translate.googleapis.com/translate_a/single",
+                          params={"client": "gtx", "sl": "auto", "tl": "en", "dt": "t", "q": title[:300]}, timeout=10)
+            _TCACHE[title] = "".join(seg[0] for seg in r.json()[0] if seg and seg[0]) or title
+        except Exception:
+            _TCACHE[title] = title
+    return _TCACHE[title]
+
+
 def on_topic(title, question, qs):
+    """Checked on the headline as published (matches local-language queries) and, for a French/German/Spanish...
+    headline, on its English translation too (matches the English question); either passing counts."""
+    en = english_title(title)
+    return _on_topic(title, question, qs) or (en != title and _on_topic(en, question, qs))
+
+
+def _on_topic(title, question, qs):
     """English titles: when the question names someone/something (capitalized words), the title must share one of
     those names plus at least one more content word (a name alone is not on-topic; a topic word without the name
     is usually another story: DeepSeek IPO for an Anthropic IPO question), or 3+ shared non-name words (another
