@@ -118,23 +118,47 @@ def search(question: str, queries: list[str], since: datetime | None = None, max
     Returns [{title,url,date,tier,via='authority'}], newest first, only authoritative hosts, date >= since."""
     major, official = domains_for(question)
     local = [d for cc in countries(question) for d in COUNTRIES[cc][1][:5] + COUNTRIES[cc][2][:3]]
-    groups = [local or major[:8], major[:8]]
-    qs = [q for q in queries if isinstance(q, str) and q.strip()][:2] or [question[:120]]
+    qs = [q for q in queries if isinstance(q, str) and q.strip()] or [question[:120]]
+    # years/numbers make site-restricted searches miss reports that do not repeat them
+    strip = lambda q: " ".join(w for w in q.split() if not re.fullmatch(r"\d+[월일年月日]?|소식|news", w)) or q
+    natives = [strip(q) for q in qs if re.search(r"[^\x00-\x7f]", q)][:2]   # local-language queries
+    english = strip(next((q for q in qs if not re.search(r"[^\x00-\x7f]", q)), question[:120]))
+    plan = [(q, local) for q in natives] if local else []
+    plan.append((english, (local[:4] + major[:6]) if local else major[:8]))
     seen, out = set(), []
-    calls = 0
-    for q in qs:
-        for g in groups:
-            if calls >= 3 or not g:
-                break
-            sites = " OR ".join(f"site:{d}" for d in dict.fromkeys(g))
-            calls += 1
-            for it in bing(f"{q} ({sites})"):
-                t = authority_tier(it["url"])
-                if not t or it["url"] in seen:
-                    continue
-                if since and it["date"] and it["date"] < since:
-                    continue
-                seen.add(it["url"])
-                out.append(dict(it, tier=t, via="authority"))
-    out.sort(key=lambda x: -(x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp())
-    return out[:max_out]
+    for q, g in plan[:3]:
+        sites = " OR ".join(f"site:{d}" for d in dict.fromkeys(g))
+        for it in bing(f"{q} ({sites})"):
+            t = authority_tier(it["url"])
+            if not t or it["url"] in seen:
+                continue
+            if since and it["date"] and it["date"] < since:
+                continue
+            seen.add(it["url"])
+            out.append(dict(it, tier=t, via="authority", rel=_rel(it["title"], question, qs)))
+    # most relevant first (title words shared with the question/queries), then newest
+    out.sort(key=lambda x: (-x["rel"], -(x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp()))
+    return [x for x in out if x["rel"] >= 2][:max_out]
+
+
+_STOP = {"will", "the", "be", "of", "in", "on", "by", "a", "an", "to", "or", "and", "for", "at", "its", "than",
+         "before", "after", "with", "from", "is", "this", "that", "2026", "2027", "new", "again"}
+
+
+def _words(s):
+    return set(re.findall(r"[a-z0-9]{3,}|[\uac00-\ud7a3]{2,}|[\u3040-\u30ff\u4e00-\u9fff]{2,}", s.lower())) - _STOP
+
+
+_CJK = re.compile(r"[\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]{2,}")
+
+
+def _rel(title, question, qs):
+    """Shared words; for Korean/Japanese/Chinese, a query word counts when it appears inside the title
+    (particles and compounds stick to words there), and vice versa."""
+    keys = _words(question) | {w for q in qs for w in _words(q)}
+    tl = title.lower()
+    n = len({w for w in _words(title) if not _CJK.fullmatch(w)} & keys)
+    cjk_keys = {w for w in keys if _CJK.fullmatch(w)}
+    cjk_title = set(_CJK.findall(title))
+    n += sum(1 for k in cjk_keys if k in tl or any(len(t) >= 2 and t in k for t in cjk_title))
+    return n

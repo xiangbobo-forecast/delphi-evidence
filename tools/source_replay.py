@@ -95,7 +95,7 @@ def on_topic(title, q, qs):
 
 
 def auth_hits(items, q, qs):
-    return [it for it in items if authority.authority_tier(it["url"]) and on_topic(it["title"], q, qs)]
+    return [it for it in items if authority.authority_tier(it["url"]) and authority._rel(it["title"], q, qs) >= 2]
 
 
 def main():
