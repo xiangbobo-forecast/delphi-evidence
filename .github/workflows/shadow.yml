@@ -1,7 +1,7 @@
 name: shadow-p0
 on:
   schedule:
-    - cron: "18,48 * * * *"   # twice hourly (GitHub drops many);; avoids Metaculus :11/:41 and mine :03/:33
+    - cron: "3,18,33,48 * * * *"   # twice hourly (GitHub drops many);; avoids Metaculus :11/:41 and mine :03/:33
   workflow_dispatch:
 concurrency: { group: mine, cancel-in-progress: false }
 permissions: { contents: write }
