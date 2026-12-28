@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from primary import primary_blocks
 import keenable
+import authority
 from evidence import BLOCK_DOMAINS, blocked, domain, material_errors, visible_body, review_errors, claims, FACT_DATE, retrieval_date
 
 API = "https://delphi.fyi/v1"
@@ -96,6 +97,8 @@ UA = "Mozilla/5.0 (compatible; xiangbobo-evidence/2.0; research agent)"
 now = datetime.now(timezone.utc)
 START = time.time()
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET_SEC", str(20 * 60)))
+AUTH_SEARCH = os.environ.get("AUTH_SEARCH", "1") != "0"   # site-restricted search of major outlets/official sites, no time window
+AUTH_MAX_AGE_DAYS = int(os.environ.get("AUTH_MAX_AGE_DAYS", "45"))  # how old an authoritative report may be
 KEENABLE_MAX = int(os.environ.get("KEENABLE_MAX_CANDS", "12"))  # Keenable search hits added per deep-checked market (KEENABLE=0 = off)
 KEENABLE_SCAN = os.environ.get("KEENABLE_SCAN", "1") != "0"      # 1 Keenable news search on EVERY open market each run
 # Budget (free tier ~100k requests/month, shared with the Metaculus bot): scan ~30 + deep 3x4 = ~45 calls/run;
@@ -405,6 +408,9 @@ def tier(url: str, m: dict) -> str:
         return "official"
     if any(h == d or h.endswith("." + d) for d in MAJOR_DOMAINS):
         return "major"
+    at = authority.authority_tier(url)
+    if at:
+        return at
     return "other"
 
 
@@ -707,18 +713,23 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
     if kc:
         log(f"  keenable: {len(kc)} candidate links")
     kurls = {keenable.norm_url(x["url"]) for x in kc}
-    for res in results + [kc]:
+    ac = []
+    if AUTH_SEARCH:
+        ac = authority.search(m["question"], queries, since=now - timedelta(days=AUTH_MAX_AGE_DAYS))
+        log(f"  authority: {len(ac)} major/official links ({', '.join(authority.countries(m['question'])) or 'global'})")
+    for res in [ac] + results + [kc]:
         for it in res:
             u = it["url"]
             if not u or u in seen or blocked(u):
                 continue
             seen.add(u)
-            if it["date"] and it["date"] < fresh:
+            # authoritative reports may be older than the news window (settled facts), up to AUTH_MAX_AGE_DAYS
+            if it["date"] and it["date"] < fresh and it.get("via") != "authority":
                 continue
             cands.append(it)
     for it in cands:
         it["cov"] = sum(1 for c in cands if overlap(it["title"], c["title"]) >= 0.5)
-        it["tier"] = tier(it["url"], m)
+        it["tier"] = it.get("tier") or tier(it["url"], m)
     # primary sources first, then least covered, newest first
     cands.sort(key=lambda x: (TIER_RANK[x["tier"]], x["cov"], -(x["date"] or fresh).timestamp()))
     n_pages = 0
@@ -853,6 +864,10 @@ def assess_candidate(m, ms, mh, side, rec, sub, src):
         if result:
             rec = rec | {"review": json.loads(json.dumps(globals().get("LAST_REVIEW", {}), default=str))}
     ms.pop("pending_review", None)
+    # source excerpt for blind review packs (tools/blind_pack.py); never sent to Delphi
+    txt = locals().get("fresh") or src.get("text") or sub.get("csv") or ""
+    rec = rec | {"src": {"title": src.get("title"), "date": str(src.get("date") or ""), "tier": src.get("tier"),
+                         "via": src.get("via"), "text": txt[:3000]}}
     return rec | {"sub": sub, "problems": probs}
 
 
@@ -862,6 +877,8 @@ def via_group(src: dict) -> str:
     v = src.get("via", "")
     if v == "keenable":
         return "keenable"
+    if v == "authority":
+        return "authority"
     if src["kind"] == "DATA" or v in ("primary", "listed"):
         return "primary"
     return "other"
