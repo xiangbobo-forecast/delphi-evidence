@@ -161,8 +161,23 @@ def policy_errors(url, note, attachment=False, question="", source=""):
 
 
 FACT_DATE = re.compile(
-    r"(?<!\d)20\d\d-\d\d-\d\d(?!\d)|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b",
+    r"(?<!\d)20\d\d-\d\d-\d\d(?!\d)|"
+    r"(?<!\d)(?:\d{4}년[ \t]*)?\d{1,2}월[ \t]*\d{1,2}일|"
+    r"(?<!\d)(?:\d{4}年[ \t]*)?\d{1,2}月[ \t]*\d{1,2}日|"
+    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}, 20\d\d\b",
     re.I)
+
+
+def date_key(raw):
+    if not raw[0].isdigit():
+        return raw.lower()
+    parts = tuple(map(int, re.findall(r"\d+", raw)))
+    # A yearless February 29 is possible in a leap year.
+    try:
+        datetime(*(parts if len(parts) == 3 else (2000, *parts)))
+    except ValueError:
+        return None
+    return parts
 
 
 def retrieval_date(sub, src):
@@ -184,8 +199,15 @@ def retrieval_date(sub, src):
 
 def dates_located(body, spans):
     # Never assemble a date from unrelated numbers or across review spans.
-    dates = {d.lower() for span in spans for d in FACT_DATE.findall(span)}
-    return all(d.lower() in dates for d in FACT_DATE.findall(body))
+    dates = set()
+    for span in spans:
+        for raw in FACT_DATE.findall(span):
+            key = date_key(raw)
+            if key is not None:
+                dates.add(key)
+                if isinstance(key, tuple):
+                    dates.add(key[-2:])
+    return all(date_key(raw) in dates for raw in FACT_DATE.findall(body))
 
 
 def material_errors(sub, text):

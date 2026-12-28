@@ -70,6 +70,28 @@ class Tests(unittest.TestCase):
             self.assertTrue(e.review_errors(review(text), note, text + " 2026-12-27"))
         self.assertFalse(e.material_errors(sub, TEXT))
 
+    def test_korean_date_matching(self):
+        for source, claim in (("12월 2일", "12月2日"), ("12월02일에", "12월 2일"),
+                              ("2026년 12월 2일", "2026-12-02"), ("12月2日", "12월 2일")):
+            with self.subTest(source=source, claim=claim):
+                text = TEXT.replace("2026-12-27", source)
+                note = NOTE.replace("2026-12-27", claim)
+                self.assertTrue(e.FACT_DATE.search(note))
+                self.assertFalse(e.material_errors(dict(url=URL, kind="PAGE", note=note), text))
+                self.assertFalse(e.review_errors(review(text), note, text))
+
+    def test_korean_date_mismatch(self):
+        text = TEXT.replace("2026-12-27", "2025년 12월 2일, 2026년 11월 3일")
+        for claim in ("12月3日", "11월 2일", "2026-12-02", "2026年12月2日"):
+            with self.subTest(claim=claim):
+                note = NOTE.replace("2026-12-27", claim)
+                self.assertIn("unsupported fact date", e.material_errors(
+                    dict(url=URL, kind="PAGE", note=note), text))
+                self.assertEqual(e.review_errors(review(text), note, text), ["unlocated date 0"])
+        self.assertFalse(e.dates_located("12月2日", ["12월", "2일"]))
+        self.assertFalse(e.dates_located("2月30日", ["2월 30일"]))
+        self.assertFalse(e.dates_located("2026年12月2日", ["2026", "12월 2일"]))
+
     def test_spliced_quote(self):
         for dots in ("...", "…"):
             note = '"League' + dots + '9 points"'
