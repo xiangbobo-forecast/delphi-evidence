@@ -1,8 +1,9 @@
 # Delphi 证据提交战报（2026-12-19 重启后）
 
-更新：2026-12-29 11:51 UTC
+更新：2026-12-29 12:48 UTC
 
 - 试运行模式：每次最多 1 条，24 小时最多 1 条
+- **已暂停提交**：manipulation verdict 5bf313e8（2026-12-29T12:48）
 - 升档条件：本档以来（12-23 11:00 UTC）已判 2 条，manipulation 1 条；未满足（需 ≥10 条已判且 0 manipulation）
 - 重启后提交 17 条；结果分布：{"manipulation": 5, "accepted": 9, "unverifiable": 1, "duplicate": 1, "failed": 1}
 - 判定奖励合计 0.00 USDC.e（24 小时后到账；结算奖励另算）
