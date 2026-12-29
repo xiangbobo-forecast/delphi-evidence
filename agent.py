@@ -1009,6 +1009,8 @@ def main():
         log(f"market {m['address'][:10]} | {m['question'][:80]} | slots {es.get('remainingOnMarket')} pot {int(es.get('judgementPotRemainingBaseUnits') or 0)/1e6:.2f}")
         try:
             rec = run_market(m, es, json.loads(json.dumps(st)) if DRY_RUN else st, hist)
+            if DRY_RUN:   # shadow: run_market got a copy, so record the check here or every round re-picks the same markets
+                st["v2"].setdefault(m["address"], {"checks": 0, "subs": []})["last_checked"] = now.isoformat()
         except Stop:
             raise
         except Exception as e:
