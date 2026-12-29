@@ -155,7 +155,16 @@ def search(question: str, queries: list[str], since: datetime | None = None, max
     out.sort(key=lambda x: (-x["rel"], -(x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp()))
     if raw:   # unfiltered (replay compares filters on identical results)
         return out
-    return [x for x in out if on_topic(x["title"], question, qs)][:max_out]
+    passed = [x for x in out if on_topic(x["title"], question, qs)]
+    try:   # shadow-only relevance judge; fail-open (any problem keeps the word-rule result)
+        import judge
+        passed = judge.filter_items(question, passed, market=_JUDGE_MARKET[0])
+    except Exception:
+        pass
+    return passed[:max_out]
+
+
+_JUDGE_MARKET = [""]   # set by agent.py before search() so judge.jsonl rows carry the market id
 
 
 _STOP = {"will", "the", "be", "of", "in", "on", "by", "a", "an", "to", "or", "and", "for", "at", "its", "than",

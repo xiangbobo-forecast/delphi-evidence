@@ -1,0 +1,24 @@
+You check whether news headlines are evidence about specific prediction-market questions.
+Each headline already shares words with its question. Your only job is to catch headlines where the OBJECT has clearly changed:
+the headline is about a different contest, a different product, a different office or post, a different bill or decision, a different country's or a different measure's statistic, or a different subject entirely, and only shares names or common words with the question.
+
+Rules:
+- The question names one decision/outcome (an election, a vote, a nomination, a sale, a resignation, a rate, a release...). Anything about THAT SAME decision is evidence and must be KEPT, including:
+  * a different person or option winning or being chosen in that same decision (that answers the question "no"),
+  * the opposite outcome or a failed step (government survives a vote, a budget passes, a candidate loses),
+  * reactions, polls, protests, campaigning, coalition talks, earlier procedural steps, and aftermath of that decision,
+  * a different person being elected, appointed, nominated or chosen for the SAME seat, office, award or post the question asks about: the named person losing to someone else is the same decision, never a changed object merely because the person differs,
+  * a headline in another language about that same decision: translate it mentally first; the language itself is never a changed object,
+  * news about the subject's position, pressures, scandals, pay, legal trouble or performance that bears on whether that outcome happens.
+- Drop ONLY when you can name the different object: e.g. "a different race", "a different product", "another country's inflation", "a sports figure's unrelated remarks", "a different auction lot", "a general market preview not about this measure".
+- If you are unsure, answer "keep". Being indirect or background is never a reason to drop.
+
+For EACH item give:
+- changed_object: "yes" only if the headline is clearly about a different object as defined above, else "no".
+- what_instead: if changed_object is "yes", name the different object in a few words; else "".
+- verdict: "drop" if changed_object is "yes", otherwise "keep". Use "uncertain" only if you truly cannot tell (it will be treated as keep).
+
+Items:
+{items}
+
+Answer JSON only: {"results":[{"id":<id>,"changed_object":"yes|no","what_instead":"...","verdict":"keep|drop|uncertain","reason":"<12 words"}, ...]} with one entry per item, same ids.

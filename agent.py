@@ -717,6 +717,7 @@ def gather(m: dict, ms: dict, cutoff: datetime | None) -> list[dict]:
     kurls = {keenable.norm_url(x["url"]) for x in kc}
     ac = []
     if AUTH_SEARCH:
+        authority._JUDGE_MARKET[0] = str(m.get("address") or m.get("id") or "")
         ac = authority.search(m["question"], queries, since=now - timedelta(days=AUTH_MAX_AGE_DAYS))
         log(f"  authority: {len(ac)} major/official links ({', '.join(authority.countries(m['question'])) or 'global'})")
     for res in [ac] + results + [kc]:
@@ -1118,10 +1119,20 @@ def refresh_report(hist: list[dict], halt: dict | None = None):
         "| 时间 UTC | 市场 | 结论 | 来源/级别 | 判定奖励 | 结算上限 | 理由 |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
+def _judge_summary():
+    try:
+        import judge
+        judge.round_summary()
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
     try:
         main()
+        _judge_summary()
     except Stop as e:
         log("STOP:", e)
+        _judge_summary()
         REPORT.write_text(REPORT.read_text() + f"\n\n**已停止**（{now:%Y-%m-%d %H:%M} UTC）：{e}\n" if REPORT.exists() else str(e))
         sys.exit(2)
