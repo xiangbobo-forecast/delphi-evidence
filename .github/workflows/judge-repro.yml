@@ -1,0 +1,26 @@
+name: judge-repro
+on: { workflow_dispatch: }
+concurrency: { group: mine, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: p0-shadow }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install httpx==0.27.2
+      - run: python tools/judge_repro.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JUDGE_MODEL: gemini-3.5-flash-lite
+          JUDGE_PROMPT: v4
+      - name: save
+        if: always()
+        run: |
+          git config user.name "xiangbobo-evidence-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A tools/data/judge-repro.json judge-repro.jsonl judge_usage.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "judge repro $(date -u +%FT%H%MZ)" && git pull --rebase -q origin p0-shadow && git push -q origin HEAD:p0-shadow)

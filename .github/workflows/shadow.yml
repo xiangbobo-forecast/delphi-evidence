@@ -23,11 +23,13 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
           DRY_RUN: "1"   # SHADOW: never submits
+          JUDGE_MODEL: gemini-3.5-flash-lite   # relevance judge, shadow only, fail-open
+          JUDGE_PROMPT: v4
           KEENABLE_MAX_CALLS: "60"   # shadow cap: Keenable key is shared with the live Metaculus bot (100k/month)
       - name: save shadow log
         if: always()
         run: |
           git config user.name "xiangbobo-evidence-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A dryrun.jsonl state.json REPORT.md 2>/dev/null || true
+          git add -A dryrun.jsonl state.json REPORT.md judge.jsonl judge_usage.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "shadow $(date -u +%FT%H%MZ)" && git pull --rebase -q origin p0-shadow && git push -q origin HEAD:p0-shadow)
