@@ -28,7 +28,8 @@
 - 账号状态异常：`/limits` 的 standing.tier 不是 standard，或 restrictedReasons 非空 → 停，锁存。
 - 401、`terms_not_accepted`、条款版本变化 → 当轮抛出 Stop 终止；每轮都会重新检查，所以只要问题在就一直停。
 - 未裁决的提交 >3 条 → 本轮不交新的（不锁存，裁决回来自动继续）。
-- 锁存 = 写进 `state.json` 的 `halt`，**不会自己解除**。由负责人（Hark）查清原因、需要时改代码并经 Codex 审过后，手动删掉 `halt` 才恢复。涉及新条款或账号警告的，先报主人决定。
+- 锁存 = 写进 `state.json` 的 `halt`（检测到就立即落盘），**不会自己解除**。由负责人（Hark）查清原因、需要时改代码并经 Codex 审过后再恢复。涉及新条款或账号警告的，先报主人决定。
+- 恢复步骤：① manipulation 引起的：把该提交 ID（完整 UUID 或前 8 位均可）加进 `state.json` 的 `manip_ack` 列表；② 删掉 `state.json` 的 `halt`；③ 提交到 p0-shadow。只删 halt 不加 manip_ack，下一轮会再次停。
 - 尚未覆盖：其他形式的 API 变化（字段改名等）没有专门检测，只能靠报错和每日检查发现。
 
 ## 怎么改
