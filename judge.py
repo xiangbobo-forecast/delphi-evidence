@@ -72,18 +72,25 @@ def _call(items: list[dict]) -> tuple[dict | None, str, str]:
     text = PROMPT.replace("{items}", "\n".join(json.dumps(x, ensure_ascii=False) for x in items))
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-    try:
-        r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-                       headers={"x-goog-api-key": KEY}, json=body, timeout=60)
-        if r.status_code != 200:
-            return None, f"http_{r.status_code}", r.text[:300]
-        parts = r.json()["candidates"][0]["content"]["parts"]
-        raw = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-        res = json.loads(raw)["results"]
-        out = {int(x["id"]): x for x in res if "id" in x}
-        return out, "ok", raw
-    except Exception as e:
-        return None, f"error:{type(e).__name__}", str(e)[:300]
+    raw = ""
+    for attempt in range(2):                          # one retry on 5xx ("high demand"); 4xx/429 never retried
+        try:
+            r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+                           headers={"x-goog-api-key": KEY}, json=body, timeout=60)
+            if r.status_code >= 500 and attempt == 0:
+                time.sleep(10)
+                continue
+            if r.status_code != 200:
+                return None, f"http_{r.status_code}", r.text[:300]
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            raw = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            data = json.loads(raw)
+            res = data.get("results", []) if isinstance(data, dict) else data   # model sometimes returns a bare list
+            out = {int(x["id"]): x for x in res if isinstance(x, dict) and "id" in x}
+            return out, "ok", raw
+        except Exception as e:
+            return None, f"error:{type(e).__name__}", (raw or str(e))[:2000]
+    return None, "http_5xx", raw
 
 
 def filter_items(question: str, items: list[dict], market: str = "") -> list[dict]:
