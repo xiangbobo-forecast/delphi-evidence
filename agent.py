@@ -950,19 +950,33 @@ def main():
     hist = sync_history()
     day_ago = now - timedelta(hours=24)
     recent = [it for it in hist if (parse_time(it.get("createdAt", "")) or RESTART) >= day_ago]
-    new_manip = [it["id"] for it in recent
-                 if (parse_time(it.get("createdAt", "")) or RESTART) >= TRIAL_SINCE
+    # Breakers (2026-12-29, after Codex review of PR #2): halts are LATCHED. They do not clear on their own;
+    # the owner (Hark) removes "halt" from state.json after finding the cause. Manipulation is detected by
+    # verdict on ANY of our submissions (late verdicts count), not by submission time.
+    MANIP_ACK = {"6baa44fa", "7f1deb3d", "77c5204c", "e02a7878", "736d03cd", "eacb9a6f"} | {str(x)[:8] for x in st.get("manip_ack", [])}
+    new_manip = [it["id"] for it in hist
+                 if it["id"][:8] not in MANIP_ACK
                  and any(l.get("verdict") == "manipulation" for l in it.get("markets") or [])]
+    standing = (lim.get("standing") or {}) if code == 200 else {}
+    restricted = standing.get("restrictedReasons") or []
+    pending = [it["id"] for it in hist if (it.get("status") or "") not in FINAL
+               and (parse_time(it.get("createdAt", "")) or RESTART) >= RESTART]
     if new_manip:
-        log(f"STOP SUBMITTING: new manipulation verdict in the last 24h: {new_manip}")
-        left = 0
-        st["halt"] = {"time": now.isoformat(), "reason": f"manipulation verdict {new_manip[0]}"}
+        log(f"STOP SUBMITTING (latched): manipulation verdict on {new_manip}")
+        st["halt"] = {"time": now.isoformat(), "reason": f"manipulation verdict {new_manip[0][:8]}"}
     elif strikes >= STRIKE_STOP:
-        log(f"STOP SUBMITTING: {strikes} strikes in Delphi's 24h window (stop at {STRIKE_STOP}, block at 10)")
-        left = 0
+        log(f"STOP SUBMITTING (latched): {strikes} strikes in Delphi's 24h window (stop at {STRIKE_STOP}, block at 10)")
         st["halt"] = {"time": now.isoformat(), "reason": f"{strikes} strikes in 24h"}
-    else:
-        st.pop("halt", None)
+    elif restricted or (standing.get("tier") not in (None, "standard")):
+        log(f"STOP SUBMITTING (latched): account standing tier={standing.get('tier')} restricted={restricted}")
+        st["halt"] = {"time": now.isoformat(), "reason": f"account standing {standing.get('tier')} {restricted}"[:200]}
+    if st.get("halt"):
+        STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1))   # persist latch before any further network call
+        log(f"halted since {st['halt'].get('time')}: {st['halt'].get('reason')}; owner must clear state.json halt")
+        left = 0
+    elif len(pending) > 3:
+        log(f"PAUSE (not latched): {len(pending)} submissions still unjudged (>3); no new submits this run")
+        left = 0
     if TRIAL:
         used = sum(1 for it in recent if (parse_time(it.get("createdAt", "")) or RESTART) >= TRIAL_SINCE)
         left = max(0, min(left, TRIAL_PER_RUN, TRIAL_PER_DAY - used))
@@ -1052,7 +1066,7 @@ def main():
             out |= {"status": r.get("status"), "verdict": line.get("verdict"), "reason": line.get("reason"),
                     "bounty": (line.get("bounty") or {}).get("amount"), "settlementUpTo": line.get("settlementUpTo"),
                     "category": line.get("manipulationCategory")}
-            if line.get("verdict") == "manipulation":
+            if line.get("verdict") == "manipulation":   # latched: main() keeps halt until owner clears it
                 with LOG.open("a") as f:
                     f.write(json.dumps(out, ensure_ascii=False) + "\n")
                 st["halt"] = {"time": now.isoformat(), "reason": f"manipulation verdict {sid}"}
